@@ -23,7 +23,7 @@
 <h1 class="gdf-title">Reinforcement Learning for Robotics</h1><p class="rl-subtitle">Demonstration-Guided Policies · Residual Reinforcement Learning</p>
 <p class="rl-author">Clinton Enwerem · University of Maryland, College Park</p>
 <p class="rl-intro">I develop and evaluate reinforcement learning algorithms for robotics, including demonstration-guided dexterous manipulation, residual RL for bimanual assembly, and geometric reward design.</p>
-<nav class="gdf-btns rl-navigation" aria-label="Page sections"><a class="gdf-btn" href="#adroit-dapg">Adroit Learning</a><a class="gdf-btn" href="#a7-rlpd">A7-L6 Residual RL</a><a class="gdf-btn" href="#bimanual-reference-demos">Scripted Experts</a><a class="gdf-btn" href="#g1-ppo">G1 Reward Design</a></nav>
+<nav class="gdf-btns rl-navigation" aria-label="Page sections"><a class="gdf-btn" href="#adroit-dapg">Adroit Learning</a><a class="gdf-btn" href="#a7-rlpd">A7-L6 Residual RL</a><a class="gdf-btn" href="#bimanual-learned-policies">Bimanual Policies</a><a class="gdf-btn" href="#g1-ppo">G1 Reward Design</a></nav>
 </header>
 <section id="adroit-dapg" class="gdf-section rl-study rl-featured"><div class="gdf-wrap">
 <p class="rl-eyebrow">DAPG Reproduction · MuJoCo / Adroit</p>
@@ -73,15 +73,15 @@
 
 </details>
 </div></section>
-<section id="bimanual-reference-demos" class="gdf-section rl-study"><div class="gdf-wrap">
-<p class="rl-eyebrow">Scripted Expert Controllers · Isaac Sim / PhysX</p>
-<h2 class="gdf-h2">Scripted Bimanual Expert Demonstrations</h2>
-<p>Scripted reference controllers drive the A7-L6 bimanual robot manipulator through key–housing assembly and box loading in Isaac Sim. The assembly requires alignment and insertion; box loading requires maintaining the opening while placing the insert. Each video presents the execution from three synchronized camera views.</p>
+<section id="bimanual-learned-policies" class="gdf-section rl-study"><div class="gdf-wrap">
+<p class="rl-eyebrow">Imitation Policies · Isaac Sim / PhysX</p>
+<h2 class="gdf-h2">Learned Bimanual Manipulation Policies</h2>
+<p>Learned imitation policies drive the A7-L6 bimanual robot manipulator through key–housing assembly and box loading in the measured Isaac Sim workcell. Each recording presents three synchronized camera views at real-time speed.</p>
 <div class="rl-results-grid">
-<figure id="isaac-reference-assembly"><h3>Key–Housing Assembly</h3><div class="rl-reference-media"><video data-playback-rate="1.5" class="zoomable" controls muted loop playsinline preload="metadata" poster="static/bimanual-assembly-reference.jpg?v=isaac-20261028" aria-label="Expert-reference key–housing assembly in Isaac Sim" controlslist="nodownload"><source src="static/bimanual-assembly-reference.mp4?v=isaac-20261028" type="video/mp4"></video></div><figcaption>The robot aligns and inserts the key, releases the objects, and withdraws. Scripted expert · 1.5× playback.</figcaption></figure>
-<figure id="isaac-reference-box-loading"><h3>Box Loading</h3><div class="rl-reference-media"><video data-playback-rate="1.5" class="zoomable" controls muted loop playsinline preload="metadata" poster="static/bimanual-box-loading-reference.jpg?v=isaac-20261028" aria-label="Expert-reference bimanual box loading in Isaac Sim" controlslist="nodownload"><source src="static/bimanual-box-loading-reference.mp4?v=isaac-20261028" type="video/mp4"></video></div><figcaption>The robot maintains the box opening, places the insert, and releases it inside the box. Scripted expert · 1.5× playback.</figcaption></figure>
+<figure id="isaac-diffusion-assembly"><h3>Key–Housing Assembly · Diffusion Policy</h3><div class="rl-reference-media"><video class="zoomable" controls muted loop playsinline preload="metadata" poster="../videos/bimanual-learning/diffusion-assembly.jpg?v=learned-labels-20261028" aria-label="Key–housing assembly using a learned diffusion policy in Isaac Sim" controlslist="nodownload"><source src="../videos/bimanual-learning/diffusion-assembly.mp4?v=learned-labels-20261028" type="video/mp4"></video></div><figcaption>Simulator replay of recorded diffusion-policy commands completes alignment, insertion, release, and withdrawal at 37.43 s with no teacher or repair commands. 1× playback.</figcaption></figure>
+<figure id="isaac-bc-box-loading"><h3>Box Loading · Behavior Cloning</h3><div class="rl-reference-media"><video class="zoomable" controls muted loop playsinline preload="metadata" poster="../videos/bimanual-learning/bc-box-loading.jpg?v=learned-labels-20261028" aria-label="Bimanual box loading using a learned behavior-cloning policy in Isaac Sim" controlslist="nodownload"><source src="../videos/bimanual-learning/bc-box-loading.mp4?v=learned-labels-20261028" type="video/mp4"></video></div><figcaption>A state-and-time behavior-cloning policy holds the box open, places and releases the insert, and withdraws (6/8 evaluation trials completed). 1× playback.</figcaption></figure>
 </div>
-<p class="rl-resources">Learned-policy demonstrations: <a href="../parcelstow/#a7-l6-diffusion-assembly">Diffusion Policy Assembly</a> · <a href="../parcelstow/#a7-l6-box-loading">Behavior Cloning for Box Loading</a></p>
+<p class="rl-resources">Benchmark and imitation comparisons: <a href="../parcelstow/#a7-l6-diffusion-assembly">Diffusion Policy Assembly</a> · <a href="../parcelstow/#a7-l6-box-loading">Behavior Cloning for Box Loading</a></p>
 </div></section>
 <section id="g1-ppo" class="gdf-section gdf-section--alt rl-study"><div class="gdf-wrap">
 <p class="rl-eyebrow">Reward Design · Isaac Lab / PhysX</p>
@@ -107,5 +107,5 @@
 </ol>
 <p class="rl-return"><a href="../research.html">← Research Overview</a></p>
 </div></section></main><div id="footer-placeholder"></div></div>
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script><script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script><script>window.SITE_ROOT="../";</script><script src="../scripts.js?v=video-controls-20261103"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script><script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script><script>window.SITE_ROOT="../";</script><script src="../scripts.js?v=20261205-graspit-theme"></script>
 </body></html>
