@@ -9,6 +9,58 @@
 //     document.body.classList.add('light-mode'); // Default to light mode if no theme is set
 //   }
 // }
+function isDarkMode() {
+  return document.documentElement.classList.contains('dark-mode');
+}
+
+function swapThemedVideo(video) {
+  var dark = isDarkMode();
+  var nextSrc = (dark && video.dataset.darkSrc) || video.dataset.lightSrc || '';
+  var nextPoster = (dark && video.dataset.darkPoster) || video.dataset.lightPoster || '';
+  if (!nextSrc) return;
+  if (nextPoster && video.getAttribute('poster') !== nextPoster) {
+    video.setAttribute('poster', nextPoster);
+    video.poster = nextPoster;
+  }
+  var container = video.parentElement;
+  if (container && container.hasAttribute('data-theme-poster-bg') && nextPoster) {
+    container.style.backgroundImage = 'url("' + nextPoster + '")';
+  }
+  var source = video.querySelector('source');
+  var currentSrc = source ? source.getAttribute('src') : video.getAttribute('src');
+  if (currentSrc === nextSrc) return;
+  var wasActive = !video.paused || video.readyState > 0;
+  var resumeTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+  var wasPaused = video.paused;
+  var rate = Number.isFinite(video.playbackRate) && video.playbackRate > 0 ? video.playbackRate : 1;
+  if (source) {
+    source.setAttribute('src', nextSrc);
+  } else {
+    video.setAttribute('src', nextSrc);
+  }
+  if (!wasActive && video.getAttribute('preload') === 'none' && !video.autoplay) {
+    return;
+  }
+  if (resumeTime > 0) {
+    video.addEventListener('loadedmetadata', function () {
+      if (Number.isFinite(video.duration) && resumeTime < video.duration) {
+        video.currentTime = resumeTime;
+      }
+      configureDemoPlayback(video, rate);
+      if (!wasPaused) video.play().catch(function () {});
+    }, { once: true });
+  }
+  video.load();
+  configureDemoPlayback(video, rate);
+  if (!wasPaused || video.autoplay) {
+    video.play().catch(function () {});
+  }
+}
+
+function syncThemeMedia() {
+  document.querySelectorAll('video[data-light-src][data-dark-src]').forEach(swapThemedVideo);
+}
+
 // Function to apply the correct theme based on the user's preference or system setting
 function applyTheme(theme) {
   var t = theme || 'light-mode';
@@ -17,6 +69,8 @@ function applyTheme(theme) {
   document.documentElement.classList.add(t);
   document.body.classList.add(t);
   updateThemeToggle();
+  syncThemeMedia();
+  window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: t } }));
 }
 
 
@@ -242,6 +296,7 @@ function configureDemoPlayback(video, rate) {
   video.addEventListener('loadedmetadata', applySpeed);
 }
 document.addEventListener('DOMContentLoaded', function () {
+  syncThemeMedia();
   document.querySelectorAll('video[data-playback-rate]').forEach(function (video) {
     configureDemoPlayback(video, video.dataset.playbackRate);
   });
@@ -294,8 +349,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var node;
       if (isVideoLink || el.tagName.toLowerCase() === 'video') {
         var source = el.querySelector('source');
+        var hasThemePair = Boolean(el.dataset && el.dataset.lightSrc && el.dataset.darkSrc);
         var src = isVideoLink ? el.getAttribute('href') :
+          hasThemePair ? ((isDarkMode() && el.dataset.darkSrc) || el.dataset.lightSrc) :
           (source && source.getAttribute('src')) || el.getAttribute('src');
+        var poster = hasThemePair ?
+          ((isDarkMode() && el.dataset.darkPoster) || el.dataset.lightPoster || '') :
+          (el.getAttribute('poster') || '');
         node = document.createElement('video');
         node.autoplay = true;
         node.loop = true;
@@ -303,6 +363,13 @@ document.addEventListener('DOMContentLoaded', function () {
         node.controls = true;
         node.setAttribute('controlslist', 'nodownload');
         node.setAttribute('playsinline', '');
+        if (poster) node.setAttribute('poster', poster);
+        if (hasThemePair) {
+          node.dataset.lightSrc = el.dataset.lightSrc;
+          node.dataset.darkSrc = el.dataset.darkSrc;
+          if (el.dataset.lightPoster) node.dataset.lightPoster = el.dataset.lightPoster;
+          if (el.dataset.darkPoster) node.dataset.darkPoster = el.dataset.darkPoster;
+        }
         var s = document.createElement('source');
         s.setAttribute('src', src);
         s.setAttribute('type', 'video/mp4');

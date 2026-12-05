@@ -54,6 +54,11 @@
 
   const chapterIndex = new WeakMap();
   const chapterButtons = slide => [...slide.querySelectorAll('[data-demo-source]')];
+  const isDark = () => document.documentElement.classList.contains('dark-mode');
+  const chapterSource = chapter =>
+    (isDark() && chapter?.dataset.demoSourceDark) || chapter?.dataset.demoSource || '';
+  const chapterPoster = chapter =>
+    (isDark() && chapter?.dataset.demoPosterDark) || chapter?.dataset.demoPoster || '';
 
   const currentChapter = slide => chapterButtons(slide)[chapterIndex.get(slide) || 0];
   const chapterStart = slide => Number(currentChapter(slide)?.dataset.demoStart || 0);
@@ -63,9 +68,11 @@
     const chapters = chapterButtons(slide);
     const chapter = chapters[next];
     if (!chapter) return;
+    const media = slide.querySelector('.home-demo-media');
     const video = slide.querySelector('video');
     const image = slide.querySelector('[data-demo-image]');
     const isImage = chapter.dataset.demoType === 'image';
+    if (media) media.classList.toggle('is-theme-aware-media', Boolean(chapter.dataset.demoSourceDark));
     chapterIndex.set(slide, next);
     chapters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === next)));
     elapsed = 0;
@@ -73,14 +80,19 @@
     video.hidden = isImage;
     if (image) image.hidden = !isImage;
     if (isImage) {
-      image.src = chapter.dataset.demoSource;
+      image.src = chapterSource(chapter);
       image.alt = chapter.dataset.demoAlt || chapter.textContent.trim();
       video.dispatchEvent(new Event('timeupdate'));
       return;
     }
-    if (video.getAttribute('src') !== chapter.dataset.demoSource) {
-      video.src = chapter.dataset.demoSource;
-      if (chapter.dataset.demoPoster) video.poster = chapter.dataset.demoPoster;
+    const targetSource = chapterSource(chapter);
+    const targetPoster = chapterPoster(chapter);
+    if (targetPoster && video.getAttribute('poster') !== targetPoster) {
+      video.poster = targetPoster;
+    }
+    if (video.getAttribute('src') !== targetSource) {
+      video.src = targetSource;
+      if (targetPoster) video.poster = targetPoster;
       video.load();
     }
     const seekToStart = () => { video.currentTime = chapterStart(slide); };
@@ -185,7 +197,7 @@
     }
     video.addEventListener('seeked', () => {
       const matching = chapters.findIndex(chapter =>
-        chapter.dataset.demoSource === video.getAttribute('src') && chapter.dataset.demoEnd &&
+        chapterSource(chapter) === video.getAttribute('src') && chapter.dataset.demoEnd &&
         video.currentTime >= Number(chapter.dataset.demoStart || 0) &&
         video.currentTime < Number(chapter.dataset.demoEnd));
       if (matching < 0) return;
@@ -244,6 +256,38 @@
       activeVideo()?.pause();
       updateControls();
     }
+  });
+  window.addEventListener('site-theme-change', () => {
+    slides.forEach((slide, slideIdx) => {
+      const chapter = currentChapter(slide);
+      if (!chapter || !chapter.dataset.demoSourceDark) return;
+      const video = slide.querySelector('video');
+      const image = slide.querySelector('[data-demo-image]');
+      if (chapter.dataset.demoType === 'image' && image) {
+        image.src = chapterSource(chapter);
+        return;
+      }
+      if (!video) return;
+      const nextSource = chapterSource(chapter);
+      const nextPoster = chapterPoster(chapter);
+      if (nextPoster) video.poster = nextPoster;
+      if (video.getAttribute('src') === nextSource) return;
+      const resumeTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      const wasPaused = video.paused;
+      video.src = nextSource;
+      video.load();
+      video.loop = !rotating && !Number.isFinite(chapterEnd(slide));
+      const restore = () => {
+        if (Number.isFinite(video.duration) && resumeTime > 0 && resumeTime < video.duration) {
+          video.currentTime = resumeTime;
+        }
+        if (!wasPaused && slideIdx === index && visible && !document.hidden) {
+          play(video);
+        }
+      };
+      if (video.readyState >= 1) restore();
+      else video.addEventListener('loadedmetadata', restore, {once: true});
+    });
   });
 
   function updateProgress(slide, fraction) {
