@@ -62,13 +62,13 @@
 </figure>
         </div>
       </section>
-      <section class="gdf-section gdf-section--alt" id="architecture" aria-label="System Architecture and NVIDIA Stack">
+      <section class="gdf-section gdf-section--alt" id="architecture" aria-label="GPU-Accelerated Grasp and Motion Planning Stack">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">System Architecture &amp; NVIDIA Stack</h2>
-          <div class="gdf-prose"><p>DexReach layers reachable whole-body grasp synthesis, task-aware ranking, and contact-constrained trajectory optimization directly over GPU-batched NVIDIA Warp TSDF reconstruction, cuRobo kinematics and signed-distance queries, Isaac Lab contact verification, and portable CUDA execution from desktop RTX GPUs to Jetson Orin NX 16 GB edge modules.</p></div>
+          <h2 class="gdf-h2">GPU-Accelerated Grasp and Motion Planning Stack</h2>
+          <div class="gdf-prose"><p>DexReach combines whole-body grasp synthesis, task-aware trajectory selection, and joint optimization of motion and contact forces. GPU-batched kinematics, collision queries, and wrench-feasibility checks support planning and online safety filtering across desktop GPUs and Jetson Orin NX.</p></div>
           <figure class="gdf-overview dx-demo">
-            <img src="./static/media/architecture_overview.png?v=20261208a" width="2162" height="1937" loading="lazy" alt="DexReach offline planning architecture layered over NVIDIA Warp, cuRobo and cuRoboV2, Isaac Lab, and CUDA from desktop RTX GPUs to Jetson Orin NX 16 GB.">
-            <figcaption>Offline planning pipeline and multi-embodiment task scope layered on NVIDIA Warp, cuRobo/cuRoboV2, Isaac Lab, and CUDA across desktop RTX workstations and Jetson Orin NX 16 GB edge modules.</figcaption>
+            <img src="./static/media/architecture_overview.png?v=ca55d7363084" loading="lazy" alt="DexReach architecture from the paper: posture-coupled grasp verification, task-driven trajectory selection, contact-motion optimization, and a shared online safety filter, with three arm-hand grasp examples.">
+            <figcaption>Three planning stages share kinematic, collision, and wrench-feasibility models with the online safety filter. The lower panels show whole-body grasps on xArm7–L6, Franka–LEAP, and Franka–Ability.</figcaption>
           </figure>
           <div class="gdf-prose" style="margin-top: 1.75rem;"><p>During physical execution and live teleoperation, a four-stage online safety filter reuses the planner's kinematics, signed-distance collision geometry, and wrench-feasibility LP at every control tick to clamp vessel tilt, evade dynamic obstacles, preserve grasp margin, and verify joint-space step safety across RTX workstations and Jetson Orin NX modules.</p></div>
         </div>
