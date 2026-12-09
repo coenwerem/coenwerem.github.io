@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DexReach | GPU-Accelerated Whole-Body Dexterous Grasp and Manipulation Planning</title>
+  <title>DexReach: GPU-Accelerated and Task-Driven Whole-Body Grasp and Motion Planning with Online Safety Filtering</title>
   <meta name="description" content="DexReach is a GPU-accelerated Python package built on NVIDIA cuRobo, Warp, and Isaac Lab for whole-body dexterous grasp planning, motion generation, and online safety filtering.">
   <meta name="author" content="Clinton Enwerem, John S. Baras, Calin Belta">
   <link rel="canonical" href="https://clintonenwerem.com/dexreach/">
-  <meta property="og:title" content="DexReach: GPU-Accelerated Whole-Body Dexterous Grasp and Manipulation Planning">
+  <meta property="og:title" content="DexReach: GPU-Accelerated and Task-Driven Whole-Body Grasp and Motion Planning with Online Safety Filtering">
   <meta property="og:description" content="DexReach is a GPU-accelerated Python package built on NVIDIA cuRobo, Warp, and Isaac Lab for whole-body dexterous grasp planning, motion generation, and online safety filtering.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/dexreach/">
-  <meta property="og:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5fe55462c921">
+  <meta property="og:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5207c5c53870">
   <meta property="og:image:alt" content="Physical Dual RealHand A7-L6 and simulated multi-embodiment dexterous manipulation with DexReach.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DexReach: GPU-Accelerated Whole-Body Dexterous Grasp and Manipulation Planning">
+  <meta name="twitter:title" content="DexReach: GPU-Accelerated and Task-Driven Whole-Body Grasp and Motion Planning with Online Safety Filtering">
   <meta name="twitter:description" content="DexReach is a GPU-accelerated Python package built on NVIDIA cuRobo, Warp, and Isaac Lab for whole-body dexterous grasp planning, motion generation, and online safety filtering.">
-  <meta name="twitter:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5fe55462c921">
+  <meta name="twitter:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5207c5c53870">
   <meta name="twitter:image:alt" content="Physical Dual RealHand A7-L6 and simulated multi-embodiment dexterous manipulation with DexReach.">
   <link rel="icon" type="image/png" href="../images/favicon/favicon-32x32.png">
   <style>
@@ -38,7 +38,7 @@
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero">
       <h1 class="gdf-title">DexReach</h1>
-      <h2 class="gdf-subtitle">GPU-Accelerated Whole-Body Dexterous Grasp and Manipulation Planning</h2>
+      <h2 class="gdf-subtitle">GPU-Accelerated and Task-Driven Whole-Body Grasp and Motion Planning with Online Safety Filtering</h2>
       <p class="gdf-authors"><span class="text-nowrap">Clinton Enwerem</span>, <span class="text-nowrap">John S. Baras</span>, &amp; <span class="text-nowrap">Calin Belta</span></p>
       <p class="gdf-affil">University of Maryland, College Park</p>
       <div class="gdf-btns">
@@ -53,11 +53,11 @@
         <div class="gdf-wrap">
           <div class="gdf-prose"><p>DexReach is a GPU-accelerated Python package built on <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">NVIDIA cuRobo</a>, Warp, and Isaac Lab for whole-body dexterous grasp synthesis, transfer-aware motion generation, and online reactive safety filtering across desktop RTX workstations and Jetson Orin NX edge compute. Below, the overview video pairs autonomous 26-DoF Dual RealHand A7–L6 hardware executions and live VR-teleoperated safety-filtering tests with autonomous multi-embodiment simulation.</p></div>
 <figure class="gdf-overview dx-demo">
-<video aria-label="DexReach overview video: autonomous Dual RealHand A7-L6 RGB-D cup pick-and-place with full-body reactive evasion on RTX 5070 Ti and Jetson Orin NX, autonomous visuo-tactile grasp verification and ZED 2i obstacle evasion, live VR-teleoperated orientation and tabletop safety filtering, and autonomous multi-embodiment planning and RL rollouts in Isaac Lab and MuJoCo." autoplay="" controls="" controlslist="nodownload" loop="" muted="" playsinline="" poster="../videos/dexreach_overview_poster.jpg?v=5fe55462c921" preload="metadata">
-<source src="../videos/dexreach_overview.mp4?v=20fc0bc330e0" type="video/mp4"/>
+<video aria-label="DexReach overview video: autonomous Dual RealHand A7-L6 reactive object relocation on RTX 5070 Ti and Jetson Orin NX, autonomous visuo-tactile grasp verification and moving-obstacle evasion, live VR-teleoperated orientation and tabletop safety filtering, and autonomous multi-embodiment planning and RL rollouts in Isaac Lab and MuJoCo." autoplay="" controls="" controlslist="nodownload" loop="" muted="" playsinline="" poster="../videos/dexreach_overview_poster.jpg?v=5207c5c53870" preload="metadata">
+<source src="../videos/dexreach_overview.mp4?v=064ff0db751a" type="video/mp4"/>
 <a href="../videos/dexreach_overview.mp4">Open the MP4 overview.</a>
 </video>
-<figcaption>Autonomous Dual RealHand A7–L6 hardware executions (RGB-D cup pick-and-place with full-body reactive evasion on desktop RTX 5070 Ti and embedded Jetson Orin NX, visuo-tactile grasp verification, and ZED 2i moving-obstacle evasion), live VR-teleoperated safety-filtering tests (18° cup-tilt limit and tabletop collision stop), and autonomous multi-embodiment planning and RL rollouts in NVIDIA Isaac Lab and MuJoCo.</figcaption>
+<figcaption>Autonomous Dual RealHand A7–L6 hardware executions (reactive object relocation on desktop RTX 5070 Ti and embedded Jetson Orin NX, visuo-tactile grasp verification, and moving-obstacle evasion), live VR-teleoperated safety-filtering tests (18° cup-tilt limit and tabletop collision stop), and autonomous multi-embodiment planning and RL rollouts in NVIDIA Isaac Lab and MuJoCo.</figcaption>
 </figure>
         </div>
       </section>
@@ -70,10 +70,6 @@
             <figcaption>Offline planning pipeline and multi-embodiment task scope layered on NVIDIA Warp, cuRobo/cuRoboV2, Isaac Lab, and CUDA across desktop RTX workstations and Jetson Orin NX 16 GB edge modules.</figcaption>
           </figure>
           <div class="gdf-prose" style="margin-top: 1.75rem;"><p>During physical execution and live teleoperation, a four-stage online safety filter reuses the planner's kinematics, signed-distance collision geometry, and wrench-feasibility LP at every control tick to clamp vessel tilt, evade dynamic obstacles, preserve grasp margin, and verify joint-space step safety across RTX workstations and Jetson Orin NX modules.</p></div>
-          <figure class="gdf-overview dx-demo">
-            <img src="./static/media/safety_filter_pipeline.png?v=20261208a" width="2183" height="1194" loading="lazy" alt="Four-stage online reactive safety filter pipeline layered on cuRobo kinematics and ESDF queries, CUDA batched wrench feasibility LPs, Isaac Lab 240 Hz PhysX contact verification, and RTX to Jetson Orin NX 16 GB execution.">
-            <figcaption>Four-stage online reactive safety filter executing at every control cycle on top of cuRobo kinematics, batched wrench-feasibility LPs, Isaac Lab 240 Hz PhysX verification, and RTX to Jetson Orin NX 16 GB runtimes.</figcaption>
-          </figure>
         </div>
       </section>
       <section class="gdf-section" id="demonstrations">
