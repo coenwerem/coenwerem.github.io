@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" font-family="'CMU Sans Serif', 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bf360c"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d47a1"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <!-- Clean white background for crisp legibility in both light and dark themes -->
+  <rect x="0" y="0" width="1100" height="500" rx="10" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#1a202c">cuRobo GPU Artifact Export and Native Runtime Paths for Jetson Orin NX</text>
+
+  <!-- ==================== ROW 1: BLOCKED DESKTOP EXPORT PATH ==================== -->
+  <rect x="20" y="52" width="1060" height="175" rx="8" fill="#fff5f2" stroke="#e6a897" stroke-width="1.5"/>
+  <rect x="34" y="64" width="275" height="26" rx="4" fill="#bf360c"/>
+  <text x="171.5" y="82" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BLOCKED: DESKTOP CROSS-EXPORT</text>
+
+  <!-- Box 1A: Desktop Host -->
+  <rect x="36" y="106" width="250" height="102" rx="6" fill="#ffffff" stroke="#bf360c" stroke-width="1.6"/>
+  <text x="161" y="129" font-size="14" font-weight="700" fill="#1a202c" text-anchor="middle">Desktop Host (RTX 5070 Ti)</text>
+  <text x="161" y="150" font-size="12.5" fill="#334155" text-anchor="middle">torch 2.14.1+cu130, Warp 1.19</text>
+  <text x="161" y="169" font-size="12.5" fill="#334155" text-anchor="middle">ptxas 13.4 (V13.4.92), CUDA 13</text>
+  <text x="161" y="191" font-size="12" font-weight="700" fill="#bf360c" text-anchor="middle">Input: orin.json (sm_87, 166,912 B)</text>
+
+  <!-- Arrow 1A -> 1B -->
+  <line x1="286" y1="157" x2="344" y2="157" stroke="#bf360c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="315" y="147" font-size="11.5" fill="#7f1d1d" text-anchor="middle">91 s</text>
+
+  <!-- Box 1B: Cubin Artifact -->
+  <rect x="348" y="106" width="225" height="102" rx="6" fill="#ffffff" stroke="#bf360c" stroke-width="1.6"/>
+  <text x="460.5" y="129" font-size="14" font-weight="700" fill="#1a202c" text-anchor="middle">Exported Artifact (17 MB)</text>
+  <text x="460.5" y="150" font-size="12.5" fill="#334155" text-anchor="middle">Target arch: sm_87 cubins</text>
+  <text x="460.5" y="169" font-size="12.5" fill="#bf360c" font-weight="700" text-anchor="middle">ELF ABI Version 8 (ptxas 13.4)</text>
+  <text x="460.5" y="191" font-size="12" fill="#475569" text-anchor="middle">Copied to Orin NX NVMe</text>
+
+  <!-- Arrow 1B -> 1C -->
+  <line x1="573" y1="157" x2="631" y2="157" stroke="#bf360c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="602" y="147" font-size="11.5" fill="#7f1d1d" text-anchor="middle">load</text>
+
+  <!-- Box 1C: Failure on Orin -->
+  <rect x="635" y="106" width="425" height="102" rx="6" fill="#ffffff" stroke="#bf360c" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="847.5" y="129" font-size="14" font-weight="700" fill="#bf360c" text-anchor="middle">Orin NX Native Loader Fails at First Kernel</text>
+  <text x="847.5" y="151" font-size="12.5" fill="#334155" text-anchor="middle">JetPack 6.2.2 ships CUDA 12.6 driver (&lt; ELF ABI v8)</text>
+  <text x="847.5" y="172" font-size="12.5" font-family="monospace" font-weight="700" fill="#bf360c" text-anchor="middle">cuModuleLoad() -> CUDA_ERROR_INVALID_IMAGE</text>
+  <text x="847.5" y="193" font-size="12" fill="#475569" text-anchor="middle">Both native IK and motion tests abort immediately (0 s)</text>
+
+  <!-- ==================== ROW 2: VERIFIED ON-DEVICE EXPORT & RUNTIME ==================== -->
+  <rect x="20" y="246" width="1060" height="234" rx="8" fill="#f2f7fd" stroke="#90b4df" stroke-width="1.5"/>
+  <rect x="34" y="258" width="440" height="26" rx="4" fill="#0d47a1"/>
+  <text x="254" y="276" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">VERIFIED: ON-DEVICE EXPORT + NATIVE C++ RUNTIME</text>
+
+  <!-- Box 2A: Hardware Probe -->
+  <rect x="36" y="302" width="215" height="156" rx="6" fill="#ffffff" stroke="#0d47a1" stroke-width="1.6"/>
+  <text x="143.5" y="325" font-size="14" font-weight="700" fill="#1a202c" text-anchor="middle">1. Device Probe</text>
+  <text x="143.5" y="346" font-size="12" font-family="monospace" fill="#0d47a1" text-anchor="middle">export_device.py</text>
+  <line x1="54" y1="357" x2="233" y2="357" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="143.5" y="376" font-size="12.5" fill="#334155" text-anchor="middle">arch: sm_87 (Orin NX)</text>
+  <text x="143.5" y="395" font-size="12.5" fill="#334155" text-anchor="middle">8 SMs, 166,912 B/block</text>
+  <text x="143.5" y="416" font-size="11.5" fill="#475569" text-anchor="middle">Bypasses missing PyTorch</text>
+  <text x="143.5" y="432" font-size="11.5" fill="#475569" text-anchor="middle">shared_memory_per_block</text>
+  <text x="143.5" y="449" font-size="11.5" font-weight="700" fill="#0d47a1" text-anchor="middle">Outputs: orin.json</text>
+
+  <!-- Arrow 2A -> 2B -->
+  <line x1="251" y1="380" x2="294" y2="380" stroke="#0d47a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 2B: On-Device Export -->
+  <rect x="298" y="302" width="225" height="156" rx="6" fill="#ffffff" stroke="#0d47a1" stroke-width="1.6"/>
+  <text x="410.5" y="325" font-size="14" font-weight="700" fill="#1a202c" text-anchor="middle">2. On-Device AOT Export</text>
+  <text x="410.5" y="346" font-size="12" font-family="monospace" fill="#0d47a1" text-anchor="middle">export_robot.py</text>
+  <line x1="316" y1="357" x2="505" y2="357" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="410.5" y="376" font-size="12.5" fill="#334155" text-anchor="middle">Runs Python/Warp on Orin</text>
+  <text x="410.5" y="395" font-size="12.5" fill="#334155" text-anchor="middle">CUDA 12.6 driver-compatible</text>
+  <text x="410.5" y="414" font-size="12.5" fill="#334155" text-anchor="middle">Franka artifact: 21 MB (238 s)</text>
+  <text x="410.5" y="435" font-size="11.5" fill="#475569" text-anchor="middle">L-BFGS launch config sized</text>
+  <text x="410.5" y="450" font-size="11.5" fill="#475569" text-anchor="middle">directly from orin.json</text>
+
+  <!-- Arrow 2B -> 2C -->
+  <line x1="523" y1="380" x2="566" y2="380" stroke="#0d47a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 2C: Native ARM64 Runtime -->
+  <rect x="570" y="302" width="230" height="156" rx="6" fill="#ffffff" stroke="#0d47a1" stroke-width="1.6"/>
+  <text x="685" y="325" font-size="14" font-weight="700" fill="#1a202c" text-anchor="middle">3. ARM64 C++ Runtime</text>
+  <text x="685" y="346" font-size="12" font-family="monospace" fill="#0d47a1" text-anchor="middle">curobo_benchmark / robot</text>
+  <line x1="588" y1="357" x2="782" y2="357" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="685" y="376" font-size="12.5" fill="#334155" text-anchor="middle">Built on-board (GCC 11, nvcc)</text>
+  <text x="685" y="395" font-size="12.5" fill="#334155" text-anchor="middle">Loads sm_87 cubins directly</text>
+  <text x="685" y="414" font-size="12.5" fill="#334155" text-anchor="middle">CUDA Graphs + timeopt</text>
+  <text x="685" y="435" font-size="11.5" fill="#475569" text-anchor="middle">Zero Python or JIT overhead</text>
+  <text x="685" y="450" font-size="11.5" fill="#475569" text-anchor="middle">inside the solve loop</text>
+
+  <!-- Arrow 2C -> 2D -->
+  <line x1="800" y1="380" x2="843" y2="380" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Box 2D: Verified Outcomes -->
+  <rect x="847" y="302" width="213" height="156" rx="6" fill="#f1faf3" stroke="#2e7d32" stroke-width="2"/>
+  <text x="953.5" y="325" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">4. Verified Results</text>
+  <line x1="865" y1="338" x2="1042" y2="338" stroke="#c8e6c9" stroke-width="1.2"/>
+  <text x="953.5" y="359" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">Native tests pass</text>
+  <text x="953.5" y="377" font-size="12" fill="#334155" text-anchor="middle">IK: 3 s  |  Motion: 8 s</text>
+  <line x1="865" y1="390" x2="1042" y2="390" stroke="#c8e6c9" stroke-width="1"/>
+  <text x="953.5" y="409" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">2583 / 2590 solved (99.73%)</text>
+  <text x="953.5" y="428" font-size="12" fill="#334155" text-anchor="middle">75.5 ms mean (0 kg)</text>
+  <text x="953.5" y="446" font-size="12" fill="#334155" text-anchor="middle">3312 MB peak board RAM</text>
+</svg>

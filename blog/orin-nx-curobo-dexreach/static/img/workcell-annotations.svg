@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'CMU Sans Serif', sans-serif">
+  <title>Dual A7-L6 Platform Component Labels and Cup Relocation Direction</title>
+  <desc>Callouts identify the RPLIDAR S2 Pro, Dual A7-L6 robot, ZED 2i stereo camera, Jetson Orin NX board, tabletop workspace, red cup pick position, schematic relocation arrow from left to right, and placement target.</desc>
+  <defs>
+    <filter id="platform-label-box" x="-0.05" y="-0.22" width="1.10" height="1.44" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#ffffff" flood-opacity="0.92" result="label-background"/>
+      <feComposite in="SourceGraphic" in2="label-background" operator="over"/>
+    </filter>
+    <marker id="trace-arrow" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1.5 1.8 L10.5 6 L1.5 10.2 Z" fill="#0f62a8" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>
+    </marker>
+    <path id="lidar-leader" d="M445 160 H375 L315 212"/>
+    <path id="robot-leader" d="M710 420 H585 L515 470"/>
+    <path id="camera-leader" d="M1535 100 H1595 L1625 252"/>
+    <path id="cup-leader" d="M840 580 L792 645 L756 716"/>
+    <path id="place-leader" d="M1090 912 L1060 892 L1008 854"/>
+    <path id="orin-leader" d="M1570 1052 L1512 888"/>
+    <path id="workspace-poly" d="M703 652 L1114 777 L925 958 L494 790 Z"/>
+    <path id="transfer-trace" d="M780 792 L992 838"/>
+  </defs>
+  <use href="#workspace-poly" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="14 10" opacity="0.55"/>
+  <use href="#workspace-poly" fill="none" stroke="#2c5d8a" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.85"/>
+  <ellipse cx="738" cy="780" rx="25" ry="11" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.75"/>
+  <ellipse cx="738" cy="780" rx="25" ry="11" fill="none" stroke="#b83227" stroke-width="2.8"/>
+  <ellipse cx="1008" cy="842" rx="27" ry="12" fill="#0f62a8" fill-opacity="0.16" stroke="#ffffff" stroke-width="5" opacity="0.85"/>
+  <ellipse cx="1008" cy="842" rx="27" ry="12" fill="none" stroke="#0f62a8" stroke-width="3" stroke-dasharray="7 5"/>
+  <use href="#transfer-trace" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+  <use href="#transfer-trace" fill="none" stroke="#0f62a8" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#trace-arrow)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0.78">
+    <use href="#lidar-leader"/><use href="#robot-leader"/><use href="#camera-leader"/>
+    <use href="#cup-leader"/><use href="#place-leader"/><use href="#orin-leader"/>
+  </g>
+  <g fill="none" stroke="#3d5364" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#lidar-leader"/><use href="#robot-leader"/><use href="#camera-leader"/>
+    <use href="#cup-leader"/><use href="#place-leader"/><use href="#orin-leader"/>
+  </g>
+  <g fill="#3d5364" stroke="#ffffff" stroke-width="2">
+    <circle cx="315" cy="212" r="6"/><circle cx="515" cy="470" r="6"/>
+    <circle cx="1625" cy="252" r="6"/><circle cx="756" cy="716" r="6"/>
+    <circle cx="1008" cy="854" r="6"/><circle cx="1512" cy="888" r="6"/>
+  </g>
+  <g fill="#1d2a34">
+    <text filter="url(#platform-label-box)" x="460" y="172">RPLIDAR S2 Pro</text>
+    <text filter="url(#platform-label-box)" x="725" y="432">Dual A7–L6 Robot</text>
+    <text filter="url(#platform-label-box)" x="1520" y="112" text-anchor="end">ZED 2i Stereo Camera</text>
+    <text filter="url(#platform-label-box)" x="855" y="592">Red Cup (Pick)</text>
+    <text filter="url(#platform-label-box)" x="1105" y="925">Placement Target</text>
+    <text filter="url(#platform-label-box)" x="1755" y="1098" text-anchor="end">Jetson Orin NX (8 GB)</text>
+  </g>
+</svg>
