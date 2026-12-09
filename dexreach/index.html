@@ -11,12 +11,12 @@
   <meta property="og:description" content="DexReach is a GPU-accelerated Python package built on NVIDIA cuRobo, Warp, and Isaac Lab for whole-body dexterous grasp planning, motion generation, and online safety filtering.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/dexreach/">
-  <meta property="og:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=abe381e0043e">
+  <meta property="og:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5fe55462c921">
   <meta property="og:image:alt" content="Physical Dual RealHand A7-L6 and simulated multi-embodiment dexterous manipulation with DexReach.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DexReach: GPU-Accelerated Whole-Body Dexterous Grasp and Manipulation Planning">
   <meta name="twitter:description" content="DexReach is a GPU-accelerated Python package built on NVIDIA cuRobo, Warp, and Isaac Lab for whole-body dexterous grasp planning, motion generation, and online safety filtering.">
-  <meta name="twitter:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=abe381e0043e">
+  <meta name="twitter:image" content="https://clintonenwerem.com/videos/dexreach_overview_poster.jpg?v=5fe55462c921">
   <meta name="twitter:image:alt" content="Physical Dual RealHand A7-L6 and simulated multi-embodiment dexterous manipulation with DexReach.">
   <link rel="icon" type="image/png" href="../images/favicon/favicon-32x32.png">
   <style>
@@ -51,13 +51,13 @@
     <main id="main">
       <section class="gdf-section dx-intro" id="overview" aria-label="Overview">
         <div class="gdf-wrap">
-          <div class="gdf-prose"><p>DexReach is a GPU-accelerated Python package built on <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">NVIDIA cuRobo</a>, Warp, and Isaac Lab for whole-body dexterous grasp synthesis, transfer-aware motion generation, and online reactive safety filtering across desktop RTX workstations and Jetson Orin NX edge compute. Below, the overview reel combines physical 26-DoF Dual RealHand A7–L6 autonomous and VR-teleoperated executions with multi-embodiment simulation.</p></div>
+          <div class="gdf-prose"><p>DexReach is a GPU-accelerated Python package built on <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">NVIDIA cuRobo</a>, Warp, and Isaac Lab for whole-body dexterous grasp synthesis, transfer-aware motion generation, and online reactive safety filtering across desktop RTX workstations and Jetson Orin NX edge compute. Below, the overview video pairs autonomous 26-DoF Dual RealHand A7–L6 hardware executions and live VR-teleoperated safety-filtering tests with autonomous multi-embodiment simulation.</p></div>
 <figure class="gdf-overview dx-demo">
-<video aria-label="DexReach hardware-first overview: physical Dual RealHand A7-L6 full-body reactive cup pick-and-place on RTX 5070 Ti and Jetson Orin NX, live VR orientation and tabletop safety filtering, visuo-tactile grasp verification, ZED 2i obstacle evasion, and multi-embodiment simulation in Isaac Lab and MuJoCo." autoplay="" controls="" controlslist="nodownload" loop="" muted="" playsinline="" poster="../videos/dexreach_overview_poster.jpg?v=abe381e0043e" preload="metadata">
-<source src="../videos/dexreach_overview.mp4?v=b78ec95f1c6c" type="video/mp4"/>
+<video aria-label="DexReach overview video: autonomous Dual RealHand A7-L6 RGB-D cup pick-and-place with full-body reactive evasion on RTX 5070 Ti and Jetson Orin NX, autonomous visuo-tactile grasp verification and ZED 2i obstacle evasion, live VR-teleoperated orientation and tabletop safety filtering, and autonomous multi-embodiment planning and RL rollouts in Isaac Lab and MuJoCo." autoplay="" controls="" controlslist="nodownload" loop="" muted="" playsinline="" poster="../videos/dexreach_overview_poster.jpg?v=5fe55462c921" preload="metadata">
+<source src="../videos/dexreach_overview.mp4?v=20fc0bc330e0" type="video/mp4"/>
 <a href="../videos/dexreach_overview.mp4">Open the MP4 overview.</a>
 </video>
-<figcaption>Physical Dual RealHand A7–L6 demonstrations across desktop RTX 5070 Ti and embedded Jetson Orin NX hardware, live VR orientation and tabletop safety filtering, visuo-tactile grasp verification, ZED 2i obstacle evasion, and multi-embodiment simulation in NVIDIA Isaac Lab and MuJoCo.</figcaption>
+<figcaption>Autonomous Dual RealHand A7–L6 hardware executions (RGB-D cup pick-and-place with full-body reactive evasion on desktop RTX 5070 Ti and embedded Jetson Orin NX, visuo-tactile grasp verification, and ZED 2i moving-obstacle evasion), live VR-teleoperated safety-filtering tests (18° cup-tilt limit and tabletop collision stop), and autonomous multi-embodiment planning and RL rollouts in NVIDIA Isaac Lab and MuJoCo.</figcaption>
 </figure>
         </div>
       </section>
@@ -78,52 +78,53 @@
       </section>
       <section class="gdf-section" id="demonstrations">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Simulation Demonstrations</h2>
-<div class="dx-gallery" role="group" aria-label="Recorded grasps rendered in Isaac Lab">
+          <h2 class="gdf-h2">Autonomous Simulation Demonstrations</h2>
+          <div class="gdf-prose"><p>All simulation recordings below show autonomous whole-body grasp synthesis, collision-free motion generation, and contact-rich bimanual execution in NVIDIA Isaac Lab with zero teleoperation or scripted object attachment.</p></div>
+<div class="dx-gallery" role="group" aria-label="Autonomous grasps rendered in Isaac Lab">
       <figure>
         <video width="1536" height="864" controls muted playsinline preload="metadata" poster="./static/videos/xarm7_l6_mustard_poster.jpg?v=ab1fde67d675" aria-label="xArm7 with an L6 hand grasping a mustard bottle">
           <source src="./static/videos/xarm7_l6_mustard.mp4?v=92e59851e221" type="video/mp4">
           <a href="./static/videos/xarm7_l6_mustard.mp4">Open the recording.</a>
         </video>
-        <figcaption><strong>xArm7-L6</strong><span>Mustard bottle</span></figcaption>
+        <figcaption><strong>xArm7-L6</strong><span>Autonomous · Mustard bottle</span></figcaption>
       </figure>
       <figure>
         <video width="1536" height="864" controls muted playsinline preload="metadata" poster="./static/videos/franka_leap_soup_poster.jpg?v=28ca230ed6a7" aria-label="Franka arm with a LEAP Hand grasping a soup can">
           <source src="./static/videos/franka_leap_soup.mp4?v=23aed2617e19" type="video/mp4">
           <a href="./static/videos/franka_leap_soup.mp4">Open the recording.</a>
         </video>
-        <figcaption><strong>Franka-LEAP</strong><span>Soup can</span></figcaption>
+        <figcaption><strong>Franka-LEAP</strong><span>Autonomous · Soup can</span></figcaption>
       </figure>
       <figure>
         <video width="2560" height="1360" controls muted playsinline preload="metadata" poster="./static/videos/franka_ability_soup_poster.jpg?v=eb3772f4b96d" aria-label="Franka arm with an Ability Hand grasping a soup can">
           <source src="./static/videos/franka_ability_soup.mp4?v=58f3d9b99273" type="video/mp4">
           <a href="./static/videos/franka_ability_soup.mp4">Open the recording.</a>
         </video>
-        <figcaption><strong>Franka-Ability</strong><span>Soup can</span></figcaption>
+        <figcaption><strong>Franka-Ability</strong><span>Autonomous · Soup can</span></figcaption>
       </figure>
       <figure>
         <video width="1920" height="1080" controls muted playsinline preload="metadata" poster="./static/videos/g1_dex3_box_poster.jpg?v=d309aea74db8" aria-label="Unitree G1 with a Dex3 hand lifting a box">
           <source src="./static/videos/g1_dex3_box.mp4?v=33b53fd89e22" type="video/mp4">
           <a href="./static/videos/g1_dex3_box.mp4">Open the recording.</a>
         </video>
-        <figcaption><strong>G1-Dex3</strong><span>Box</span></figcaption>
+        <figcaption><strong>G1-Dex3</strong><span>Autonomous · Box</span></figcaption>
       </figure>
     </div>
-          <h3 class="gdf-h3" id="xarm7-leap">xArm7–LEAP Pick and Place</h3>
+          <h3 class="gdf-h3" id="xarm7-leap">Autonomous xArm7–LEAP Multi-Object Pick and Place</h3>
 <figure class="gdf-overview">
       <video width="2050" height="1004" controls muted playsinline preload="metadata" poster="./static/media/xarm7-leap-isaac.jpg?v=c43b055d9aa9" aria-labelledby="xarm7-leap-caption">
         <source src="./static/media/xarm7-leap-isaac.mp4?v=a26cef8fbf85" type="video/mp4">
         <a href="./static/media/xarm7-leap-isaac.mp4">Open the xArm7–LEAP recording.</a>
       </video>
-      <figcaption id="xarm7-leap-caption">xArm7–LEAP pick-and-place with a tomato soup can, sugar box, and mustard bottle in Isaac Lab.</figcaption>
+      <figcaption id="xarm7-leap-caption">Autonomous xArm7–LEAP multi-object pick-and-place across a tomato soup can, sugar box, and mustard bottle in Isaac Lab.</figcaption>
     </figure>
-          <h3 class="gdf-h3" id="key-insertion">Bimanual Key Insertion</h3>
+          <h3 class="gdf-h3" id="key-insertion">Autonomous Dual A7–L6 Bimanual Key Insertion</h3>
 <figure class="gdf-overview">
-      <video controls muted playsinline preload="none" poster="./static/media/a7-key-insertion-isaac.jpg" aria-labelledby="key-insertion">
+      <video controls muted playsinline preload="none" poster="./static/media/a7-key-insertion-isaac.jpg" aria-labelledby="key-insertion-caption">
         <source src="./static/media/a7-key-insertion-isaac.mp4" type="video/mp4">
-
-        <a href="./static/media/a7-key-insertion-isaac.mp4">Open the bimanual key insertion recording.</a>
+        <a href="./static/media/a7-key-insertion-isaac.mp4">Open the autonomous bimanual key insertion recording.</a>
       </video>
+      <figcaption id="key-insertion-caption">Autonomous Dual RealHand A7–L6 contact-rich bimanual key insertion in Isaac Lab.</figcaption>
     </figure>
         </div>
       </section>
