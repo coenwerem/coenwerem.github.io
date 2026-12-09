@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'CMU Sans Serif', sans-serif">
   <title>Dual A7-L6 Platform Component Labels and Cup Relocation Direction</title>
-  <desc>Callouts identify the RPLIDAR S2 Pro, Dual A7-L6 robot, ZED 2i stereo camera, Jetson Orin NX board, tabletop workspace, initial cup position, schematic relocation arrow from left to right, and placement target.</desc>
+  <desc>Callouts identify the RPLIDAR S2 Pro, Dual A7-L6 robot, ZED 2i stereo camera, Jetson Orin NX board, tabletop workspace, initial object position, schematic relocation arrow from left to right, and placement target.</desc>
   <defs>
     <filter id="platform-label-box" x="-0.05" y="-0.22" width="1.10" height="1.44" color-interpolation-filters="sRGB">
       <feFlood flood-color="#ffffff" flood-opacity="0.92" result="label-background"/>
@@ -43,7 +43,7 @@
     <text filter="url(#platform-label-box)" x="460" y="172">RPLIDAR S2 Pro</text>
     <text filter="url(#platform-label-box)" x="725" y="432">Dual A7–L6 Robot</text>
     <text filter="url(#platform-label-box)" x="1520" y="112" text-anchor="end">ZED 2i Stereo Camera</text>
-    <text filter="url(#platform-label-box)" x="855" y="592">Initial Cup Position</text>
+    <text filter="url(#platform-label-box)" x="855" y="592">Initial Object Position</text>
     <text filter="url(#platform-label-box)" x="1105" y="925">Placement Target</text>
     <text filter="url(#platform-label-box)" x="1755" y="1098" text-anchor="end">Jetson Orin NX (8 GB)</text>
   </g>
