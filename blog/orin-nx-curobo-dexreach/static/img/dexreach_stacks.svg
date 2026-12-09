@@ -12,12 +12,12 @@
   </defs>
 
   <rect x="0" y="0" width="1100" height="440" rx="10" fill="#ffffff"/>
-  <text x="26" y="32" font-size="18" font-weight="700" fill="#1a202c">Three Measured Software Stacks on Jetson Orin NX (8 GB, 7607 MB Reported)</text>
+  <text x="26" y="32" font-size="18" font-weight="700" fill="#1a202c">cuRobo and DexReach Deployment Evaluations on Jetson Orin NX</text>
 
   <!-- ==================== TRACK 1: NATIVE CUROBO BENCHMARKS ==================== -->
   <rect x="20" y="48" width="1060" height="114" rx="8" fill="#f2f7fd" stroke="#90b4df" stroke-width="1.5"/>
   <rect x="34" y="58" width="236" height="22" rx="4" fill="#0d47a1"/>
-  <text x="152" y="73.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1. NATIVE CUROBO BENCHMARKS</text>
+  <text x="152" y="73.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1. NATIVE cuRobo C++ PLANNING</text>
 
   <rect x="36" y="90" width="210" height="58" rx="6" fill="#ffffff" stroke="#0d47a1" stroke-width="1.4"/>
   <text x="141" y="113" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Prepared Workloads</text>
@@ -38,7 +38,7 @@
   <!-- ==================== TRACK 2: DEXREACH PYTHON REPLAY ==================== -->
   <rect x="20" y="176" width="1060" height="114" rx="8" fill="#f7f8fa" stroke="#b0bec5" stroke-width="1.5"/>
   <rect x="34" y="186" width="286" height="22" rx="4" fill="#3d5364"/>
-  <text x="177" y="201.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2. DEXREACH PYTHON REPLAY (rev 51ed74c)</text>
+  <text x="177" y="201.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2. GRASP PLANNING FROM RECORDED DEPTH</text>
 
   <rect x="36" y="218" width="210" height="58" rx="6" fill="#ffffff" stroke="#3d5364" stroke-width="1.4"/>
   <text x="141" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Recorded RealSense Depth</text>
@@ -47,14 +47,14 @@
   <line x1="246" y1="247" x2="294" y2="247" stroke="#3d5364" stroke-width="2" marker-end="url(#arr-s)"/>
 
   <rect x="298" y="218" width="210" height="58" rx="6" fill="#ffffff" stroke="#3d5364" stroke-width="1.4"/>
-  <text x="403" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Resident Mapper Fusion</text>
+  <text x="403" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Depth Reconstruction</text>
   <text x="403" y="261" font-size="11.5" fill="#475569" text-anchor="middle">1.51–1.52 s, 0.87 mm vs desktop</text>
 
   <line x1="508" y1="247" x2="556" y2="247" stroke="#3d5364" stroke-width="2" marker-end="url(#arr-s)"/>
 
   <rect x="560" y="218" width="225" height="58" rx="6" fill="#ffffff" stroke="#3d5364" stroke-width="1.4"/>
-  <text x="672.5" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Hand-First Grasp Funnel</text>
-  <text x="672.5" y="261" font-size="11.5" fill="#475569" text-anchor="middle">A1/A2 -> B LP -> C IK+arm (178 s)</text>
+  <text x="672.5" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Grasp Planning Pipeline</text>
+  <text x="672.5" y="261" font-size="11.5" fill="#475569" text-anchor="middle">Sampling + LP + arm IK (178 s)</text>
 
   <line x1="785" y1="247" x2="833" y2="247" stroke="#3d5364" stroke-width="2" marker-end="url(#arr-s)"/>
 
@@ -65,7 +65,7 @@
   <!-- ==================== TRACK 3: DEXREACH NATIVE MAPPER + MPC ==================== -->
   <rect x="20" y="304" width="1060" height="118" rx="8" fill="#f1faf3" stroke="#a5d6a7" stroke-width="1.5"/>
   <rect x="34" y="314" width="352" height="22" rx="4" fill="#2e7d32"/>
-  <text x="210" y="329.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3. DEXREACH NATIVE MAPPER + MPC (rev 13b3fa4)</text>
+  <text x="210" y="329.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3. NATIVE DEPTH MAPPING AND CONTROL</text>
 
   <rect x="36" y="346" width="210" height="60" rx="6" fill="#ffffff" stroke="#2e7d32" stroke-width="1.4"/>
   <text x="141" y="370" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Downsampled Depth</text>
@@ -82,6 +82,6 @@
   <text x="579" y="392" font-size="10.5" fill="#2e7d32" text-anchor="middle">CUDA grid</text>
 
   <rect x="619" y="346" width="441" height="60" rx="6" fill="#ffffff" stroke="#2e7d32" stroke-width="1.6"/>
-  <text x="839.5" y="370" font-size="13" font-weight="700" fill="#2e7d32" text-anchor="middle">Native C++ Scene + MPC Reach Loop (10 iters)</text>
-  <text x="839.5" y="390" font-size="11.5" fill="#334155" text-anchor="middle">264.6 ms mean MPC step  |  1.27 s simulated reach (fake quintic controller)</text>
+  <text x="839.5" y="370" font-size="13" font-weight="700" fill="#2e7d32" text-anchor="middle">Native C++ Model Predictive Control (10 iterations)</text>
+  <text x="839.5" y="390" font-size="11.5" fill="#334155" text-anchor="middle">264.6 ms mean step  |  Simulated-time convergence: 1.27 s</text>
 </svg>
