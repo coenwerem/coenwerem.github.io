@@ -45,14 +45,14 @@
         <a class="gdf-btn" href="#" data-coming-soon><i class="fab fa-github" aria-hidden="true"></i><span>Code (Coming Soon)</span></a>
         <a class="gdf-btn" href="#" data-coming-soon><i class="fas fa-file-pdf" aria-hidden="true"></i><span>Paper (Coming Soon)</span></a>
         <a class="gdf-btn" href="#architecture"><i class="fas fa-sitemap" aria-hidden="true"></i><span>Architecture</span></a>
-        <a class="gdf-btn" href="../blog/orin-nx-curobo-dexreach/"><i class="fas fa-microchip" aria-hidden="true"></i><span>Orin NX Engineering Post</span></a>
+        <a class="gdf-btn" href="../blog/orin-nx-curobo-dexreach/?v=20261209-task-aware"><i class="fas fa-microchip" aria-hidden="true"></i><span>Orin NX Engineering Post</span></a>
         <a class="gdf-btn" href="#demonstrations"><i class="fas fa-play" aria-hidden="true"></i><span>Demonstrations</span></a>
       </div>
     </header>
     <main id="main">
       <section class="gdf-section dx-intro" id="overview" aria-label="Overview">
         <div class="gdf-wrap">
-          <div class="gdf-prose"><p>DexReach is a GPU-accelerated Python package built on <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">NVIDIA cuRobo</a>, Warp, and Isaac Lab for whole-body dexterous grasp synthesis, transfer-aware motion generation, and online reactive safety filtering across desktop RTX workstations and Jetson Orin NX edge compute. Below, the overview video pairs autonomous 26-DoF Dual RealHand A7–L6 hardware executions and live VR-teleoperated safety-filtering tests with autonomous multi-embodiment simulation.</p></div>
+          <div class="gdf-prose"><p>DexReach is a GPU-accelerated Python package built on <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">NVIDIA cuRobo</a>, Warp, and Isaac Lab for whole-body dexterous grasp synthesis, task-aware motion generation, and online reactive safety filtering across desktop RTX workstations and Jetson Orin NX edge compute. Below, the overview video pairs autonomous 26-DoF Dual RealHand A7–L6 hardware executions and live VR-teleoperated safety-filtering tests with autonomous multi-embodiment simulation.</p></div>
 <figure class="gdf-overview dx-demo">
 <video aria-label="DexReach overview: physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo." autoplay="" controls="" controlslist="nodownload" loop="" muted="" playsinline="" poster="../videos/dexreach_overview_poster.jpg?v=12fe905cae61" preload="metadata">
 <source src="../videos/dexreach_overview.mp4?v=1f0e3d091eab" type="video/mp4"/>
@@ -65,7 +65,7 @@
       <section class="gdf-section gdf-section--alt" id="architecture" aria-label="System Architecture and NVIDIA Stack">
         <div class="gdf-wrap">
           <h2 class="gdf-h2">System Architecture &amp; NVIDIA Stack</h2>
-          <div class="gdf-prose"><p>DexReach layers reachable whole-body grasp synthesis, transfer-aware ranking, and contact-constrained trajectory optimization directly over GPU-batched NVIDIA Warp TSDF reconstruction, cuRobo kinematics and signed-distance queries, Isaac Lab contact verification, and portable CUDA execution from desktop RTX GPUs to Jetson Orin NX 16 GB edge modules.</p></div>
+          <div class="gdf-prose"><p>DexReach layers reachable whole-body grasp synthesis, task-aware ranking, and contact-constrained trajectory optimization directly over GPU-batched NVIDIA Warp TSDF reconstruction, cuRobo kinematics and signed-distance queries, Isaac Lab contact verification, and portable CUDA execution from desktop RTX GPUs to Jetson Orin NX 16 GB edge modules.</p></div>
           <figure class="gdf-overview dx-demo">
             <img src="./static/media/architecture_overview.png?v=20261208a" width="2162" height="1937" loading="lazy" alt="DexReach offline planning architecture layered over NVIDIA Warp, cuRobo and cuRoboV2, Isaac Lab, and CUDA from desktop RTX GPUs to Jetson Orin NX 16 GB.">
             <figcaption>Offline planning pipeline and multi-embodiment task scope layered on NVIDIA Warp, cuRobo/cuRoboV2, Isaac Lab, and CUDA across desktop RTX workstations and Jetson Orin NX 16 GB edge modules.</figcaption>
