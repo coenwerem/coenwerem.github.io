@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX | Clinton Enwerem</title>
-  <meta name="description" content="Deploying NVIDIA cuRobo and DexReach on an 8 GB Jetson Orin NX with native C++ execution, CUDA artifact export, and physical robot validation.">
+  <meta name="description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/">
   <meta property="og:title" content="Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX">
-  <meta property="og:description" content="Deploying NVIDIA cuRobo and DexReach on an 8 GB Jetson Orin NX with native C++ execution, CUDA artifact export, and physical robot validation.">
+  <meta property="og:description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/static/img/workcell.jpg">
   <meta property="og:image:alt" content="Dual RealHand A7-L6 robot, RPLIDAR S2 Pro, ZED 2i stereo camera, Jetson Orin NX 8 GB module, and red cup on the calibrated tabletop workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX">
-  <meta name="twitter:description" content="Deploying NVIDIA cuRobo and DexReach on an 8 GB Jetson Orin NX with native C++ execution, CUDA artifact export, and physical robot validation.">
+  <meta name="twitter:description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
   <meta name="twitter:image" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/static/img/workcell.jpg">
   <link rel="icon" type="image/png" href="../../images/favicon/favicon-32x32.png">
   <style>
@@ -76,8 +76,8 @@
       </aside>
       <article class="blog-body">
 <!-- BODY:start -->
-<p>I deployed NVIDIA cuRobo and <a href="../../dexreach/">DexReach</a> on an 8 GB Jetson Orin NX, integrating device-compatible CUDA artifact export, native ARM64 C++ planning, memory-bounded grasp planning, and CPU/GPU online safety filtering. The native runtime solved 2583 of 2590 Franka motion problems at each tested payload. With the Orin NX serving the online safety filter, the physical Dual RealHand A7–L6 robot completed autonomous cup acquisition, obstacle evasion, and upright placement without spilling or dropping the cup.</p>
-<p>The deployment connects offline grasp and motion planning with filtering during robot execution. I evaluated native cuRobo solvers against an RTX 5070 Ti reference, exercised DexReach&#39;s Python planning pipeline on recorded and known-mesh inputs, integrated native depth mapping with simulated reaching, and ran the online safety filter on physical hardware. The results below identify the compute configuration and execution environment for each workload; trajectories planned on the Orin NX and replayed in Isaac Lab are distinguished from physical robot executions.</p>
+<p>I deployed and benchmarked NVIDIA cuRobo and <a href="../../dexreach/">DexReach</a> on an 8 GB Jetson Orin NX, using an RTX 5070 Ti as a workstation reference for native planning and online safety filtering. The cuRobo evaluation covers native ARM64 C++ motion planning and inverse kinematics; the DexReach evaluation covers depth reconstruction, grasp and motion planning, and hybrid CPU/GPU online safety filtering.</p>
+<p>Native cuRobo solved 2583 of 2590 Franka motion problems at both 0 kg and 3 kg payloads, matching the workstation’s solved set. On the physical 26-DoF Dual RealHand A7–L6 robot, DexReach’s online filter enforced collision, tilt, and grasp-wrench constraints during autonomous object relocation, recording a 36 ms median solve time and 54.2 ms median host round-trip time.</p>
 <figure>
   <div class="blog-platform-image"><img src="static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, RPLIDAR S2 Pro, ZED 2i stereo camera, Jetson Orin NX 8 GB module, and red cup on the calibrated tabletop workspace" loading="lazy"><svg class="blog-platform-annotations" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'CMU Sans Serif', sans-serif">
   <title>Dual A7-L6 Platform Component Labels and Cup Relocation Direction</title>
