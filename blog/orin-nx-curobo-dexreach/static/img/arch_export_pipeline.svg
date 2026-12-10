@@ -52,8 +52,8 @@
     <text x="953.5" y="359" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">Native Runtime Validation</text>
     <text x="953.5" y="377" font-size="12" fill="#334155" text-anchor="middle">IK: 3 s  |  Motion: 8 s</text>
     <line x1="865" y1="390" x2="1042" y2="390" stroke="#c8e6c9" stroke-width="1" />
-    <text x="953.5" y="409" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">2583 / 2590 solved (99.73%)</text>
-    <text x="953.5" y="428" font-size="12" fill="#334155" text-anchor="middle">75.5 ms mean (0 kg)</text>
-    <text x="953.5" y="446" font-size="12" fill="#334155" text-anchor="middle">3312 MB peak board RAM</text>
+    <text x="953.5" y="409" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">2,583 / 2,590 solved (99.73%)</text>
+    <text x="953.5" y="428" font-size="12" fill="#334155" text-anchor="middle">67.7 ms median / 75.5 ms mean (0 kg)</text>
+    <text x="953.5" y="446" font-size="12" fill="#334155" text-anchor="middle">3,312 MB peak board RAM</text>
   </g>
 </svg>

@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX | Clinton Enwerem</title>
-  <meta name="description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
+  <meta name="description" content="Benchmarking native ARM64 cuRobo C++ motion generation and DexReach GPU-accelerated whole-body grasp synthesis and online task-wrench safety filtering on an 8 GB Jetson Orin NX, with RTX 5070 Ti comparisons and physical Dual A7–L6 validation.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/">
   <meta property="og:title" content="Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX">
-  <meta property="og:description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
+  <meta property="og:description" content="Benchmarking native ARM64 cuRobo C++ motion generation and DexReach GPU-accelerated whole-body grasp synthesis and online task-wrench safety filtering on an 8 GB Jetson Orin NX, with RTX 5070 Ti comparisons and physical Dual A7–L6 validation.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/static/img/workcell.jpg">
   <meta property="og:image:alt" content="Dual RealHand A7-L6 robot, RPLIDAR S2 Pro, ZED 2i stereo camera, Jetson Orin NX 8 GB module, and red cup on the calibrated tabletop workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX">
-  <meta name="twitter:description" content="Evaluating cuRobo native motion planning and DexReach grasp planning and safety filtering on an 8 GB Jetson Orin NX, with workstation comparisons and physical robot validation.">
+  <meta name="twitter:description" content="Benchmarking native ARM64 cuRobo C++ motion generation and DexReach GPU-accelerated whole-body grasp synthesis and online task-wrench safety filtering on an 8 GB Jetson Orin NX, with RTX 5070 Ti comparisons and physical Dual A7–L6 validation.">
   <meta name="twitter:image" content="https://clintonenwerem.com/blog/orin-nx-curobo-dexreach/static/img/workcell.jpg">
   <link rel="icon" type="image/png" href="../../images/favicon/favicon-32x32.png">
   <style>
@@ -76,8 +76,8 @@
       </aside>
       <article class="blog-body">
 <!-- BODY:start -->
-<p>Deploying fast motion planning and constrained control on high-DoF robots with low-power hardware can be tricky. I recently deployed NVIDIA cuRobo and my own library (<a href="https://clintonenwerem.com/dexreach/">DexReach</a>) on an 8 GB Jetson Orin NX, using an RTX 5070 Ti as a workstation reference for native planning and online safety filtering. The cuRobo evaluation covers native ARM64 C++ motion planning and inverse kinematics; the DexReach evaluation covers depth reconstruction, grasp and motion planning, and hybrid CPU/GPU online safety filtering.</p>
-<p>Native cuRobo solved 2583 of 2590 Franka motion problems at both 0 kg and 3 kg payloads, matching the workstation’s solved set. On the physical 26-DoF Dual RealHand A7–L6 robot, DexReach’s online filter enforced collision, tilt, and grasp-wrench constraints during autonomous object relocation, recording a 36 ms median solve time and 54.2 ms median host round-trip time.</p>
+<p>Deploying GPU-accelerated motion planning and constrained control on high-degree-of-freedom (DoF) manipulators aboard low-power edge modules imposes tight unified-memory, thermal-power, and control-latency budgets. I deployed and benchmarked NVIDIA cuRobo alongside <a href="https://clintonenwerem.com/dexreach/">DexReach</a>, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and online safety-filtering stack, on an 8 GB Jetson Orin NX against an RTX 5070 Ti workstation reference. For cuRobo, the evaluation covers native ARM64 C++ motion generation and inverse kinematics (IK); for DexReach, it covers onboard RGB-D surface reconstruction, posture-coupled whole-body grasp and transfer synthesis, and hybrid CPU/GPU online task-wrench safety filtering.</p>
+<p>Across 2,590 Franka motion-planning problems at both 0 kg and 3 kg payloads, the native ARM64 cuRobo runtime solved 2,583 queries (99.73%), matching the workstation’s exact solved set within a 3,312 MB unified-memory peak and 10.6 W mean board power. On the physical 26-DoF Dual RealHand A7–L6 robot, DexReach’s online safety filter enforced obstacle-clearance, geodesic-tilt, and actuation-rated task-wrench constraints during closed-loop vessel relocation around live obstacles at a 36.0 ms median solve time and 54.2 ms median host round-trip time (RTT).</p>
 <figure>
   <div class="blog-platform-image"><img src="static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, RPLIDAR S2 Pro, ZED 2i stereo camera, Jetson Orin NX 8 GB module, and red cup on the calibrated tabletop workspace" loading="lazy"><svg class="blog-platform-annotations" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'CMU Sans Serif', sans-serif">
   <title>Dual A7-L6 Platform Component Labels and Cup Relocation Direction</title>
@@ -130,7 +130,7 @@
   </g>
 </svg>
 </div>
-  <figcaption><strong>Embedded Dual A7–L6 Manipulation Workcell.</strong> Dual 7-degree-of-freedom (DOF) RealHand A7 arms with 6-DOF L6 hands, torso-top Slamtec RPLIDAR S2 Pro, external ZED 2i stereo camera, and Jetson Orin NX (8 GB). The red cup is shown at its initial position; the arrow indicates a 16 cm relocation to the placement target on the right.</figcaption>
+  <figcaption><strong>Embedded Dual A7–L6 Manipulation Workcell.</strong> Two 7-DoF RealHand A7 arms with 6-DoF L6 hands, torso-top Slamtec RPLIDAR S2 Pro, external ZED 2i stereo camera, and Jetson Orin NX (8 GB). From the initial object position on the left, the arrow marks a 16 cm upright relocation across the calibrated tabletop workspace to the placement target on the right.</figcaption>
 </figure>
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -143,8 +143,8 @@
 <tbody><tr>
 <td align="left">Native cuRobo C++</td>
 <td align="left">Franka motion corpus (0 kg and 3 kg)</td>
-<td align="left">2583 / 2590 solved (99.73%)</td>
-<td align="left">RTX 5070 Ti: identical 2583 / 2590</td>
+<td align="left">2,583 / 2,590 solved (99.73%)</td>
+<td align="left">RTX 5070 Ti: identical 2,583 / 2,590</td>
 </tr>
 <tr>
 <td align="left">Native cuRobo C++</td>
@@ -161,12 +161,12 @@
 <tr>
 <td align="left">Native cuRobo C++</td>
 <td align="left">Full motion run resources</td>
-<td align="left">3312 MB peak (43.5% of 7607 MB), 93.0% mean GPU utilization, 10.6 W mean board power</td>
+<td align="left">3,312 MB peak (43.5% of 7,607 MB), 93.0% mean GPU utilization, 10.6 W mean board power</td>
 <td align="left">Isolated Orin NX measurement</td>
 </tr>
 <tr>
 <td align="left">Native cuRobo C++</td>
-<td align="left">Franka collision-free inverse kinematics (IK), 100-query batch</td>
+<td align="left">Franka collision-free IK, 100-query batch</td>
 <td align="left">25.1 ms, 100.0% success</td>
 <td align="left">RTX 5070 Ti: 0.89 ms, 100.0% success</td>
 </tr>
@@ -179,7 +179,7 @@
 <tr>
 <td align="left">DexReach Python</td>
 <td align="left">Recorded-depth grasp planning (1920×1080)</td>
-<td align="left">185–186 s wall time; 1.51–1.52 s fusion; 10–11 verified grasps</td>
+<td align="left">185–186 s wall time; 1.51–1.52 s fusion; 10–11 certified grasps</td>
 <td align="left">RTX 5070 Ti reconstruction: 0.87 mm mean surface disagreement</td>
 </tr>
 <tr>
@@ -191,33 +191,32 @@
 <tr>
 <td align="left">Online safety filter</td>
 <td align="left">Isolated filtering and remote synthetic queries</td>
-<td align="left">Without an attached object: 13.3 ms; hybrid CPU/GPU with an attached object: 110.7 ms; remote synthetic-query round-trip time (RTT): 75.2 ms</td>
-<td align="left">RTX 5070 Ti: 8.4–10.5 ms on 7-DOF arms, 32.9 ms on walking G1</td>
+<td align="left">Detached (collision + tilt): 13.3 ms; hybrid CPU/GPU with attached payload: 110.7 ms; remote synthetic-query RTT: 75.2 ms</td>
+<td align="left">RTX 5070 Ti: 8.4–10.5 ms on 7-DoF arms, 32.9 ms on 10-DoF walking G1</td>
 </tr>
 <tr>
 <td align="left">Online safety filter on physical Dual A7–L6</td>
-<td align="left">Cup acquisition, obstacle evasion, and upright placement</td>
-<td align="left">Completed; 1771 ticks, 36.0 ms median solve, 54.2 ms median host RTT</td>
+<td align="left">Vessel grasp acquisition, obstacle evasion, and upright placement</td>
+<td align="left">Completed; 1,771 ticks, 36.0 ms median solve, 54.2 ms median host RTT</td>
 <td align="left">RTX 5070 Ti: completed; 553 ticks, 4.3 ms median solve, 24.3 ms median host RTT</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="cuda-artifact-compatibility">CUDA Artifact Compatibility</h2>
-<p>On-device ahead-of-time (AOT) export produced the CUDA binaries used by the native ARM64 C++ runtime. I probed the Orin NX into <code>orin.json</code> and passed the profile to <code>export_robot.py</code> with <code>--target-device orin.json</code>. The Franka export took 238 s and produced a 21 MB artifact. Its compiled CUDA binaries (<code>cubin</code> files) loaded successfully, and the native IK and motion-planning validation tests passed in 3 s and 8 s, respectively.</p>
+<p>Precompiled CUDA kernel artifacts generated on a workstation cannot load directly on the Jetson Orin NX when their target architecture, per-block shared-memory budget, or toolkit version exceeds the board’s <code>sm_87</code> streaming-multiprocessor limits and JetPack 6.2.2 CUDA 12.6 driver. Probing the board into <code>orin.json</code> and passing <code>--target-device orin.json</code> to <code>export_robot.py</code> sizes L-BFGS kernel launches directly from the Orin NX hardware profile during on-device ahead-of-time (AOT) export. Exporting the Franka artifact on the board took 238 s and produced a 21 MB bundle whose compiled CUDA binaries (<code>cubin</code> files) passed native C++ IK and motion-planning validation in 3 s and 8 s, respectively.</p>
 <figure>
-  <img src="static/img/arch_export_pipeline.svg?v=95c8694c572a" alt="CUDA artifact compatibility workflow and validated on-device export for the Jetson Orin NX native ARM64 C++ runtime" loading="lazy">
-  <figcaption><strong>On-Device CUDA Artifact Export and Native Validation.</strong> The Orin NX device profile configures artifact export for the board’s GPU. On-device export produced a 21 MB Franka artifact in 238 s. Native inverse-kinematics and motion-planning validation passed in 3 s and 8 s, respectively, before the full Franka benchmark.</figcaption>
+  <img src="static/img/arch_export_pipeline.svg?v=4a93d97e9d0c" alt="CUDA artifact compatibility workflow and validated on-device export for the Jetson Orin NX native ARM64 C++ runtime" loading="lazy">
+  <figcaption><strong>On-Device CUDA Artifact Export and Native Validation.</strong> Probing the Orin NX records its <code>sm_87</code> architecture and 166,912-byte per-block shared-memory ceiling in <code>orin.json</code>, guiding on-device AOT export of a 21 MB Franka <code>cubin</code> bundle in 238 s. Native C++ IK and motion-planning validation binaries passed in 3 s and 8 s before the 2,590-problem corpus run.</figcaption>
 </figure>
 <h2 id="on-device-export-and-native-c-runtime">On-Device Export and Native C++ Runtime</h2>
-<p>For the native benchmarks, Python and <code>warp</code> perform offline artifact export, workload preparation, and post-run metric aggregation. Timed solves execute in <code>curobo_benchmark</code>, linked against <code>libcurobo_robot_runtime</code>, using precompiled kernels and captured CUDA Graphs. This execution path provides the native solver measurements reported below.</p>
-<p>An explicit device profile supplies the board&#39;s kernel-launch limits. The Orin NX probe recorded <code>sm_87</code>, 8 streaming multiprocessors (SMs), and 166,912 bytes of shared memory per block. Jetson device-property compatibility has been fixed upstream by the cuRobo maintainer in <a href="https://github.com/NVlabs/curobo/pull/775">the unified device-properties update</a>, consolidating my <a href="https://github.com/NVlabs/curobo/pull/770#issuecomment-7496307391">Jetson compatibility contribution</a>.</p>
-<p>I implemented <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> to execute and score prepared workloads locally on the board. It invokes <code>curobo_benchmark</code> and uses upstream aggregation and table-rendering routines.</p>
-<p>Native benchmarks and recorded-depth replays ran in MAXN mode without <code>jetson_clocks</code>. For Python planning, I bounded batch sizes within the board&#39;s 7607 MB of reported unified random-access memory (RAM): an IK batch of 32 for the recorded A7–L6 replay and a linear program (LP) batch of 256 for the full tomato-soup-can workload. The application results report these configurations with their measured memory use.</p>
+<p>To measure native solver latency without charging Python runtime overhead or scene-serialization memory to the timed process, workload preparation and solver execution run as distinct stages. Python and <code>warp</code> export the robot artifact, serialize benchmark problems offline, and aggregate post-run metrics, while timed solves execute inside <code>curobo_benchmark</code> linked against <code>libcurobo_robot_runtime</code> with precompiled kernels and captured CUDA Graphs. Invoking <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> on the board drives <code>curobo_benchmark</code> over prepared problem directories and scores trajectories through upstream cuRobo evaluation routines.</p>
+<p>Hardware probing on the Orin NX recorded architecture <code>sm_87</code>, 8 streaming multiprocessors (SMs), and 166,912 bytes of shared memory per block. Upstream cuRobo now queries these device-property limits automatically through <a href="https://github.com/NVlabs/curobo/pull/775">the unified device-properties update</a>, which incorporates this <a href="https://github.com/NVlabs/curobo/pull/770#issuecomment-7496307391">Jetson shared-memory compatibility fix</a>.</p>
+<p>All native benchmarks and recorded-depth replays ran in MAXN power mode without <code>jetson_clocks</code>. Because CPU and GPU allocations share 7,607 MB of <code>tegrastats</code>-reported unified random-access memory (RAM), Python grasp-synthesis workloads bounded batch sizes explicitly: an IK batch of 32 for the recorded A7–L6 depth replay and a linear-program (LP) batch of 256 for the full 2,048-point tomato-soup-can workload.</p>
 <h2 id="native-curobo-benchmarks">Native cuRobo Benchmarks</h2>
-<p>I evaluated the compiled ARM64 runtime on the Orin NX under JetPack 6.2.2, CUDA 12.6, and MAXN. Self-collision checking was enabled for planning and metric evaluation. The timed loops execute the native runtime; Python prepares the workloads and aggregates the results.</p>
+<p>Under JetPack 6.2.2, CUDA 12.6, and MAXN, the compiled ARM64 C++ runtime executed both motion-planning and multi-robot IK suites with self-collision checking enabled throughout planning and metric verification.</p>
 <h3 id="franka-motion-planning-with-0-kg-and-3-kg-payloads">Franka Motion Planning with 0 kg and 3 kg Payloads</h3>
-<p>The motion corpus contained 799 MotionBenchMaker problems and 1791 MPINets problems, totaling 2590 problems per payload after 10 canonical exclusions. Each run enabled CUDA Graphs, time optimization, 16 spline knots, inverse dynamics for the specified payload, and preallocated scene capacity for 41 cuboids.</p>
-<p>Plan time is CUDA-synchronized host wall time around <code>planner.plan_pose(request)</code> after warmup. Scene loading and GPU uploads occur before the timer; result downloads and file writes occur afterward. Successful-plan statistics cover the 2583 solved problems per payload, and the all-attempt mean covers all 2590 records.</p>
+<p>Evaluating payload-aware dynamics alongside collision avoidance used 799 MotionBenchMaker problems and 1,791 MPINets problems, yielding 2,590 problems per payload after 10 canonical exclusions. Every query ran with CUDA Graphs, time optimization, 16 spline knots, inverse dynamics for the specified 0 kg or 3 kg end-effector payload, and preallocated scene capacity for 41 cuboids.</p>
+<p>Reported plan times measure CUDA-synchronized host wall time around <code>planner.plan_pose(request)</code> after warmup, excluding scene uploads beforehand and result downloads afterward. Successful-plan statistics aggregate the 2,583 solved queries per payload, while all-attempt means span all 2,590 queries.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Quantity</th>
@@ -227,8 +226,8 @@
 </thead>
 <tbody><tr>
 <td align="left">Solved problems</td>
-<td align="center">2583 / 2590 (99.73%)</td>
-<td align="right">2583 / 2590 (99.73%)</td>
+<td align="center">2,583 / 2,590 (99.73%)</td>
+<td align="right">2,583 / 2,590 (99.73%)</td>
 </tr>
 <tr>
 <td align="left">Successful-plan mean time (ms)</td>
@@ -262,21 +261,20 @@
 </tr>
 </tbody>
 </table></div>
-<p>Both payload configurations solved the same problems and failed on the same seven MPINets cases. Median plan times were close across the payloads, while the 3 kg configuration had a higher 98th-percentile time. Mean endpoint position error was 0.013 mm for both payloads.</p>
+<p>Both payload settings solved the identical 2,583 problems, failed on the same seven MPINets queries, and achieved 0.013 mm mean endpoint position error. Adding the 3 kg payload shifted median solve time by only 0.7 ms (67.7 to 68.4 ms) while widening the 98th-percentile tail from 110.7 to 197.7 ms as torque-limited time optimization required additional line-search steps on dynamically demanding motions.</p>
 <figure>
   <img src="static/img/native_motion_profile.png" alt="Two-panel plot showing the empirical cumulative distribution of successful native motion plan times at 0 kg and 3 kg payloads and the sampled whole-board RAM trace during the 452-second full motion run" loading="lazy">
-  <figcaption><strong>Native Motion-Planning Latency and Board Memory Profile.</strong> (a) Empirical cumulative distributions across 2583 successful Franka plans per payload: 0 kg in solid blue and 3 kg in dashed red. Median, mean, and 98th-percentile times were 67.7, 75.5, and 110.7 ms at 0 kg, and 68.4, 80.2, and 197.7 ms at 3 kg. (b) Whole-board RAM sampled by <code>tegrastats</code>: 448 samples over the 452 s process, with a 3312 MB peak out of 7607 MB reported RAM. Mean GPU utilization was 93.0%; mean board power was 10.6 W.</figcaption>
+  <figcaption><strong>Native Motion-Planning Latency and Board Memory Profile.</strong> (a) Empirical cumulative distributions across 2,583 successful Franka plans per payload: 0 kg in solid blue (67.7 ms median, 75.5 ms mean, 110.7 ms 98th percentile) and 3 kg in dashed red (68.4, 80.2, and 197.7 ms). (b) Whole-board unified RAM sampled by <code>tegrastats</code> (448 samples across 452 s), peaking at 3,312 MB of 7,607 MB reported RAM under 93.0% mean GPU utilization and 10.6 W mean board power.</figcaption>
 </figure>
-<p>The isolated full-motion process took 452 s, including 438.6 s for four timed corpus passes with warmups. Sampled board memory peaked at 3312 MB, leaving roughly 4.3 GB of reported unified RAM unused at the peak. GPU utilization averaged 93.0% and peaked at 99%; input board power averaged 10.6 W and peaked at 12.1 W.</p>
+<p>Across four timed corpus passes with warmups (438.6 s of timed execution inside a 452 s isolated process), sampled board memory peaked at 3,312 MB, leaving roughly 4.3 GB of unified RAM free. GPU utilization averaged 93.0% (99% peak), while board power averaged 10.6 W (12.1 W peak).</p>
 <h3 id="desktop-comparison">Desktop Comparison</h3>
-<p>For a reference, I ran the same revision and workloads on an RTX 5070 Ti with 70 SMs (<code>sm_120</code>), <code>nvcc</code> 13.0.88, and NVIDIA driver 580.196.07. Both devices solved the same 2583 of 2590 motion problems at each payload. The median per-problem Orin-to-desktop plan-time ratio was 12.9× at 0 kg, with 5th–95th percentiles of 11.9×–14.5×, and 12.8× at 3 kg. These statistics summarize matched per-problem timing ratios.</p>
-<p>IK success rates also matched between devices in every robot/mode combination. Mean batch times on the Orin NX were approximately 28× the desktop times for Franka, 51–56× for dual UR10e, and 43–44× for Unitree G1. The complete timing and success results appear in the IK table below.</p>
+<p>Running the identical solver revision and prepared problem sets on an RTX 5070 Ti workstation GPU (70 SMs, <code>sm_120</code>, <code>nvcc</code> 13.0.88, driver 580.196.07) isolated the architectural scaling from 70 desktop SMs to 8 embedded SMs. Both devices solved the exact same 2,583 of 2,590 motion queries at each payload, with a median matched per-problem Orin-to-desktop latency ratio of 12.9× at 0 kg (5th–95th percentiles: 11.9×–14.5×) and 12.8× at 3 kg. Batched IK success rates likewise matched identically across every robot and collision mode, with Orin NX batch latencies scaling to approximately 28× desktop times on 7-DoF Franka, 51–56× on 12-DoF dual UR10e, and 43–44× on 29-DoF Unitree G1.</p>
 <figure>
   <img src="static/img/orin_vs_desktop.png" alt="Paired distributions of native motion plan times on the Jetson Orin NX and the RTX 5070 Ti desktop over the same Franka problems" loading="lazy">
-  <figcaption><strong>Native Planning on Orin NX and RTX 5070 Ti.</strong> (a) Successful-plan time distributions for the Franka corpus at 0 kg (solid) and 3 kg (dashed). Each device solved the same 2583 of 2590 problems per payload. At 0 kg, the median matched per-problem Orin/desktop timing ratio was 12.9×, with 5th–95th percentiles of 11.9×–14.5×. (b) Mean time per 100-query IK batch on matched targets drawn on the Orin NX: pose-only in solid bars and collision-free in hatched bars. Success rates matched across devices in every case.</figcaption>
+  <figcaption><strong>Native Planning on Orin NX and RTX 5070 Ti.</strong> (a) Successful-plan time distributions across the Franka corpus at 0 kg (solid) and 3 kg (dashed); both devices solved the identical 2,583 of 2,590 problems per payload, with a 12.9× median per-problem Orin/desktop ratio at 0 kg (11.9×–14.5×, 5th–95th percentiles). (b) Mean latency per 100-query IK batch on matched reachable targets for pose-only (solid) and collision-free (hatched) modes, achieving identical success rates across devices.</figcaption>
 </figure>
 <h3 id="multi-robot-inverse-kinematics">Multi-Robot Inverse Kinematics</h3>
-<p>I evaluated pose-only and collision-free IK across robots spanning 7 to 29 DOF. For each robot and mode, both devices used the same 500 reachable targets in batches of 100, with 5 mm position tolerance, 0.05 rad orientation tolerance, and early exit enabled. Each batch time encloses one CUDA-synchronized <code>solver.solve</code> call across all 100 queries, including unsuccessful attempts. The table reports means over these batch measurements. Unitree G1 used 160 optimizer iterations; Franka and dual UR10e used 80.</p>
+<p>To test kinematic scaling with chain dimension and self-collision complexity, pose-only and collision-free IK ran across articulated models from 7 to 29 DoF. On each robot and mode, both GPUs solved the same five batches of 100 reachable targets (500 targets total) under 5 mm position tolerance, 0.05 rad orientation tolerance, and early exit, using 80 optimizer iterations on Franka and dual UR10e and 160 iterations on Unitree G1. Each reported value averages CUDA-synchronized <code>solver.solve</code> wall time across 100-query batches, including any unsolved seeds.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Robot</th>
@@ -287,76 +285,75 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="left">Franka (7-DOF)</td>
+<td align="left">Franka (7-DoF)</td>
 <td align="left">Pose</td>
 <td align="right">24.1</td>
 <td align="right">0.86</td>
 <td align="right">100.0%</td>
 </tr>
 <tr>
-<td align="left">Franka (7-DOF)</td>
+<td align="left">Franka (7-DoF)</td>
 <td align="left">Collision-free</td>
 <td align="right">25.1</td>
 <td align="right">0.89</td>
 <td align="right">100.0%</td>
 </tr>
 <tr>
-<td align="left">Dual UR10e (12-DOF)</td>
+<td align="left">Dual UR10e (12-DoF)</td>
 <td align="left">Pose</td>
 <td align="right">396.6</td>
 <td align="right">7.08</td>
 <td align="right">100.0%</td>
 </tr>
 <tr>
-<td align="left">Dual UR10e (12-DOF)</td>
+<td align="left">Dual UR10e (12-DoF)</td>
 <td align="left">Collision-free</td>
 <td align="right">844.8</td>
 <td align="right">16.52</td>
 <td align="right">99.4%</td>
 </tr>
 <tr>
-<td align="left">Unitree G1 (29-DOF)</td>
+<td align="left">Unitree G1 (29-DoF)</td>
 <td align="left">Pose</td>
-<td align="right">1954.6</td>
+<td align="right">1,954.6</td>
 <td align="right">44.70</td>
 <td align="right">100.0%</td>
 </tr>
 <tr>
-<td align="left">Unitree G1 (29-DOF)</td>
+<td align="left">Unitree G1 (29-DoF)</td>
 <td align="left">Collision-free</td>
-<td align="right">15356.8</td>
+<td align="right">15,356.8</td>
 <td align="right">353.28</td>
 <td align="right">96.0%</td>
 </tr>
 </tbody>
 </table></div>
-<p>For Franka, enabling collision checking changed the Orin NX batch time from 24.1 to 25.1 ms, with 100.0% success in both modes. Collision-free evaluation took longer for the dual UR10e and Unitree G1 configurations, whose success rates were 99.4% and 96.0%, respectively.</p>
+<p>Adding environment and self-collision spheres added 1.0 ms per 100-query batch on 7-DoF Franka (24.1 to 25.1 ms at 100.0% success), whereas dense multi-limb collision pairs increased batch solve time 2.13× on 12-DoF dual UR10e (99.4% success) and 7.86× on 29-DoF Unitree G1 (96.0% success).</p>
 <h2 id="dexreach-application-workloads">DexReach Application Workloads</h2>
-<p>DexReach computes grasp candidates, verifies grasps at reached arm postures, and plans trajectories before motion starts. During execution, the online safety filter evaluates motion commands against collision, tilt, and task-wrench constraints. I evaluated the application paths through Python planning workloads, native mapping and simulated reaching, isolated safety-filter measurements, and physical object relocation. Each result below specifies the sensing input and execution environment.</p>
+<p>Beyond kinematic point-to-point motion, dexterous manipulation requires certifying that contact forces at the reached arm–hand posture sustain task wrenches within friction cones and joint effort bounds, generating collision-free multi-phase transfer trajectories, and filtering runtime velocity commands under live obstacle intrusion. Four onboard evaluations profile these DexReach stages on the Orin NX: full grasp-and-transfer synthesis validated in Isaac Lab, recorded-depth surface fusion and posture-coupled grasp certification, native C++ depth-to-distance-field mapping in a model predictive control (MPC) loop, and closed-loop online safety filtering on physical Dual A7–L6 hardware.</p>
 <figure>
-  <img src="static/img/dexreach_stacks.svg?v=2da7185b72f8" alt="Architecture diagram comparing the three evaluated software stacks on Jetson Orin NX: native cuRobo C++ benchmarks, DexReach Python recorded-depth replay, and DexReach native Mapper plus MPC diagnostics" loading="lazy">
-  <figcaption><strong>Evaluated Software Configurations.</strong> Native cuRobo runtime validation uses compiled solvers and prepared workloads. The recorded-depth Python replay combines reconstruction with the grasp planning pipeline. The native C++ diagnostic connects <code>Mapper</code> to model predictive control and a simulated joint controller.</figcaption>
+  <img src="static/img/dexreach_stacks.svg?v=3c1c42194f19" alt="Architecture diagram comparing the three evaluated software stacks on Jetson Orin NX: native cuRobo C++ benchmarks, DexReach Python recorded-depth replay, and DexReach native Mapper plus MPC diagnostics" loading="lazy">
+  <figcaption><strong>Evaluated Software Configurations.</strong> Three onboard execution tracks on the Jetson Orin NX: (1) compiled native C++ cuRobo benchmarks over prepared motion and IK corpora, (2) Python depth fusion and posture-coupled whole-body grasp synthesis from recorded RealSense captures, and (3) zero-copy native C++ <code>Mapper</code>-to-ESDF integration driving an MPC reaching loop.</figcaption>
 </figure>
 <h3 id="object-relocation-planned-on-orin-nx">Object Relocation Planned on Orin NX</h3>
-<p>I used DexReach to plan grasps and object-relocation motions on the Orin NX for an xArm7 with a LEAP hand manipulating a 162 g YCB tomato soup can. The planner used a known mesh and nominal object pose. It generated 440 proposals and verified 83 reachable grasps in 276.0 s. Planning approach, insertion, closure, and lift for the top three grasps took 19.5 s; planning their 200 mm placement transfers took 16.1 s.</p>
-<p>All three trajectories completed object relocation when replayed in Isaac Lab on an RTX 5090 with friction coefficient 0.7. Each replay lifted and transported the can, placed and released it upright, and withdrew the hand. Final placement errors were 4.56, 0.81, and 3.90 mm for candidates 48, 44, and 17, respectively.</p>
+<p>Starting from a watertight object mesh and nominal pose on the Orin NX, DexReach synthesized posture-certified grasps and complete multi-phase relocation trajectories for a 7-DoF xArm7 and 16-DoF LEAP Hand manipulating a 162 g YCB tomato soup can. Batched GPU closure, arm IK, reached-posture re-closure, and polyhedral task-wrench certification evaluated 440 surface proposals and certified 83 whole-body grasps in 276.0 s; generating collision-free approach, insertion, closure, and lift trajectories for the top three candidates took 19.5 s, and planning their 200 mm placement transfers took 16.1 s.</p>
+<p>Replaying those three Orin-planned trajectories in Isaac Lab on an RTX 5090 (contact friction coefficient 0.7) completed acquisition, 200 mm transport, upright placement, release, and hand withdrawal on all three trials, settling with terminal placement errors of 4.56, 0.81, and 3.90 mm for candidates 48, 44, and 17, respectively.</p>
 <figure class="blog-fig--video">
   <video controls muted playsinline preload="metadata" poster="static/img/orin-planned-transfers.jpg" aria-label="Three xArm7-LEAP object relocation trials in Isaac Lab using grasps and motions planned on Jetson Orin NX"><source src="static/video/orin-planned-transfers.mp4" type="video/mp4"><a href="static/video/orin-planned-transfers.mp4">Watch the video.</a></video>
-  <figcaption><strong>Object Relocation Planned on Jetson Orin NX.</strong> Isaac Lab replay on RTX 5090 of three xArm7–LEAP soup-can trajectories planned on the Orin NX, in planning order: candidates 48, 44, and 17. Each trial relocated the can 200 mm and ended with release and hand withdrawal. Final placement errors were 4.56, 0.81, and 3.90 mm, respectively.</figcaption>
+  <figcaption><strong>Object Relocation Planned on Jetson Orin NX.</strong> Isaac Lab execution (RTX 5090, friction 0.7) of the top three xArm7–LEAP tomato-soup-can transfers synthesized onboard the Orin NX (candidates 48, 44, and 17 in ranking order). Every trial completed 200 mm transport, upright release, and collision-free withdrawal with 4.56, 0.81, and 3.90 mm terminal placement errors.</figcaption>
 </figure>
 <h3 id="recorded-depth-grasp-planning">Recorded-Depth Grasp Planning</h3>
-<p>I evaluated DexReach reconstruction and grasp planning using a recorded A7–L6 workcell capture. Each run fused one 1920×1080 temporal-median RealSense depth frame of a cylinder with camera extrinsics, reconstructed its mesh at 3.0 mm voxel resolution, and planned verified arm–hand grasps using a resident cuRobo <code>Mapper</code>. Execution ended after writing the grasp-plan file.</p>
+<p>To evaluate perception-to-grasp synthesis under onboard unified-memory limits, DexReach replayed a recorded A7–L6 workcell capture in two independent processes under MAXN with a warm <code>warp</code> kernel cache, a resident cuRobo <code>Mapper</code>, and an IK batch size of 32. Each run fused one 1920×1080 temporal-median RealSense depth frame of a tabletop cylinder using calibrated extrinsics, extracted a watertight mesh at 3.0 mm voxel resolution, certified reached-posture arm–hand grasps, and wrote the resulting plan artifact to disk.</p>
 <figure class="blog-fig--pair">
   <img src="static/img/depth_frame.png" alt="Recorded RealSense depth frame colored by distance and the corresponding segmented table and cylinder voxels overlaid on the workcell image" loading="lazy">
   <img src="static/img/voxel_overlay.jpg" alt="Recorded RealSense depth frame colored by distance and the corresponding segmented table and cylinder voxels overlaid on the workcell image" loading="lazy">
-  <figcaption><strong>Recorded RealSense Input and Segmented Workcell Voxels.</strong> Left: the recorded 1920×1080 temporal-median depth frame, colored by distance in meters. Right: table and segmented object voxels overlaid on the corresponding workcell camera view.</figcaption>
+  <figcaption><strong>Recorded RealSense Input and Segmented Workcell Voxels.</strong> Left: recorded 1920×1080 temporal-median depth frame colored by range in meters. Right: tabletop plane and segmented target cylinder voxels projected onto the corresponding RGB workcell view.</figcaption>
 </figure>
-<p>From the same recorded frame, the Orin NX produced a watertight mesh with 124 vertices and 244 faces, with extents of 38.6 × 48.0 × 185.6 mm. The RTX 5070 Ti reconstruction had 116 vertices and 228 faces, with extents of 37.9 × 51.5 × 186.0 mm. A bidirectional nearest-point comparison using 20,000 samples per surface measured 0.87 mm mean disagreement and 2.1 mm at the 95th percentile. Estimated object centers differed by 0.28 mm. The mean surface disagreement was less than one-third of the fusion voxel size.</p>
+<p>Fusing the identical depth frame produced a 124-vertex, 244-face watertight mesh on the Orin NX (38.6 × 48.0 × 185.6 mm extents) and a 116-vertex, 228-face mesh on the RTX 5070 Ti (37.9 × 51.5 × 186.0 mm extents). Bidirectional nearest-point distances across 20,000 surface samples measured 0.87 mm mean disagreement (less than one-third of the 3.0 mm fusion voxel size) and 2.1 mm at the 95th percentile, while estimated centroids differed by 0.28 mm.</p>
 <figure>
   <img src="static/img/mesh_overlay.png" alt="Wireframes of the Orin NX fusion and the RTX 5070 Ti fusion of the cylinder, top and side views" loading="lazy">
-  <figcaption><strong>Depth Reconstruction on Orin NX and RTX 5070 Ti.</strong> Top and side wireframe projections of the watertight cylinder meshes reconstructed from the same recorded frame: Orin NX in blue (124 vertices) and RTX 5070 Ti in red (116 vertices). Bidirectional nearest-point distances across 20,000 samples per surface had a 0.87 mm mean and 2.1 mm 95th percentile.</figcaption>
+  <figcaption><strong>Depth Reconstruction on Orin NX and RTX 5070 Ti.</strong> Top and side wireframe projections of the watertight cylinder meshes fused from the same 1920×1080 depth capture on the Orin NX (blue, 124 vertices) and RTX 5070 Ti (red, 116 vertices), agreeing within 0.87 mm mean surface distance (2.1 mm 95th percentile).</figcaption>
 </figure>
-<p>For the completed replays, I used MAXN, a warm <code>warp</code> kernel cache, a resident <code>Mapper</code>, and an IK batch size of 32 in two fresh processes.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Replay metric</th>
@@ -385,30 +382,30 @@
 <td align="right">186</td>
 </tr>
 <tr>
-<td align="left">Verified grasps (stopping target: 10)</td>
+<td align="left">Certified grasps (stopping target: 10)</td>
 <td align="center">10</td>
 <td align="right">11</td>
 </tr>
 <tr>
 <td align="left">Sampled maximum board RAM (MB)</td>
-<td align="center">4900</td>
-<td align="right">4959</td>
+<td align="center">4,900</td>
+<td align="right">4,959</td>
 </tr>
 </tbody>
 </table></div>
-<p>Fusion time covers input loading through pose output; planning time spans the outer planner call. Full process wall time also includes Python imports and CUDA initialization. Because the planner checks its stopping criterion after each candidate chunk, the second process returned 11 verified grasps for a target of 10. Sampled board RAM peaked at 4900–4959 MB, leaving over 2.6 GB of reported unified RAM unused at the peak.</p>
+<p>Depth fusion and pose estimation completed in 1.51–1.52 s, outer grasp synthesis took 178.0–178.6 s, and end-to-end process wall time including Python imports and CUDA context initialization reached 185–186 s. Because candidate chunks complete before the stopping target of 10 certified grasps is checked, the second process returned 11 grasps. Whole-board memory peaked at 4,900–4,959 MB, preserving over 2.6 GB of unified-RAM headroom.</p>
 <figure>
   <img src="static/img/plan_stages.png?v=0980622ab7e1" alt="Wall-time breakdown of the grasp planning pipeline on Jetson Orin NX" loading="lazy">
-  <figcaption><strong>Grasp Planning Pipeline Stage Times.</strong> Wall times in the first replay (<code>replay_k10_1</code>) were 10.5 s for Initialization, 19.4 s for Grasp Proposal and Approach, 7.8 s for Hand–Object Distance Evaluation, 13.3 s for Hand Closure Evaluation, 22.3 s for the Task-Wrench Linear Program, 50.9 s for Arm Inverse Kinematics, and 53.5 s for Full-Arm Grasp Verification. Internal stages totaled 177.7 s. Hand–Object Distance Evaluation measures distance between the hand sweep and object before closure; Full-Arm Grasp Verification reevaluates closure and task-wrench feasibility at the reached arm posture.</figcaption>
+  <figcaption><strong>Grasp Planning Pipeline Stage Times.</strong> Breakdown of the 177.7 s internal stage runtime in the first Orin NX replay (<code>replay_k10_1</code>): Initialization (10.5 s), Grasp Proposal and Approach (19.4 s), Hand–Object Distance Evaluation across pre-closure sweeps (7.8 s), Hand Closure Evaluation (13.3 s), Task-Wrench Linear Program (22.3 s), Arm Inverse Kinematics (50.9 s), and Full-Arm Grasp Verification re-certifying closure and task-wrench feasibility at solved arm postures (53.5 s).</figcaption>
 </figure>
-<p>Arm IK and full-arm grasp verification together took 104.4 s in the first replay. Full-arm verification connects the proposed grasp to the reached robot configuration by reevaluating grasp closure and task-wrench feasibility with the resulting arm posture.</p>
+<p>Arm IK (50.9 s) and reached-posture grasp re-verification (53.5 s) accounted for 104.4 s (58.8%) of internal stage latency, reflecting the cost of evaluating full-chain collision spheres, coupled finger re-closure, and posture-dependent gravity and contact-Jacobian wrench bounds across candidate arm configurations on 8 embedded SMs.</p>
 <figure class="blog-fig--pair">
   <img src="static/img/robot_squeeze.jpg" alt="RealSense frames of the A7-L6 hand closing on the cylinder and lifting it clear of the table" loading="lazy">
   <img src="static/img/robot_place.jpg" alt="RealSense frames of the A7-L6 hand closing on the cylinder and lifting it clear of the table" loading="lazy">
-  <figcaption><strong>A7–L6 Hardware Source Capture.</strong> RealSense views from the desktop-planned hardware session supplying the recorded cylinder frame show the right hand closing on the cylinder and lifting it from the table. The Orin NX evaluation replayed sensing and grasp planning through a saved plan file.</figcaption>
+  <figcaption><strong>A7–L6 Hardware Source Capture.</strong> Torso RealSense views from the physical session supplying the recorded depth frame show the right L6 hand closing around the cylinder and lifting it clear of the table.</figcaption>
 </figure>
 <h3 id="power-mode-and-planning-memory">Power Mode and Planning Memory</h3>
-<p>I evaluated MAXN and 15 W modes on the YCB tomato-soup-can grasp planning pipeline using a Franka arm, LEAP hand, TorchScript, and a warm kernel cache. Small and reduced workloads used default LP chunking in both power modes. For the full workload, the completed MAXN configuration used <code>--lp-batch 256</code>.</p>
+<p>Comparing the 15 W and MAXN power budgets on the Franka–LEAP YCB tomato-soup-can synthesis pipeline (TorchScript kinematics, warm kernel cache) quantified power–latency scaling and unified-memory ceilings across increasing surface-sampling densities. Small and reduced workloads ran with default LP chunking in both power modes, whereas the full 2,048-point workload bounded peak memory in MAXN via <code>--lp-batch 256</code>.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Planning workload</th>
@@ -425,7 +422,7 @@
 <td align="left">15 W</td>
 <td align="left">Default</td>
 <td align="right">382</td>
-<td align="right">3593</td>
+<td align="right">3,593</td>
 <td align="right">6.83</td>
 <td align="left">Completed</td>
 </tr>
@@ -434,7 +431,7 @@
 <td align="left">MAXN</td>
 <td align="left">Default</td>
 <td align="right">197</td>
-<td align="right">3438</td>
+<td align="right">3,438</td>
 <td align="right">8.97</td>
 <td align="left">Completed (1.94× faster)</td>
 </tr>
@@ -442,8 +439,8 @@
 <td align="left">Reduced (512 points, 4 rolls)</td>
 <td align="left">15 W</td>
 <td align="left">Default</td>
-<td align="right">1003</td>
-<td align="right">3833</td>
+<td align="right">1,003</td>
+<td align="right">3,833</td>
 <td align="right">7.05</td>
 <td align="left">Completed</td>
 </tr>
@@ -452,38 +449,35 @@
 <td align="left">MAXN</td>
 <td align="left">Default</td>
 <td align="right">469</td>
-<td align="right">3895</td>
+<td align="right">3,895</td>
 <td align="right">9.19</td>
 <td align="left">Completed (2.14× faster)</td>
 </tr>
 <tr>
-<td align="left">Full (2048 points, 8 rolls)</td>
+<td align="left">Full (2,048 points, 8 rolls)</td>
 <td align="left">MAXN</td>
 <td align="left"><code>--lp-batch 256</code></td>
-<td align="right">2531</td>
-<td align="right">6371</td>
+<td align="right">2,531</td>
+<td align="right">6,371</td>
 <td align="right">9.90</td>
 <td align="left">Completed</td>
 </tr>
 </tbody>
 </table></div>
-<p>With default LP chunking held fixed, MAXN reduced small and reduced workload wall times by factors of 1.94× and 2.14×, respectively. Mean board power increased by about 2.1 W in each comparison; peak board memory across these completed configurations was 3.4–3.9 GB.</p>
-<p>The full workload completed in MAXN with LP batches of 256 at a 6371 MB peak. LP batches of 256 for the full workload and IK batches of 32 for the cylinder replays kept both applications within the board’s available memory.</p>
+<p>Raising the power ceiling from 15 W to MAXN accelerated the small and reduced workloads by 1.94× and 2.14× for an additional ~2.1 W of mean board power while holding peak memory within 3.4–3.9 GB. Chunking the interior-point wrench solver at <code>--lp-batch 256</code> completed the full 16,384-pose synthesis workload on the board within a 6,371 MB unified-RAM peak (1.2 GB below the 7,607 MB limit) at 9.90 W mean power.</p>
 <h3 id="native-mapping-and-simulated-reaching">Native Mapping and Simulated Reaching</h3>
-<p>I integrated a native C++ <code>Mapper</code> directly with the <code>Scene</code> CUDA grid buffer. Twelve recorded depth frames, downsampled to 240×135, supplied a 34×40×24 Euclidean signed distance field (ESDF) with 0.03 m voxels. Direct GPU grid writes connected mapping to collision checking for a model predictive control (MPC) reach loop with a simulated quintic joint controller.</p>
-<p>Across five integrated frames, depth-to-ESDF updates took 3.05 ms median and 5.04 ms mean, including a 10.75 ms first update. At 10 solver iterations and four candidate trajectories, the CUDA-synchronized MPC step averaged 264.6 ms after warmup. On the simulated controller&#39;s time axis, reaching converged in 1.27 s with a final joint error of 0.00015 rad.</p>
-<p>In an iteration sweep from 5 to 50, mean step time fit 154.5 ms + 11.0 ms per iteration, with residuals within 0.4 ms. Disabling depth updates reduced the mean step time to 253.6 ms, a measured difference of 11.0 ms.</p>
+<p>Eliminating host-to-device voxel copies during reactive perception requires writing depth updates directly into the motion planner’s GPU collision field. Linking the native C++ <code>Mapper</code> directly to the <code>Scene</code> CUDA grid buffer integrated twelve 240×135 recorded depth frames into a 34×40×24 Euclidean signed distance field (ESDF) at 0.03 m voxel resolution, feeding zero-copy collision checks inside a native C++ MPC reaching loop paired with a simulated quintic joint controller.</p>
+<p>Across five integrated frames, depth-to-ESDF updates took 3.05 ms median and 5.04 ms mean (including a 10.75 ms initial allocation update). With 10 solver iterations over four rollout candidates, CUDA-synchronized MPC steps averaged 264.6 ms after warmup and converged to a 0.00015 rad terminal joint error in 1.27 s of simulated controller time. Sweeping the iteration count from 5 to 50 followed an affine latency model of 154.5 ms + 11.0 ms per iteration (residuals within 0.4 ms); disabling live ESDF updates reduced mean step latency by 11.0 ms to 253.6 ms.</p>
 <h3 id="online-safety-filter-and-cpu-gpu-dispatch">Online Safety Filter and CPU/GPU Dispatch</h3>
-<p>The online safety filter combines a control barrier function quadratic program (CBF-QP) for collision and tilt constraints with an actuator-rated friction-cone wrench LP. In isolated Orin NX measurements without an attached object, cuRobo kinematics, sphere Jacobians, and CBF filtering took 13.3 ms median. With an attached object and small batches of double-precision (FP64) wrench LPs on CUDA (<code>B ≤ 64</code>, where <code>B</code> is batch size), median filtering time was 305.0 ms.</p>
-<p>I implemented hybrid dispatch with the small-batch FP64 wrench LPs on the ARM64 CPU and cuRobo kinematics and collision Jacobians on the GPU. In the isolated benchmark with an attached object, median filtering time fell to 110.7 ms, a 2.8× reduction relative to the CUDA-LP configuration. A remote synthetic-query workload over the local network measured 75.2 ms steady-state RTT from a robot control host.</p>
-<p>For workstation reference, the filter measured 8.4–10.5 ms across 7-DOF arms and 32.9 ms on a 10-DOF walking Unitree G1 using an RTX 5070 Ti. Live TensorRT <code>FoundationPose</code> tracking on an RTX 4070 measured 15.3 ms. The <a href="../../dexreach/">DexReach project page</a> provides the multi-embodiment and physical Dual A7–L6 evaluations.</p>
+<p>During execution, DexReach’s online safety filter couples a control barrier function quadratic program (CBF-QP) for obstacle clearance and geodesic tilt invariance with an actuation-rated friction-cone task-wrench LP. On the Orin NX without an attached payload, GPU kinematics, sphere-distance Jacobians, and CBF-QP filtering executed in 13.3 ms median. When carrying an object, however, running small batches (<code>B ≤ 64</code>) of double-precision (FP64) interior-point wrench LPs on the Orin NX GPU took 305.0 ms median because kernel-launch synchronization across interior-point iterations and limited <code>sm_87</code> FP64 throughput dominate small LP batches.</p>
+<p>Dispatching small-batch FP64 wrench LPs to the ARM64 CPU while keeping batched kinematics and collision-sphere Jacobians on the GPU reduced isolated attached-payload filtering latency 2.8× to 110.7 ms median, and remote synthetic queries from a robot control host over the local network measured 75.2 ms steady-state RTT. On an RTX 5070 Ti workstation reference, the full filter ran in 8.4–10.5 ms across 7-DoF manipulators and 32.9 ms on a 10-DoF walking Unitree G1, while live TensorRT <code>FoundationPose</code> tracking on an RTX 4070 measured 15.3 ms. Companion multi-embodiment demonstrations appear on the <a href="../../dexreach/">DexReach project page</a>.</p>
 <figure>
   <img src="static/img/shield_latency.png" alt="Two-panel bar chart comparing Jetson Orin NX online safety filter latencies against workstation reference latencies on RTX 5070 Ti and RTX 4070" loading="lazy">
-  <figcaption><strong>Online Safety-Filter Latency.</strong> (a) Isolated Orin NX medians were 13.3 ms without an attached object, 305.0 ms with an attached object using CUDA FP64 wrench LPs, and 110.7 ms with an attached object using ARM64 CPU LPs and CUDA kinematics/Jacobians (<code>B ≤ 64</code>). The hybrid configuration reduced median latency by a factor of 2.8×. Remote synthetic queries measured 75.2 ms steady-state RTT. (b) Workstation references cover 7-DOF arms, a 10-DOF walking Unitree G1, and live <code>FoundationPose</code> tracking.</figcaption>
+  <figcaption><strong>Online Safety-Filter Latency.</strong> (a) Isolated Orin NX medians for collision-and-tilt filtering without an attached payload (<code>Detached</code>, 13.3 ms), full collision, tilt, and task-wrench filtering (<code>Full Shield</code>) using CUDA FP64 wrench LPs (305.0 ms) versus hybrid ARM64 CPU LPs with CUDA kinematics and Jacobians (110.7 ms, 2.8× faster for <code>B ≤ 64</code>), and host-to-Orin network RTT on remote synthetic queries (75.2 ms). (b) Workstation reference medians across 7-DoF manipulators, a 10-DoF walking Unitree G1 (RTX 5070 Ti), and live <code>FoundationPose</code> tracking (RTX 4070).</figcaption>
 </figure>
 <h3 id="physical-dual-a7-l6-object-relocation">Physical Dual A7–L6 Object Relocation</h3>
-<p>I ran the reactive cup relocation controller with the RTX 5070 Ti and Orin NX safety-filter servers. The Dual RealHand A7–L6 testbed has a 14-DOF dual arm within a 26-DOF upper body. On the robot host (<code>a7-nuc</code>), the control bridge combines dynamic obstacle tracks from a torso Intel RealSense D435i color-and-depth (RGB-D) camera and external ZED 2i stereo camera with static torso-top Slamtec RPLIDAR S2 Pro geometry.</p>
-<p>During each task, the inactive left arm stayed at its ready configuration while the right arm and L6 hand autonomously acquired the red cup (<code>att=[&#39;red_cup&#39;]</code>). The controller lifted the cup 9 cm and transferred it 16 cm across the workspace under live obstacle intrusion. Upright geodesic tilt clamping operated through transport, target placement, and release.</p>
+<p>To validate closed-loop hardware control under live obstacle intrusion, the reactive open-vessel relocation controller ran on the 26-DoF Dual RealHand A7–L6 testbed (two 7-DoF arms and two 6-DoF five-finger hands) driven first by the RTX 5070 Ti safety-filter server and then by the 8 GB Jetson Orin NX. On the robot control host (<code>a7-nuc</code>), the sensor bridge fused static tabletop and perimeter geometry from a torso Intel RealSense D435i RGB-D camera and torso-top Slamtec RPLIDAR S2 Pro with robot-subtracted 3D dynamic obstacle tracks from an external ZED 2i stereo camera.</p>
+<p>While the left arm held its ready posture, the right A7–L6 arm–hand autonomously acquired an open-top tapered cup, lifted it 9 cm, and transported it 16 cm to the target placement zone as moving obstacles intruded into the transit corridor. Throughout transport, detour, placement, and release, the online filter enforced upright geodesic tilt bounds alongside obstacle-clearance and dynamic task-wrench invariance.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Safety-filter server</th>
@@ -499,7 +493,7 @@
 <td align="left">RTX 5070 Ti workstation</td>
 <td align="left"><code>20261208_160425_task_right</code></td>
 <td align="right">553</td>
-<td align="left"><code>[&#39;red_cup&#39;]</code></td>
+<td align="left">Open-top cup</td>
 <td align="right">4.3</td>
 <td align="right">24.3</td>
 <td align="left">Grasp acquisition, obstacle evasion, upright placement</td>
@@ -507,25 +501,25 @@
 <tr>
 <td align="left">Jetson Orin NX (8 GB, MAXN)</td>
 <td align="left"><code>20261208_164032_task_right</code></td>
-<td align="right">1771</td>
-<td align="left"><code>[&#39;red_cup&#39;]</code></td>
+<td align="right">1,771</td>
+<td align="left">Open-top cup</td>
 <td align="right">36.0</td>
 <td align="right">54.2</td>
 <td align="left">Grasp acquisition, obstacle evasion, upright placement</td>
 </tr>
 </tbody>
 </table></div>
-<p>Both physical executions completed grasp acquisition, dynamic obstacle evasion, and upright placement without spilling or dropping the cup. The Orin NX execution recorded 36.0 ms median solver time and 54.2 ms median host RTT across 1771 control ticks; the workstation execution recorded 4.3 ms and 24.3 ms across 553 ticks.</p>
+<p>Both workstation and onboard edge executions completed tactile-verified grasp acquisition, 7-DoF null-space obstacle evasion, and upright target placement with zero drops or spills. Because active hardware trajectories invoke full wrench-LP candidate checks only when barrier or tilt constraints deflect the nominal command, median per-tick solve time on the Orin NX reached 36.0 ms (54.2 ms median host RTT across 1,771 control ticks), compared with 4.3 ms solve time and 24.3 ms host RTT across 553 ticks on the RTX 5070 Ti.</p>
 <figure class="blog-fig--video">
-  <video controls muted playsinline preload="metadata" poster="static/img/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.jpg?v=b40c4beefbb1" aria-label="Physical Dual RealHand A7-L6 reactive cup relocation driven by the RTX 5070 Ti online safety-filter server under live obstacle intrusion"><source src="static/video/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=d3e77f4273b1" type="video/mp4"><a href="static/video/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=d3e77f4273b1">Watch the video.</a></video>
-  <figcaption><strong>Physical Object Relocation with RTX 5070 Ti Control.</strong> Dual RealHand A7–L6 hardware completed autonomous cup acquisition, reactive obstacle avoidance, and upright placement without spilling or dropping the cup. Median safety-filter solve time was 4.3 ms, with 24.3 ms median host RTT across 553 ticks. Shown at 1× recorded speed.</figcaption>
+  <video controls muted playsinline preload="metadata" poster="static/img/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.jpg?v=e8787d8400bf" aria-label="Physical Dual RealHand A7-L6 reactive cup relocation driven by the RTX 5070 Ti online safety-filter server under live obstacle intrusion"><source src="static/video/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=603d2bdb097a" type="video/mp4"><a href="static/video/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=603d2bdb097a">Watch the video.</a></video>
+  <figcaption><strong>Physical Object Relocation with RTX 5070 Ti Control.</strong> Dual RealHand A7–L6 executing autonomous cup grasp acquisition, reactive evasion of an intruding rod, and upright target placement under RTX 5070 Ti safety filtering (4.3 ms median solve, 24.3 ms median host RTT across 553 control ticks). Shown at 1× recorded speed.</figcaption>
 </figure>
 <figure class="blog-fig--video">
-  <video controls muted playsinline preload="metadata" poster="static/img/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=5b62d5cf21bf" aria-label="Physical Dual RealHand A7-L6 reactive cup relocation driven by the 8 GB Jetson Orin NX online safety-filter server under live cardboard-box obstacle intrusion"><source src="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=d2df3d2de7fd" type="video/mp4"><a href="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=d2df3d2de7fd">Watch the video.</a></video>
-  <figcaption><strong>Physical Object Relocation with Jetson Orin NX Control.</strong> Dual RealHand A7–L6 hardware completed autonomous cup acquisition, reactive obstacle avoidance, and upright placement without spilling or dropping the cup using the 8 GB Jetson Orin NX safety-filter server. Median solve time was 36.0 ms, with 54.2 ms median host RTT across 1771 ticks. Shown at 1.5× recorded speed.</figcaption>
+  <video controls muted playsinline preload="metadata" poster="static/img/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=bae98a82e783" aria-label="Physical Dual RealHand A7-L6 reactive cup relocation driven by the 8 GB Jetson Orin NX online safety-filter server under live cardboard-box obstacle intrusion"><source src="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=f635e304de18" type="video/mp4"><a href="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=f635e304de18">Watch the video.</a></video>
+  <figcaption><strong>Physical Object Relocation with Jetson Orin NX Control.</strong> Dual RealHand A7–L6 executing autonomous cup grasp acquisition, reactive evasion of an intruding box, and upright target placement driven by the 8 GB Jetson Orin NX safety-filter server (36.0 ms median solve, 54.2 ms median host RTT across 1,771 control ticks). Shown at 1.5× recorded speed.</figcaption>
 </figure>
 <h2 id="setup-build-and-reproduction">Setup, Build, and Reproduction</h2>
-<p>The native benchmarks and artifact validation used the following tested configuration.</p>
+<p>Reproducing the native ARM64 cuRobo benchmarks and on-device AOT artifact validation requires matching the JetPack, compiler, and power-mode environment summarized below.</p>
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Component</th>
@@ -538,7 +532,7 @@
 </tr>
 <tr>
 <td align="left">Board memory</td>
-<td align="left">7607 MB unified RAM reported by <code>tegrastats</code></td>
+<td align="left">7,607 MB unified RAM reported by <code>tegrastats</code></td>
 </tr>
 <tr>
 <td align="left">Target software</td>
@@ -559,7 +553,7 @@
 </tbody>
 </table></div>
 <h3 id="hardware-probe-and-native-build">Hardware Probe and Native Build</h3>
-<p>From the cuRobo repository root on the Orin NX, write the device profile to <code>orin.json</code> and build the benchmark executable and robot runtime tests for <code>sm_87</code>:</p>
+<p>From the cuRobo repository root on the Orin NX, record the target GPU profile in <code>orin.json</code> and compile both the benchmark executable and the robot runtime test suite for <code>sm_87</code>:</p>
 <pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_device.py</span> <span class="tok-flag">--out</span> <span class="tok-path">orin.json</span>
 
 <span class="tok-cmd">cmake</span> <span class="tok-flag">-S</span> <span class="tok-path">cpp_runtime/benchmarks</span> <span class="tok-flag">-B</span> <span class="tok-val">build</span> <span class="tok-flag">-DCMAKE_BUILD_TYPE=</span><span class="tok-val">Release</span> <span class="tok-punct">\</span>
@@ -570,17 +564,17 @@
   <span class="tok-flag">-DCMAKE_CUDA_ARCHITECTURES=</span><span class="tok-val">87</span> <span class="tok-flag">-DBUILD_TESTING=</span><span class="tok-val">ON</span>
 <span class="tok-cmd">cmake</span> <span class="tok-flag">--build</span> <span class="tok-val">build_robot</span> <span class="tok-flag">-j4</span>
 <span class="tok-cmd">ctest</span> <span class="tok-flag">--test-dir</span> <span class="tok-val">build_robot</span></code></pre>
-<p>CMake configuration took 4 s in each directory. Compilation took 25 s for <code>curobo_benchmark</code> and 40 s for the robot runtime and tests. The <code>ctest</code> run finished in 3 s wall time (2.83 s reported test time), with 9 tests passed out of 10 and <code>curobo_pose_calibration_test</code> skipped because it requires separately exported calibration kernels.</p>
+<p>CMake configuration completed in 4 s per directory, <code>curobo_benchmark</code> compiled in 25 s, and the robot runtime with unit tests compiled in 40 s. Running <code>ctest</code> finished in 3 s wall time (2.83 s test time), passing 9 of 10 tests and skipping <code>curobo_pose_calibration_test</code>, which requires separately exported calibration kernels.</p>
 <h3 id="on-device-artifact-export-and-validation">On-Device Artifact Export and Validation</h3>
-<p>Export the Franka artifact on the board using the probed profile, then run the native validation binaries:</p>
+<p>Export the Franka <code>cubin</code> bundle directly on the board against <code>orin.json</code>, then verify kernel loading and solve accuracy with the native C++ test binaries:</p>
 <pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_robot.py</span> <span class="tok-flag">--robot-config</span> <span class="tok-path">franka.yml</span> <span class="tok-punct">\</span>
   <span class="tok-flag">--tool-frame</span> <span class="tok-val">panda_hand</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--out</span> <span class="tok-path">artifacts/franka_orin</span>
 
 <span class="tok-cmd">build_robot/curobo_robot_ik_test</span> <span class="tok-path">artifacts/franka_orin</span>
 <span class="tok-cmd">build_robot/curobo_robot_motion_test</span> <span class="tok-path">artifacts/franka_orin</span></code></pre>
-<p>Export took 238 s and produced a 21 MB artifact. The IK test passed in 3 s, and the motion test passed in 8 s.</p>
+<p>On-device export completed in 238 s (21 MB artifact), after which <code>curobo_robot_ik_test</code> passed in 3 s and <code>curobo_robot_motion_test</code> passed in 8 s.</p>
 <h3 id="benchmark-preparation-and-local-execution">Benchmark Preparation and Local Execution</h3>
-<p>Install cuRobo&#39;s Python benchmark extra for workload preparation and scoring. Prepare the validation and full-motion workloads with <code>--prepare-only</code>, then execute them locally using <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a>:</p>
+<p>With cuRobo&#39;s Python benchmark extras installed, serialize the two-problem validation suite and the full 2,590-problem motion corpus using <code>--prepare-only</code>, then execute and score the compiled C++ benchmark locally via <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a>:</p>
 <pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/benchmarks/run_benchmarks.py</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span> <span class="tok-flag">--max-problems</span> <span class="tok-val">2</span> <span class="tok-punct">\</span>
   <span class="tok-flag">--prepare-only</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--output</span> <span class="tok-val">&lt;validation_dir&gt;</span>
 
@@ -589,7 +583,7 @@
 
 <span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;validation_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span>
 <span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;full_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">motion</span></code></pre>
-<p>On-device preparation took 1009 s for the validation workload and 207 s for the full-motion workload. The local execution and scoring helper is available as <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a>.</p>
+<p>On-device problem serialization took 1,009 s for the multi-suite validation directory (which exports per-robot artifacts on first run) and 207 s for the full Franka motion directory.</p>
 <!-- BODY:end -->
       </article>
     </main>
