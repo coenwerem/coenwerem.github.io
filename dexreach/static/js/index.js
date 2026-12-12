@@ -25,29 +25,64 @@
     syncThemeBtn();
   }
 
-  /* ---------- Top bar and section tracking ---------- */
-  var bar = $(".bar"), hero = $(".hero");
-  function onScroll() {
-    if (!bar || !hero) return;
-    bar.classList.toggle("is-solid", window.scrollY > hero.offsetHeight - 70);
+  /* ---------- Top bar, page navigation, and section tracking ---------- */
+  var bar = $(".bar"), hero = $(".hero"), rail = $("#rail"), tocBtn = $("#tocToggle"), tocBackdrop = $("#tocBackdrop");
+  var barLinks = $$(".bar-nav a[href^='#']"), railLinks = rail ? $$("a[href^='#']", rail) : [];
+  var spyTargets = [];
+  railLinks.concat(barLinks).forEach(function (a) {
+    var id = a.getAttribute("href").slice(1), el = doc.getElementById(id);
+    if (el && spyTargets.indexOf(el) < 0) spyTargets.push(el);
+  });
+  function setCurrent(id) {
+    barLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + id); });
+    var current = null;
+    railLinks.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-current", on);
+      if (on) current = a;
+    });
+    if (!rail) return;
+    $$("li", rail).forEach(function (li) { li.classList.remove("is-open"); });
+    if (current) {
+      var top = current.closest(".rail > ol > li");
+      if (top) {
+        top.classList.add("is-open");
+        // A subsection keeps its parent section marked as well.
+        var parent = top.querySelector("a");
+        if (parent !== current) { parent.classList.add("is-current"); barLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === parent.getAttribute("href")); }); }
+      }
+    }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  var ticking = false, lastId = null;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, past = hero ? y > hero.offsetHeight - 70 : true;
+    if (bar) bar.classList.toggle("is-solid", past);
+    doc.body.classList.toggle("past-hero", past);
+    var max = doc.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.setProperty("--progress", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+    var line = window.innerHeight * 0.3, id = null;
+    spyTargets.forEach(function (el) {
+      if (!el.offsetParent && el.tagName !== "SECTION") return;
+      if (el.getBoundingClientRect().top <= line) id = el.id;
+    });
+    if (id !== lastId) { lastId = id; setCurrent(id); }
+  }
+  function requestSpy() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener("scroll", requestSpy, { passive: true });
+  window.addEventListener("resize", requestSpy);
+  window.addEventListener("dx:layout", requestSpy);
   onScroll();
 
-  var navLinks = $$(".bar-nav a[href^='#']");
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var byId = {};
-    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.remove("is-current"); });
-        var link = byId[e.target.id];
-        if (link) link.classList.add("is-current");
-      });
-    }, { rootMargin: "-30% 0px -65% 0px" });
-    Object.keys(byId).forEach(function (id) { var s = doc.getElementById(id); if (s) spy.observe(s); });
+  function setToc(open) {
+    doc.body.classList.toggle("toc-open", open);
+    if (tocBtn) tocBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (tocBtn && rail) {
+    tocBtn.addEventListener("click", function () { setToc(!doc.body.classList.contains("toc-open")); });
+    if (tocBackdrop) tocBackdrop.addEventListener("click", function () { setToc(false); });
+    rail.addEventListener("click", function (e) { if (e.target.closest("a")) setToc(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && doc.body.classList.contains("toc-open")) { setToc(false); tocBtn.focus(); } });
   }
 
   /* ---------- Video playback ---------- */
