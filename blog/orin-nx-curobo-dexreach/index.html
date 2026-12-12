@@ -182,7 +182,7 @@
 <td align="left">DexReach Python</td>
 <td align="left">xArm7–LEAP object relocation</td>
 <td align="left">Planned all 3 trajectories on the board</td>
-<td align="left"><a href="https://developer.nvidia.com/isaac/lab">Isaac Lab</a> on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/">RTX 5090</a>: 3 / 3 completed; placement errors 4.56, 0.81, 3.90 mm</td>
+<td align="left">Isaac Lab on RTX 5090: 3 / 3 completed; placement errors 4.56, 0.81, 3.90 mm</td>
 </tr>
 <tr>
 <td align="left">DexReach Python</td>
@@ -193,7 +193,7 @@
 <tr>
 <td align="left">DexReach native C++</td>
 <td align="left">Depth integration and collision-field update (recorded 240×135)</td>
-<td align="left">3.05 ms median, 5.04 ms mean; direct <a href="https://developer.nvidia.com/cuda/toolkit">CUDA</a> grid writes</td>
+<td align="left">3.05 ms median, 5.04 ms mean; direct CUDA grid writes</td>
 <td align="left">Native mapping and simulated-reaching diagnostic</td>
 </tr>
 <tr>
@@ -205,7 +205,7 @@
 </tbody>
 </table></div>
 <h2 id="native-runtime-and-cuda-artifacts">Native Runtime and CUDA Artifacts</h2>
-<p>Native cuRobo deployment requires an ARM64 C++ executable, a robot artifact compiled for the target GPU, and prepared problem inputs. Python and <a href="https://github.com/NVIDIA/warp"><code>warp</code></a> perform ahead-of-time (AOT) export and offline problem serialization; <code>curobo_benchmark</code>, linked against <code>libcurobo_robot_runtime</code>, executes the planning calls using the exported kernels and captured CUDA Graphs. The <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> helper invokes the executable over prepared directories, scores trajectories through upstream cuRobo evaluation routines, and saves metrics and provenance. This division keeps Python preparation and scoring outside the native solve timing.</p>
+<p>Native cuRobo deployment requires an ARM64 C++ executable, a robot artifact compiled for the target GPU, and prepared problem inputs. Python and <a href="https://github.com/NVIDIA/warp"><code>warp</code></a> perform ahead-of-time (AOT) export and offline problem serialization; <code>curobo_benchmark</code>, linked against <code>libcurobo_robot_runtime</code>, executes the planning calls using the exported kernels and captured <a href="https://developer.nvidia.com/cuda/toolkit">CUDA</a> Graphs. The <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> helper invokes the executable over prepared directories, scores trajectories through upstream cuRobo evaluation routines, and saves metrics and provenance. This division keeps Python preparation and scoring outside the native solve timing.</p>
 <p>The executable&#39;s CPU architecture and the artifact&#39;s CUDA target must both match the board. Probing the Jetson Orin NX into <code>orin.json</code> recorded <code>sm_87</code>, 8 streaming multiprocessors (SMs), and an opt-in shared-memory ceiling of 166,912 bytes per block. Passing <code>--target-device orin.json</code> to <code>export_robot.py</code> supplies the shared-memory budget for L-BFGS kernels and the SM count for RNEA launch profiles. Compiled CUDA binaries (<code>cubin</code> files) also require a toolkit compatible with the target architecture and driver. A workstation-generated artifact can fail to load when its architecture, resource requirements, or toolkit assumptions exceed the <a href="https://developer.nvidia.com/embedded/jetpack">JetPack</a> 6.2.2 CUDA 12.6 environment.</p>
 <p>On-device Franka export produced a 21 MB artifact bundle in 238 s. Native C++ validation then loaded the bundle and passed the IK test in 3 s and the motion-planning test in 8 s, establishing the artifact used for the benchmark evaluation.</p>
 <figure>
@@ -332,7 +332,7 @@
   <figcaption><strong>Native Planning on Orin NX and RTX 5070 Ti.</strong> (a) Successful-plan time distributions across the Franka benchmark at 0 kg (solid) and 3 kg (dashed); both devices solved the identical 2,583 of 2,590 problems per payload, with a 12.9× median per-problem Orin/desktop ratio at 0 kg (11.9×–14.5×, 5th–95th percentiles). (b) Mean latency per 100-query IK batch on matched reachable targets for pose-only (solid) and collision-free (hatched) modes, achieving identical success rates across devices.</figcaption>
 </figure>
 <h2 id="dexreach-application-workloads">DexReach Application Workloads</h2>
-<p>Isaac Lab, built on <a href="https://developer.nvidia.com/isaac/sim">Isaac Sim</a>, provides the simulation environment for the Orin-planned transfer evaluations.</p>
+<p><a href="https://developer.nvidia.com/isaac/lab">Isaac Lab</a>, built on <a href="https://developer.nvidia.com/isaac/sim">Isaac Sim</a>, provides the simulation environment for the Orin-planned transfer evaluations.</p>
 <p>A reachable grasp must also sustain the object&#39;s task wrenches within friction cones and joint effort bounds at the reached arm–hand posture. DexReach couples this contact certification to grasp search and collision-free transfer synthesis, then constrains commands during execution. The application evaluations measured these costs through recorded-depth reconstruction and grasp verification, sampling and power-mode sweeps, onboard transfer planning with workstation simulation, native mapping in a simulated-reaching loop, and physical online filtering.</p>
 <figure>
   <img src="static/img/dexreach_stacks.svg?v=3c1c42194f19" alt="Architecture diagram comparing the three evaluated software stacks on Jetson Orin NX: native cuRobo C++ benchmarks, DexReach Python recorded-depth replay, and DexReach native Mapper plus MPC diagnostics" loading="lazy">
@@ -464,7 +464,7 @@
 <p>For the small and reduced workloads, MAXN reduced wall time by factors of 1.94× and 2.14× over 15 W, with ~2.1 W additional mean board power and peak RAM within 3.4–3.9 GB. With interior-point wrench LPs chunked at <code>--lp-batch 256</code>, the full 16,384-pose workload completed in 2,531 s at 9.90 W mean board power. Its 6,371 MB whole-board unified-RAM peak left 1.2 GB below the reported 7,607 MB total.</p>
 <h3 id="object-relocation-planned-on-orin-nx">Object Relocation Planned on Orin NX</h3>
 <p>Transfer synthesis used a 7-DoF xArm7 and 16-DoF LEAP Hand with a watertight mesh and nominal pose for a 162 g YCB tomato soup can. On the Orin NX, batched GPU closure, arm IK, reached-posture re-closure, and polyhedral task-wrench certification evaluated 440 surface proposals and certified 83 whole-body grasps in 276.0 s. Generating collision-free approach, insertion, closure, and lift trajectories for the top three candidates took 19.5 s in the first process for planning grasp acquisition, including interpreter and planner initialization. Planning their 200 mm placement transfers took 16.1 s.</p>
-<p>The three Orin-planned trajectories were replayed in Isaac Lab on an RTX 5090 with contact friction coefficient 0.7. All three trials acquired and lifted the object, transported it 200 mm, placed and released it upright, withdrew the hand, and settled with clearance. Candidates 48, 44, and 17 had terminal placement errors of 4.56, 0.81, and 3.90 mm, respectively.</p>
+<p>The three Orin-planned trajectories were replayed in Isaac Lab on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/">RTX 5090</a> with contact friction coefficient 0.7. All three trials acquired and lifted the object, transported it 200 mm, placed and released it upright, withdrew the hand, and settled with clearance. Candidates 48, 44, and 17 had terminal placement errors of 4.56, 0.81, and 3.90 mm, respectively.</p>
 <figure class="blog-fig--video">
   <video controls muted playsinline preload="metadata" poster="static/img/orin-planned-transfers.jpg" aria-label="Three xArm7-LEAP object relocation trials in Isaac Lab using grasps and motions planned on Jetson Orin NX"><source src="static/video/orin-planned-transfers.mp4" type="video/mp4"><a href="static/video/orin-planned-transfers.mp4">Watch the video.</a></video>
   <figcaption><strong>Object Relocation Planned on Jetson Orin NX.</strong> Isaac Lab execution (RTX 5090, friction 0.7) of the top three xArm7–LEAP tomato-soup-can transfers synthesized onboard the Orin NX (candidates 48, 44, and 17 in ranking order). Every trial completed 200 mm transport, upright release, and collision-free withdrawal with 4.56, 0.81, and 3.90 mm terminal placement errors.</figcaption>

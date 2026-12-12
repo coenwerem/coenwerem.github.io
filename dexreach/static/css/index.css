@@ -23,20 +23,45 @@ video {
   padding: 0.36em 0.9em;
 }
 
+.dexreach-page .dx-section-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 960px;
+  margin: 0.65rem auto 0;
+}
+
+.dexreach-page .dx-section-links .gdf-btn { justify-content: center; }
+
+/* The six section destinations need three columns below sidebar width. */
+@media (max-width: 1100px) {
+  .dexreach-page .dx-section-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 600px;
+  }
+}
+
 .dexreach-page .gdf-authors {
   overflow-wrap: break-word;
 }
 
 .dexreach-page .gdf-prose p,
 .dexreach-page .dx-callout p,
-.dexreach-page .dx-card p,
-.dexreach-page .dx-fig figcaption,
-.dexreach-page .dx-vid-card figcaption,
-.dexreach-page .dx-hw-card figcaption {
+.dexreach-page .dx-card p {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+
+.dexreach-page .dx-fig figcaption,
+.dexreach-page .dx-vid-card figcaption,
+.dexreach-page .dx-hw-card figcaption {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.dexreach-page .dx-results .dx-math-nowrap { display: inline-block; white-space: nowrap; }
 
 .dexreach-page .dx-prose-spaced {
   margin-top: 2rem;
@@ -83,6 +108,9 @@ video {
 }
 
 .dexreach-page .dx-hero-pill {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -446,6 +474,13 @@ video {
   margin: 1.35rem 0 0;
 }
 
+/* Single demonstrations occupy one centered column instead of an empty pair. */
+.dexreach-page .dx-vid-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
 .dexreach-page .dx-vid-grid--three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -472,7 +507,8 @@ video {
   overflow: hidden;
 }
 
-.dexreach-page .dx-vid-media video {
+.dexreach-page .dx-vid-media video,
+.dexreach-page .dx-vid-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -904,6 +940,28 @@ video {
     gap: 0.9rem;
   }
 
+  .dexreach-page .gdf-prose p,
+  .dexreach-page .dx-callout p,
+  .dexreach-page .dx-card p {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  .dexreach-page .dx-vid-grid--comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .dexreach-page .dx-vid-grid--comparison figcaption {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .dexreach-page .dx-vid-grid--comparison figcaption strong {
+    font-size: 0.82rem;
+  }
+
   /* Comparison pairs keep side-by-side layout on tablet; shrink gutters */
   .dexreach-page .dx-compare-pairs {
     gap: 0.65rem;
@@ -1009,6 +1067,19 @@ video {
 
 /* ---- Responsive Breakpoint 2: Narrow Phone (<= 420px) ---- */
 @media (max-width: 420px) {
+  .dexreach-page .dx-resource-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dexreach-page .dx-resource-links .gdf-btn {
+    justify-content: center;
+    font-size: 0.8rem;
+    padding-inline: 0.7em;
+  }
+
+  .dexreach-page .dx-section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .dexreach-page .gdf-section {
     padding: 1.4rem 0.75rem;
   }
