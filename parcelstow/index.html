@@ -33,6 +33,8 @@
   <link rel="stylesheet" href="./static/css/index.css?v=g1-mp4-20261031">
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
   <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261022">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261211">
+  <script defer src="../project-navigation.js?v=20261211"></script>
 </head>
 <body class="parcelstow-page">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -54,7 +56,7 @@
         <a class="gdf-btn" href="#results"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Results</span></a>
       </div>
     </header>
-    <main id="main">
+    <main data-project-navigation id="main">
       <section class="gdf-section ps-intro" aria-label="Research Overview"><div class="gdf-wrap">
         <div class="gdf-prose">
           <p>We introduce ParcelStow, an Isaac Lab benchmark for comparing expert and learned-policy success rates under variation in execution timing. We analyze task-stage failures in parcel insertion, upright placement, and keyed peg insertion.</p>

@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20260913-interests')
+  fetch(pathToRoot + 'navbar.html?v=20261204-notes')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
@@ -226,15 +226,17 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       // Match section links separately so only the selected destination is current.
       function updateNavCurrent() {
+        const inBlog = /(?:^|\/)blog(?:\/|$)/.test(window.location.pathname);
         navLinks.forEach(link => {
           const url = new URL(link.href);
-          const samePage = currentPage && url.pathname.split('/').pop() === currentPage;
+          const isBlogLink = /(?:^|\/)blog\/?$/.test(url.pathname);
+          const samePage = (currentPage && url.pathname.split('/').pop() === currentPage) || (inBlog && isBlogLink);
           const active = samePage && (!url.hash || url.hash === window.location.hash);
           link.parentElement.classList.toggle('active', Boolean(active));
           if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
           else link.removeAttribute('aria-current');
         });
-        more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage));
+        more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage) || inBlog);
       }
       updateNavCurrent();
       window.addEventListener('hashchange', updateNavCurrent);

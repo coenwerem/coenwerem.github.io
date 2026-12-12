@@ -1,52 +1,1118 @@
-/* dexreach uses the site's shared project-page typography and themes. */
-.dexreach-page .gdf-btn { min-height: 44px; min-width: 44px; }
-.dexreach-page .gdf-prose p { text-align: left; }
-.dexreach-page .gdf-authors { overflow-wrap: break-word; }
-.dexreach-page .dx-intro { padding-top: 1rem; }
-.dexreach-page .gdf-h3 { margin-top: 1.75rem; }
-.dexreach-page .dx-demo { margin: 1.75rem 0 0; }
-.dexreach-page .dx-demo video { display: block; width: 100%; height: auto; margin: 0 auto; background: #171a1d; }
-.dexreach-page .dx-demo img { display: block; width: 100%; height: auto; margin: 0 auto; background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: .6rem; }
-.dexreach-page .dx-demo figcaption,
-.dexreach-page .dx-note { margin-top: .85rem; line-height: 1.5; color: var(--text-secondary); text-align: center; }
-.dexreach-page .dx-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
-.dexreach-page .dx-gallery figure { margin: 0; }
-.dexreach-page .dx-gallery video { display: block; width: 100%; height: auto; object-fit: contain; }
-.dexreach-page .dx-gallery figcaption { margin-top: .45rem; text-align: center; }
-.dexreach-page .dx-gallery figcaption strong, .dexreach-page .dx-gallery figcaption span { display: block; }
-.dexreach-page .dx-placeholder-box { display: flex; flex-direction: column; justify-content: center; gap: .5rem; aspect-ratio: 480 / 678; padding: 1rem; border: 2px dashed #c0392b; border-radius: 6px; text-align: center; font-size: .85rem; color: #c0392b; }
-.dexreach-page .dx-placeholder-box span:first-child { font-weight: 700; letter-spacing: .05em; }
-.dexreach-page .dx-results-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.25rem 0 1.5rem; }
-.dexreach-page .dx-results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.dexreach-page .dx-results caption { caption-side: bottom; padding-top: .6rem; text-align: center; color: var(--text-secondary); }
+/* DexReach project page styles on the shared site theme.
+   Colors inherit from ../../stylesheet.css so light and dark modes stay synchronized. */
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dexreach-page .gdf-btn {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.87rem;
+  padding: 0.36em 0.9em;
+}
+
+.dexreach-page .gdf-authors {
+  overflow-wrap: break-word;
+}
+
+.dexreach-page .gdf-prose p,
+.dexreach-page .dx-callout p,
+.dexreach-page .dx-card p,
+.dexreach-page .dx-fig figcaption,
+.dexreach-page .dx-vid-card figcaption,
+.dexreach-page .dx-hw-card figcaption {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.dexreach-page .dx-prose-spaced {
+  margin-top: 2rem;
+}
+
+.dexreach-page .gdf-prose code,
+.dexreach-page figcaption code,
+.dexreach-page td code,
+.dexreach-page p code {
+  font-size: 0.88em;
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+.dexreach-page .gdf-section--alt code {
+  background: var(--bg-card);
+}
+
+.dexreach-page .gdf-hero {
+  max-width: 1120px;
+  padding-top: 1.85rem;
+  padding-bottom: 0.95rem;
+}
+
+.dexreach-page .gdf-subtitle {
+  max-width: 860px;
+  margin-inline: auto;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.dexreach-page .dx-hero-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.5rem;
+  margin: 0 auto 0.95rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.dexreach-page .zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-style: normal;
+  margin: 0;
+  color: var(--theme-primary);
+  background: rgba(13, 71, 161, 0.08);
+  border: 1px solid rgba(13, 71, 161, 0.2);
+}
+
+.dark-mode .dexreach-page .zoom-hint {
+  background: rgba(88, 166, 255, 0.14);
+  border-color: rgba(88, 166, 255, 0.3);
+}
+
+.dexreach-page .zoom-hint .zoom-hint-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+}
+
+/* Opening Seamless Capability Video Collage (GEAR-SONIC-inspired showcase) */
+.dexreach-page .dx-showcase-section {
+  padding-top: 0.75rem;
+  padding-bottom: 1.45rem;
+}
+
+.dexreach-page .dx-mosaic-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.dexreach-page .dx-mosaic-frame {
+  padding: 5px;
+  border-radius: 14px;
+  background: #0b1017;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+}
+
+.dark-mode .dexreach-page .dx-mosaic-frame {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+}
+
+.dexreach-page .dx-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dexreach-page .dx-mosaic-tile {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #141d28;
+}
+
+.dexreach-page .dx-mosaic-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.dexreach-page .dx-mosaic-tile:hover video {
+  transform: scale(1.03);
+}
+
+/* Crop baked-in top/bottom HUD banners from 1920x1204 clips inside 16:9 mosaic tiles
+   while preserving the full annotated frame when enlarged in the lightbox. */
+.dexreach-page .dx-mosaic-tile .dx-mosaic-video--crop-hud {
+  object-position: 50% 65%;
+}
+
+.dexreach-page .dx-mosaic-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(10, 15, 22, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Reliable SVG data-URI expand icon for .zoom-cue (renders cleanly without FA webfonts) */
+.dexreach-page .zoom-cue {
+  background-color: rgba(10, 15, 22, 0.62);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cpolyline points='9 21 3 21 3 15'/%3E%3Cline x1='21' y1='3' x2='14' y2='10'/%3E%3Cline x1='3' y1='21' x2='10' y2='14'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+
+.dexreach-page .zoom-cue i {
+  display: none;
+}
+
+.dexreach-page .dx-mosaic-tile .zoom-cue {
+  top: 7px;
+  right: 7px;
+  bottom: auto;
+  width: 1.45rem;
+  height: 1.45rem;
+  background-color: rgba(10, 15, 22, 0.58);
+  background-size: 11px 11px;
+  opacity: 0.72;
+}
+
+.dexreach-page .dx-mosaic-tile:hover .zoom-cue {
+  background-color: rgba(10, 15, 22, 0.82);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.dexreach-page .dx-mosaic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.dexreach-page .dx-mosaic-attrib {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-sim-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.14rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dexreach-page .dx-vid-card .dx-sim-tag {
+  margin-bottom: 0.35rem;
+}
+
+.dexreach-page .dx-results--compact th,
+.dexreach-page .dx-results--compact td {
+  padding: 0.42rem 0.36rem;
+  font-size: 0.81rem;
+}
+
+/* Headline Key Results Strip */
+.dexreach-page .key-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.dexreach-page .key-results.dx-abstract-results {
+  margin: 1.85rem auto 0;
+}
+
+.dexreach-page .key-result {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.05rem 0.95rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--theme-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .key-result .kr-value {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--theme-primary);
+  line-height: 1.2;
+}
+
+.dexreach-page .key-result .kr-label {
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* Callout box (Whole-body scope and simulator/hardware boundary) */
+.dexreach-page .dx-callout {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--theme-primary);
+  background: var(--bg-secondary);
+}
+
+.dexreach-page .gdf-section--alt .dx-callout {
+  background: var(--bg-card);
+}
+
+.dexreach-page .dx-callout h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.dexreach-page .dx-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-callout p + p {
+  margin-top: 0.55rem;
+}
+
+/* Subsection headings and prose */
+.dexreach-page .gdf-h3 {
+  text-align: left;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 2rem 0 0.8rem;
+}
+
+.dexreach-page .gdf-h3:first-child {
+  margin-top: 0;
+}
+
+/* Problem & method cards */
+.dexreach-page .dx-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.35rem 0 0;
+}
+
+.dexreach-page .dx-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dexreach-page .dx-card {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--theme-primary);
+  border-radius: 8px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.dexreach-page .dx-card h3,
+.dexreach-page .dx-card h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.dexreach-page .dx-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-card-kicker {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-primary);
+}
+
+/* Technical figures & plots (crisp white surface so plots remain legible in dark mode) */
+.dexreach-page .dx-fig {
+  margin: 1.5rem 0 0;
+}
+
+.dexreach-page .dx-fig-frame {
+  position: relative;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .dx-fig-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.dexreach-page .dx-fig figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-fig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.5rem 0 0;
+}
+
+.dexreach-page .dx-fig-grid .dx-fig {
+  margin: 0;
+}
+
+/* Video galleries */
+.dexreach-page .dx-vid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.15rem;
+  margin: 1.35rem 0 0;
+}
+
+.dexreach-page .dx-vid-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dexreach-page .dx-vid-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .dx-vid-media {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0f1620;
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.dexreach-page .dx-vid-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0f1620;
+}
+
+.dexreach-page .dx-vid-card figcaption {
+  flex: 1 1 auto;
+  display: block;
+  padding: 0.78rem 0.9rem 0.88rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-vid-card figcaption strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.92rem;
+  color: var(--text-color);
+  text-align: left;
+  hyphens: none;
+}
+
+/* Comparison strip for paired parallel-jaw Approach/Hold & Closure/Hold stills.
+   Comparison layout intentionally keeps paired columns on mobile per mobile contract. */
+.dexreach-page .dx-compare-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.35rem 0 0;
+}
+
+.dexreach-page .dx-pair-card {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .dx-pair-name {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.dexreach-page .dx-pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.dexreach-page .dx-pair-cell {
+  position: relative;
+  margin: 0;
+}
+
+.dexreach-page .dx-pair-cell img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.dexreach-page .dx-pair-cell figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Side-by-side comparison still pairs (keeps 2 columns on mobile per comparison contract). */
+.dexreach-page .dx-still-pair {
+  margin: 1.35rem 0 0;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .dx-still-pair-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.dexreach-page .dx-still-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.dexreach-page .dx-still-cell {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dexreach-page .dx-still-media {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: #0f1620;
+}
+
+.dexreach-page .dx-still-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dexreach-page .dx-still-media .zoom-cue {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+}
+
+.dexreach-page .dx-still-cell figcaption {
+  margin-top: 0.48rem;
+  font-size: 0.84rem;
+  line-height: 1.46;
+  color: var(--text-secondary);
+  text-align: left;
+  hyphens: none;
+}
+
+.dexreach-page .dx-still-cell figcaption strong {
+  color: var(--text-color);
+}
+
+/* Hardware testbed photo grid */
+.dexreach-page .dx-hw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.35rem 0 0;
+}
+
+.dexreach-page .dx-hw-card {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.dexreach-page .dx-hw-media {
+  position: relative;
+  background: #17202b;
+}
+
+.dexreach-page .dx-hw-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.dexreach-page .dx-hw-card figcaption {
+  padding: 0.78rem 0.9rem 0.88rem;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.dexreach-page .dx-hw-card figcaption strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.94rem;
+  color: var(--text-color);
+  text-align: left;
+  hyphens: none;
+}
+
+/* Tables */
+.dexreach-page .dx-results-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0 1.35rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+
+.dexreach-page .dx-results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dexreach-page .dx-results caption {
+  caption-side: bottom;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  text-align: left;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
 .dexreach-page .dx-results th,
-.dexreach-page .dx-results td { padding: .65rem .6rem; border-bottom: 1px solid var(--border-color); text-align: center; vertical-align: middle; color: var(--text-color); }
-.dexreach-page .dx-results thead th { white-space: nowrap; }
-.dexreach-page .dx-results tbody th { text-align: left; white-space: nowrap; }
-.dexreach-page .dx-results--left td { text-align: left; }
-.dexreach-page .dx-total th,
-.dexreach-page .dx-total td { background-color: rgba(70, 170, 130, .13); }
-.dexreach-page pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--bg-secondary); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 6px; }
-.dexreach-page pre code { white-space: pre; overflow-wrap: normal; word-break: normal; color: inherit; }
-.dexreach-page .dx-resource-links { margin-top: 1.25rem; }
-.dexreach-page .dx-equation { max-width: 100%; overflow-x: auto; padding: .5rem 0; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
-.dexreach-page .dx-equation mjx-container[display="true"] { margin: .5rem 0; }
-.dexreach-page .lightbox-close { min-width: 44px; min-height: 44px; }
+.dexreach-page .dx-results td {
+  padding: 0.56rem 0.68rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: right;
+  vertical-align: middle;
+  color: var(--text-color);
+}
+
+.dexreach-page .dx-results thead th {
+  white-space: nowrap;
+  font-weight: 700;
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.dexreach-page .dx-results th:first-child,
+.dexreach-page .dx-results td:first-child,
+.dexreach-page .dx-results .dx-col-left {
+  text-align: left;
+}
+
+.dexreach-page .dx-results tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dexreach-page .dx-results tbody tr:last-child td,
+.dexreach-page .dx-results tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.dexreach-page .dx-group-row td {
+  text-align: left;
+  font-weight: 700;
+  font-style: italic;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
+}
+
+.dexreach-page .dx-ours {
+  background-color: rgba(46, 125, 50, 0.12);
+  font-weight: 700;
+}
+
+.dark-mode .dexreach-page .dx-ours {
+  background-color: rgba(63, 185, 80, 0.18);
+}
+
+.dexreach-page .dx-warn {
+  background-color: rgba(191, 54, 12, 0.11);
+}
+
+.dark-mode .dexreach-page .dx-warn {
+  background-color: rgba(248, 81, 73, 0.18);
+}
+
+.dexreach-page .dx-total-row th,
+.dexreach-page .dx-total-row td {
+  border-top: 2px solid var(--border-color);
+  font-weight: 700;
+}
+
+/* Equations */
+.dexreach-page .dx-equation {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.4rem 0;
+  margin: 0.9rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* BibTeX block + Copy button */
+.dexreach-page .dx-bib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dexreach-page .dx-bib-head .gdf-h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.dexreach-page .dx-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-color);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dexreach-page .dx-copy-btn:hover {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+.dexreach-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 1.1rem;
+  background: var(--bg-card);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.dexreach-page pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Lightbox and focus accessibility */
+.dexreach-page .lightbox-overlay video,
+.dexreach-page .lightbox-overlay img {
+  object-fit: contain;
+}
+
+.dexreach-page .lightbox-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 .dexreach-page a:focus-visible,
-.dexreach-page .dx-results-wrap:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 3px; }
+.dexreach-page button:focus-visible,
+.dexreach-page .dx-results-wrap:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 3px;
+}
 
+.dexreach-page section[id],
+.dexreach-page h3[id] {
+  scroll-margin-top: 5.2rem;
+}
+
+/* ---- Responsive Breakpoint 1: Tablet & Rotated Phone (<= 768px) ---- */
 @media (max-width: 768px) {
-  .dexreach-page .dx-gallery { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
-  .dexreach-page .gdf-subtitle { font-size: clamp(1.05rem, 3.4vw, 1.35rem); }
+  .dexreach-page .gdf-section {
+    padding: 1.75rem 1rem;
+  }
+
+  .dexreach-page .gdf-hero {
+    padding: 2rem 1rem 1.1rem;
+  }
+
+  .dexreach-page .gdf-title {
+    font-size: clamp(1.55rem, 6vw, 2.1rem);
+    line-height: 1.2;
+  }
+
+  .dexreach-page .gdf-subtitle {
+    font-size: clamp(1rem, 3.6vw, 1.25rem);
+    line-height: 1.3;
+  }
+
+  .dexreach-page .gdf-btns {
+    gap: 8px;
+  }
+
+  .dexreach-page .dx-showcase-section {
+    padding-top: 0.55rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .dexreach-page .dx-mosaic-frame {
+    padding: 4px;
+    border-radius: 11px;
+  }
+
+  .dexreach-page .dx-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .dexreach-page .dx-mosaic-tile {
+    border-radius: 7px;
+  }
+
+  .dexreach-page .dx-mosaic-tag {
+    left: 6px;
+    bottom: 6px;
+    padding: 0.16rem 0.46rem;
+    font-size: 0.68rem;
+  }
+
+  .dexreach-page .key-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .dexreach-page .dx-cards,
+  .dexreach-page .dx-cards--two,
+  .dexreach-page .dx-fig-grid,
+  .dexreach-page .dx-vid-grid,
+  .dexreach-page .dx-vid-grid--three {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  /* Comparison pairs keep side-by-side layout on tablet; shrink gutters */
+  .dexreach-page .dx-compare-pairs {
+    gap: 0.65rem;
+  }
+
+  .dexreach-page .dx-pair-card {
+    padding: 0.55rem;
+  }
+
+  .dexreach-page .dx-pair-name {
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .dexreach-page .dx-pair-row {
+    gap: 0.35rem;
+  }
+
+  .dexreach-page .dx-pair-cell figcaption {
+    font-size: 0.7rem;
+  }
+
+  .dexreach-page .dx-still-pair {
+    padding: 0.55rem;
+  }
+
+  .dexreach-page .dx-still-pair-title {
+    font-size: 0.84rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .dexreach-page .dx-still-pair-grid {
+    gap: 0.45rem;
+  }
+
+  .dexreach-page .dx-still-cell figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.74rem;
+    line-height: 1.38;
+  }
+
+  .dexreach-page .dx-hw-grid {
+    gap: 0.8rem;
+  }
+
   .dexreach-page .dx-results th,
-  .dexreach-page .dx-results td { padding: .5rem .4rem; font-size: .88rem; }
-  .dexreach-page pre { font-size: .78rem; -webkit-overflow-scrolling: touch; }
-  .dexreach-page .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .dexreach-page .social-icon { display: inline-flex; align-items: center; justify-content: center; margin: 0; min-height: 44px; min-width: 44px; }
+  .dexreach-page .dx-results td {
+    padding: 0.42rem 0.48rem;
+    font-size: 0.83rem;
+  }
+
+  .dexreach-page pre,
+  .dexreach-page pre code {
+    white-space: pre;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.78rem;
+    max-width: 100%;
+  }
+
+  .dexreach-page .zoom-hint {
+    font-size: 0.74rem;
+    padding: 0.24rem 0.65rem;
+    gap: 0.28rem;
+  }
+
+  .dexreach-page .lightbox-overlay {
+    padding: 2vmin;
+  }
+
+  .dexreach-page .lightbox-overlay video,
+  .dexreach-page .lightbox-overlay img {
+    max-width: 96vw;
+    max-height: 82vh;
+  }
+
+  .dexreach-page .lightbox-close {
+    top: 8px;
+    right: 12px;
+    font-size: 1.8rem;
+    padding: 8px 12px;
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .dexreach-page .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dexreach-page .social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
+/* ---- Responsive Breakpoint 2: Narrow Phone (<= 420px) ---- */
 @media (max-width: 420px) {
+  .dexreach-page .gdf-section {
+    padding: 1.4rem 0.75rem;
+  }
+
+  .dexreach-page .gdf-hero {
+    padding: 1.65rem 0.75rem 0.95rem;
+  }
+
+  .dexreach-page .dx-mosaic-frame {
+    padding: 3px;
+    border-radius: 9px;
+  }
+
+  .dexreach-page .dx-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .dexreach-page .dx-mosaic-tile {
+    border-radius: 5px;
+  }
+
+  .dexreach-page .dx-mosaic-tag {
+    left: 4px;
+    bottom: 4px;
+    padding: 0.12rem 0.38rem;
+    font-size: 0.6rem;
+    max-width: calc(100% - 8px);
+  }
+
+  .dexreach-page .dx-mosaic-tile .zoom-cue {
+    top: 4px;
+    right: 4px;
+    width: 1.15rem;
+    height: 1.15rem;
+    background-size: 9px 9px;
+  }
+
+  .dexreach-page .dx-mosaic-attrib {
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .dexreach-page .key-results {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+
+  .dexreach-page .dx-hw-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keep each parallel-jaw Approach/Hold pair side-by-side even on narrow phones */
+  .dexreach-page .dx-compare-pairs {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .dexreach-page .dx-pair-card {
+    padding: 0.45rem;
+  }
+
+  .dexreach-page .dx-pair-row {
+    gap: 0.3rem;
+  }
+
+  .dexreach-page .dx-pair-name {
+    font-size: 0.78rem;
+  }
+
+  .dexreach-page .dx-pair-cell figcaption {
+    font-size: 0.66rem;
+  }
+
+  .dexreach-page .dx-still-pair {
+    padding: 0.42rem;
+  }
+
+  .dexreach-page .dx-still-pair-title {
+    font-size: 0.78rem;
+    margin-bottom: 0.38rem;
+  }
+
+  .dexreach-page .dx-still-pair-grid {
+    gap: 0.32rem;
+  }
+
+  .dexreach-page .dx-still-cell figcaption {
+    margin-top: 0.3rem;
+    font-size: 0.68rem;
+    line-height: 1.34;
+  }
+
   .dexreach-page .dx-results th,
-  .dexreach-page .dx-results td { font-size: .78rem; padding: .45rem .3rem; }
-  .dexreach-page .dx-demo figcaption { font-size: .9rem; }
+  .dexreach-page .dx-results td {
+    padding: 0.36rem 0.38rem;
+    font-size: 0.76rem;
+  }
+
+  .dexreach-page .dx-bib-head {
+    flex-wrap: wrap;
+  }
 }
+
+.dexreach-page .dx-demo img { display: block; width: 100%; height: auto; margin: 0 auto; background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: .6rem; }
+
+.dexreach-page .dx-still-pair-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto; }
