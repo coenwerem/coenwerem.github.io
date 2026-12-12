@@ -44,6 +44,14 @@
 <nav class="blog-toc" aria-label="Contents">
   <div class="blog-toc-title">On this page</div>
   <ol>
+    <li><a href="#setup-build-and-reproduction">Setup, Build, and Reproduction</a>
+      <ol class="blog-toc-sub">
+        <li><a href="#hardware-probe-and-native-build">Hardware Probe and Native Build</a></li>
+        <li><a href="#on-device-artifact-export-and-validation">On-Device Artifact Export and Validation</a></li>
+        <li><a href="#benchmark-preparation-and-local-execution">Benchmark Preparation and Local Execution</a></li>
+      </ol>
+    </li>
+    <li><a href="#deployment-overview">Deployment Overview</a></li>
     <li><a href="#native-runtime-and-cuda-artifacts">Native Runtime and CUDA Artifacts</a></li>
     <li><a href="#native-curobo-benchmark-results">Native cuRobo Benchmark Results</a>
       <ol class="blog-toc-sub">
@@ -66,13 +74,6 @@
         <li><a href="#physical-dual-a7-l6-object-relocation">Physical Dual A7–L6 Object Relocation</a></li>
       </ol>
     </li>
-    <li><a href="#setup-build-and-reproduction">Setup, Build, and Reproduction</a>
-      <ol class="blog-toc-sub">
-        <li><a href="#hardware-probe-and-native-build">Hardware Probe and Native Build</a></li>
-        <li><a href="#on-device-artifact-export-and-validation">On-Device Artifact Export and Validation</a></li>
-        <li><a href="#benchmark-preparation-and-local-execution">Benchmark Preparation and Local Execution</a></li>
-      </ol>
-    </li>
   </ol>
 </nav>
 <!-- TOC:end -->
@@ -81,6 +82,73 @@
 <!-- BODY:start -->
 <p>Deploying GPU-accelerated motion planning and constrained control on high-degree-of-freedom (DoF) manipulators aboard low-power edge modules imposes tight unified-memory, thermal-power, and control-latency budgets. Grasp and motion synthesis must establish collision-free motion and feasible contact forces before execution, while online constraint evaluation must account for changing geometry and grasp loads during manipulation. On an embedded processor, synthesis must fit the available memory and power, and control latency limits how promptly commands can respond to changes during physical interaction. Workstation execution alone establishes neither these operating conditions nor compatibility of executables and GPU artifacts with the target.</p>
 <p>I deployed and benchmarked NVIDIA <a href="https://github.com/NVlabs/curobo">cuRobo</a> alongside <a href="https://clintonenwerem.com/dexreach/">DexReach</a>, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and online safety-filtering stack, on an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a> against an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/">RTX 5070 Ti</a> workstation reference. For cuRobo, the evaluation covers native ARM64 C++ motion generation and inverse kinematics (IK); for DexReach, it covers onboard RGB-D surface reconstruction, posture-coupled whole-body grasp and transfer synthesis, and onboard online task-wrench safety filtering.</p>
+<h2 id="setup-build-and-reproduction">Setup, Build, and Reproduction</h2>
+<p>Reproduction uses the tested module, <a href="https://developer.nvidia.com/embedded/jetpack">JetPack</a> environment, native toolchain, and power mode below. The ARM64 executable and target-specific robot artifact must share a deployment environment.</p>
+<div class="blog-table-wrap"><table>
+<thead><tr>
+<th align="left">Component</th>
+<th align="left">Tested configuration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Module and storage</td>
+<td align="left">Jetson Orin NX (8 GB), P3767-0001; 256 GB NVMe</td>
+</tr>
+<tr>
+<td align="left">Board memory</td>
+<td align="left">7,607 MB unified RAM reported by <code>tegrastats</code></td>
+</tr>
+<tr>
+<td align="left">Target software</td>
+<td align="left">JetPack 6.2.2; CUDA 12.6 driver; MAXN power mode</td>
+</tr>
+<tr>
+<td align="left">Native build tools</td>
+<td align="left">CMake 3.22; GCC 11.4.0; <code>nvcc</code> 12.6.68</td>
+</tr>
+<tr>
+<td align="left">Planning runtime</td>
+<td align="left">NVIDIA cuRobo native ARM64 C++ runtime</td>
+</tr>
+<tr>
+<td align="left">Desktop native-benchmark reference</td>
+<td align="left">RTX 5070 Ti (70 SMs); <code>nvcc</code> 13.0.88; NVIDIA driver 580.196.07</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hardware-probe-and-native-build">Hardware Probe and Native Build</h3>
+<p>From the cuRobo repository root on the Jetson Orin NX, write the GPU profile to <code>orin.json</code>, then build the benchmark executable and robot-runtime tests for <code>sm_87</code>:</p>
+<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_device.py</span> <span class="tok-flag">--out</span> <span class="tok-path">orin.json</span>
+
+<span class="tok-cmd">cmake</span> <span class="tok-flag">-S</span> <span class="tok-path">cpp_runtime/benchmarks</span> <span class="tok-flag">-B</span> <span class="tok-val">build</span> <span class="tok-flag">-DCMAKE_BUILD_TYPE=</span><span class="tok-val">Release</span> <span class="tok-punct">\</span>
+  <span class="tok-flag">-DCMAKE_CUDA_ARCHITECTURES=</span><span class="tok-val">87</span> <span class="tok-flag">-DBUILD_TESTING=</span><span class="tok-val">OFF</span>
+<span class="tok-cmd">cmake</span> <span class="tok-flag">--build</span> <span class="tok-val">build</span> <span class="tok-flag">--target</span> <span class="tok-val">curobo_benchmark</span> <span class="tok-flag">-j4</span>
+
+<span class="tok-cmd">cmake</span> <span class="tok-flag">-S</span> <span class="tok-path">cpp_runtime/robot</span> <span class="tok-flag">-B</span> <span class="tok-val">build_robot</span> <span class="tok-flag">-DCMAKE_BUILD_TYPE=</span><span class="tok-val">Release</span> <span class="tok-punct">\</span>
+  <span class="tok-flag">-DCMAKE_CUDA_ARCHITECTURES=</span><span class="tok-val">87</span> <span class="tok-flag">-DBUILD_TESTING=</span><span class="tok-val">ON</span>
+<span class="tok-cmd">cmake</span> <span class="tok-flag">--build</span> <span class="tok-val">build_robot</span> <span class="tok-flag">-j4</span>
+<span class="tok-cmd">ctest</span> <span class="tok-flag">--test-dir</span> <span class="tok-val">build_robot</span></code></pre>
+<p>CMake configuration took 4 s per directory. Compiling <code>curobo_benchmark</code> took 25 s, and compiling the robot runtime with unit tests took 40 s. The <code>ctest</code> run finished in 3 s wall time and 2.83 s test time, passing 9 of 10 tests. It skipped <code>curobo_pose_calibration_test</code>, which requires exported calibration kernels.</p>
+<h3 id="on-device-artifact-export-and-validation">On-Device Artifact Export and Validation</h3>
+<p>Export the Franka robot bundle against the recorded target profile, then load it through the native IK and motion test binaries:</p>
+<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_robot.py</span> <span class="tok-flag">--robot-config</span> <span class="tok-path">franka.yml</span> <span class="tok-punct">\</span>
+  <span class="tok-flag">--tool-frame</span> <span class="tok-val">panda_hand</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--out</span> <span class="tok-path">artifacts/franka_orin</span>
+
+<span class="tok-cmd">build_robot/curobo_robot_ik_test</span> <span class="tok-path">artifacts/franka_orin</span>
+<span class="tok-cmd">build_robot/curobo_robot_motion_test</span> <span class="tok-path">artifacts/franka_orin</span></code></pre>
+<p>Export took 238 s and produced the 21 MB artifact. The native <code>curobo_robot_ik_test</code> and <code>curobo_robot_motion_test</code> binaries passed in 3 s and 8 s, respectively.</p>
+<h3 id="benchmark-preparation-and-local-execution">Benchmark Preparation and Local Execution</h3>
+<p>Install cuRobo&#39;s Python benchmark extras and prepare the two-problem validation suite and full 2,590-problem motion benchmark. <code>--target-device</code> requires <code>--prepare-only</code>; execution then runs through the supplied native binary. From the cuRobo repository root, use <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> to invoke the benchmark and score the prepared workloads:</p>
+<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/benchmarks/run_benchmarks.py</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span> <span class="tok-flag">--max-problems</span> <span class="tok-val">2</span> <span class="tok-punct">\</span>
+  <span class="tok-flag">--prepare-only</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--output</span> <span class="tok-val">&lt;validation_dir&gt;</span>
+
+<span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/benchmarks/run_benchmarks.py</span> <span class="tok-flag">--suite</span> <span class="tok-val">motion</span> <span class="tok-punct">\</span>
+  <span class="tok-flag">--prepare-only</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--output</span> <span class="tok-val">&lt;full_dir&gt;</span>
+
+<span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;validation_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span>
+<span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;full_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">motion</span></code></pre>
+<p>On-device serialization took 1,009 s for multi-suite validation, including first-run per-robot artifact exports, and 207 s for the full Franka motion directory.</p>
+<h2 id="deployment-overview">Deployment Overview</h2>
 <blockquote>
 <p><strong>Deployment Results</strong></p>
 <p><strong>Native cuRobo:</strong> 2,583 of 2,590 Franka motion queries solved (99.73%) at each of the 0 kg and 3 kg payloads, matching the workstation’s solved set; 3,312 MB peak whole-board unified RAM and 10.6 W mean board power.</p>
@@ -206,7 +274,7 @@
 </table></div>
 <h2 id="native-runtime-and-cuda-artifacts">Native Runtime and CUDA Artifacts</h2>
 <p>Native cuRobo deployment requires an ARM64 C++ executable, a robot artifact compiled for the target GPU, and prepared problem inputs. Python and <a href="https://github.com/NVIDIA/warp"><code>warp</code></a> perform ahead-of-time (AOT) export and offline problem serialization; <code>curobo_benchmark</code>, linked against <code>libcurobo_robot_runtime</code>, executes the planning calls using the exported kernels and captured <a href="https://developer.nvidia.com/cuda/toolkit">CUDA</a> Graphs. The <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> helper invokes the executable over prepared directories, scores trajectories through upstream cuRobo evaluation routines, and saves metrics and provenance. This division keeps Python preparation and scoring outside the native solve timing.</p>
-<p>The executable&#39;s CPU architecture and the artifact&#39;s CUDA target must both match the board. Probing the Jetson Orin NX into <code>orin.json</code> recorded <code>sm_87</code>, 8 streaming multiprocessors (SMs), and an opt-in shared-memory ceiling of 166,912 bytes per block. Passing <code>--target-device orin.json</code> to <code>export_robot.py</code> supplies the shared-memory budget for L-BFGS kernels and the SM count for RNEA launch profiles. Compiled CUDA binaries (<code>cubin</code> files) also require a toolkit compatible with the target architecture and driver. A workstation-generated artifact can fail to load when its architecture, resource requirements, or toolkit assumptions exceed the <a href="https://developer.nvidia.com/embedded/jetpack">JetPack</a> 6.2.2 CUDA 12.6 environment.</p>
+<p>The executable&#39;s CPU architecture and the artifact&#39;s CUDA target must both match the board. Probing the Jetson Orin NX into <code>orin.json</code> recorded <code>sm_87</code>, 8 streaming multiprocessors (SMs), and an opt-in shared-memory ceiling of 166,912 bytes per block. Passing <code>--target-device orin.json</code> to <code>export_robot.py</code> supplies the shared-memory budget for L-BFGS kernels and the SM count for RNEA launch profiles. Compiled CUDA binaries (<code>cubin</code> files) also require a toolkit compatible with the target architecture and driver. A workstation-generated artifact can fail to load when its architecture, resource requirements, or toolkit assumptions exceed the JetPack 6.2.2 CUDA 12.6 environment.</p>
 <p>On-device Franka export produced a 21 MB artifact bundle in 238 s. Native C++ validation then loaded the bundle and passed the IK test in 3 s and the motion-planning test in 8 s, establishing the artifact used for the benchmark evaluation.</p>
 <figure>
   <img src="static/img/arch_export_pipeline.svg?v=4a93d97e9d0c" alt="CUDA artifact compatibility workflow and validated on-device export for the Jetson Orin NX native ARM64 C++ runtime" loading="lazy">
@@ -518,72 +586,6 @@
   <video controls muted playsinline preload="metadata" poster="static/img/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=bae98a82e783" aria-label="Physical Dual RealHand A7-L6 reactive cup relocation driven by the 8 GB Jetson Orin NX online safety-filter server under live cardboard-box obstacle intrusion"><source src="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=f635e304de18" type="video/mp4"><a href="static/video/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=f635e304de18">Watch the video.</a></video>
   <figcaption><strong>Physical Object Relocation with Jetson Orin NX Control.</strong> Dual RealHand A7–L6 executing autonomous cup grasp acquisition, reactive evasion of an intruding box, and upright target placement driven by the 8 GB Jetson Orin NX safety-filter server (36.0 ms median solve, 54.2 ms median host RTT across 1,771 control ticks). Shown at 1.5× recorded speed.</figcaption>
 </figure>
-<h2 id="setup-build-and-reproduction">Setup, Build, and Reproduction</h2>
-<p>Reproduction uses the tested module, JetPack environment, native toolchain, and power mode below. The ARM64 executable and target-specific robot artifact must share a deployment environment.</p>
-<div class="blog-table-wrap"><table>
-<thead><tr>
-<th align="left">Component</th>
-<th align="left">Tested configuration</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">Module and storage</td>
-<td align="left">Jetson Orin NX (8 GB), P3767-0001; 256 GB NVMe</td>
-</tr>
-<tr>
-<td align="left">Board memory</td>
-<td align="left">7,607 MB unified RAM reported by <code>tegrastats</code></td>
-</tr>
-<tr>
-<td align="left">Target software</td>
-<td align="left">JetPack 6.2.2; CUDA 12.6 driver; MAXN power mode</td>
-</tr>
-<tr>
-<td align="left">Native build tools</td>
-<td align="left">CMake 3.22; GCC 11.4.0; <code>nvcc</code> 12.6.68</td>
-</tr>
-<tr>
-<td align="left">Planning runtime</td>
-<td align="left">NVIDIA cuRobo native ARM64 C++ runtime</td>
-</tr>
-<tr>
-<td align="left">Desktop native-benchmark reference</td>
-<td align="left">RTX 5070 Ti (70 SMs); <code>nvcc</code> 13.0.88; NVIDIA driver 580.196.07</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="hardware-probe-and-native-build">Hardware Probe and Native Build</h3>
-<p>From the cuRobo repository root on the Jetson Orin NX, write the GPU profile to <code>orin.json</code>, then build the benchmark executable and robot-runtime tests for <code>sm_87</code>:</p>
-<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_device.py</span> <span class="tok-flag">--out</span> <span class="tok-path">orin.json</span>
-
-<span class="tok-cmd">cmake</span> <span class="tok-flag">-S</span> <span class="tok-path">cpp_runtime/benchmarks</span> <span class="tok-flag">-B</span> <span class="tok-val">build</span> <span class="tok-flag">-DCMAKE_BUILD_TYPE=</span><span class="tok-val">Release</span> <span class="tok-punct">\</span>
-  <span class="tok-flag">-DCMAKE_CUDA_ARCHITECTURES=</span><span class="tok-val">87</span> <span class="tok-flag">-DBUILD_TESTING=</span><span class="tok-val">OFF</span>
-<span class="tok-cmd">cmake</span> <span class="tok-flag">--build</span> <span class="tok-val">build</span> <span class="tok-flag">--target</span> <span class="tok-val">curobo_benchmark</span> <span class="tok-flag">-j4</span>
-
-<span class="tok-cmd">cmake</span> <span class="tok-flag">-S</span> <span class="tok-path">cpp_runtime/robot</span> <span class="tok-flag">-B</span> <span class="tok-val">build_robot</span> <span class="tok-flag">-DCMAKE_BUILD_TYPE=</span><span class="tok-val">Release</span> <span class="tok-punct">\</span>
-  <span class="tok-flag">-DCMAKE_CUDA_ARCHITECTURES=</span><span class="tok-val">87</span> <span class="tok-flag">-DBUILD_TESTING=</span><span class="tok-val">ON</span>
-<span class="tok-cmd">cmake</span> <span class="tok-flag">--build</span> <span class="tok-val">build_robot</span> <span class="tok-flag">-j4</span>
-<span class="tok-cmd">ctest</span> <span class="tok-flag">--test-dir</span> <span class="tok-val">build_robot</span></code></pre>
-<p>CMake configuration took 4 s per directory. Compiling <code>curobo_benchmark</code> took 25 s, and compiling the robot runtime with unit tests took 40 s. The <code>ctest</code> run finished in 3 s wall time and 2.83 s test time, passing 9 of 10 tests. It skipped <code>curobo_pose_calibration_test</code>, which requires exported calibration kernels.</p>
-<h3 id="on-device-artifact-export-and-validation">On-Device Artifact Export and Validation</h3>
-<p>Export the Franka robot bundle against the recorded target profile, then load it through the native IK and motion test binaries:</p>
-<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/robot/tools/export_robot.py</span> <span class="tok-flag">--robot-config</span> <span class="tok-path">franka.yml</span> <span class="tok-punct">\</span>
-  <span class="tok-flag">--tool-frame</span> <span class="tok-val">panda_hand</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--out</span> <span class="tok-path">artifacts/franka_orin</span>
-
-<span class="tok-cmd">build_robot/curobo_robot_ik_test</span> <span class="tok-path">artifacts/franka_orin</span>
-<span class="tok-cmd">build_robot/curobo_robot_motion_test</span> <span class="tok-path">artifacts/franka_orin</span></code></pre>
-<p>Export took 238 s and produced the 21 MB artifact. The native <code>curobo_robot_ik_test</code> and <code>curobo_robot_motion_test</code> binaries passed in 3 s and 8 s, respectively.</p>
-<h3 id="benchmark-preparation-and-local-execution">Benchmark Preparation and Local Execution</h3>
-<p>Install cuRobo&#39;s Python benchmark extras and prepare the two-problem validation suite and full 2,590-problem motion benchmark. <code>--target-device</code> requires <code>--prepare-only</code>; execution then runs through the supplied native binary. From the cuRobo repository root, use <a href="static/code/run_prepared.py"><code>run_prepared.py</code></a> to invoke the benchmark and score the prepared workloads:</p>
-<pre data-lang="bash"><code class="language-bash"><span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/benchmarks/run_benchmarks.py</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span> <span class="tok-flag">--max-problems</span> <span class="tok-val">2</span> <span class="tok-punct">\</span>
-  <span class="tok-flag">--prepare-only</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--output</span> <span class="tok-val">&lt;validation_dir&gt;</span>
-
-<span class="tok-cmd">python</span> <span class="tok-path">cpp_runtime/benchmarks/run_benchmarks.py</span> <span class="tok-flag">--suite</span> <span class="tok-val">motion</span> <span class="tok-punct">\</span>
-  <span class="tok-flag">--prepare-only</span> <span class="tok-flag">--target-device</span> <span class="tok-path">orin.json</span> <span class="tok-flag">--output</span> <span class="tok-val">&lt;full_dir&gt;</span>
-
-<span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;validation_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">all</span>
-<span class="tok-cmd">python</span> <span class="tok-path">run_prepared.py</span> <span class="tok-val">&lt;full_dir&gt;</span> <span class="tok-path">build/curobo_benchmark</span> <span class="tok-flag">--suite</span> <span class="tok-val">motion</span></code></pre>
-<p>On-device serialization took 1,009 s for multi-suite validation, including first-run per-robot artifact exports, and 207 s for the full Franka motion directory.</p>
 <!-- BODY:end -->
       </article>
     </main>
