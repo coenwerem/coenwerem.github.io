@@ -61,7 +61,7 @@
         <div class="dx-hero-meta" aria-label="Framework scope summary">
           <span class="dx-hero-pill">12 Arm–Hand &amp; Humanoid Embodiments</span>
           <span class="dx-hero-pill">177-Object Matched Benchmark &amp; 6 External Baselines</span>
-          <span class="dx-hero-pill"><a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> · <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a> · <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> · <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a></span>
+          <span class="dx-hero-pill">NVIDIA <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> · <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a> · <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> · <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a></span>
           <span class="dx-hero-pill">Desktop <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX GPUs</a> to 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></span>
         </div>
         <div class="gdf-btns">
@@ -158,7 +158,7 @@
             </div>
 
             <div class="dx-mosaic-meta">
-              <span class="dx-mosaic-attrib">Simulated in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>) and MuJoCo; <a href="https://developer.nvidia.com/isaac/sim" target="_blank" rel="noopener">Isaac Sim</a> provides the simulation foundation for Isaac Lab</span>
+              <span class="dx-mosaic-attrib">Simulated in NVIDIA Isaac Lab (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>) and MuJoCo; <a href="https://developer.nvidia.com/isaac/sim" target="_blank" rel="noopener">Isaac Sim</a> provides the simulation foundation for Isaac Lab</span>
               <span class="zoom-hint">
                 <svg class="zoom-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -181,7 +181,7 @@
                 Task-driven manipulation with a multifingered arm–hand system requires contacts sustaining prescribed task wrenches within friction cones and actuator effort bounds at the reached configuration, while admitting collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the kinematic chain, floating-hand load checks need not hold after arm inverse kinematics (IK), and downstream placement or orientation constraints remain unverified until whole-body trajectories and feedback barriers are evaluated.
               </p>
               <p>
-                We present <strong>DexReach</strong>, a GPU-accelerated, task-driven whole-body grasp, contact-motion, and online safety formulation layered on <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a>, <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a>, <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, and <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>. DexReach executes batched GPU signed-distance closure, arm IK, posture re-closure, and a batched GPU interior-point linear program (LP) to certify polyhedral task-wrench sets ($3.01\times$ faster than C++ HiGHS at 3,584 LPs), ranks candidates lexicographically over receptacle-filtered GPU transfer trajectories ($15\times$ faster obstructed detours, 0.72 ms/query in batch) and parallel GPU perturbed rollouts, co-optimizes motion and contact forces in $O(Tn_b^3)$ operations via a banded GPU Gauss–Newton solver over $T$ paired-knot blocks of variable dimension $n_b$ (linear in trajectory length), and reuses the shared GPU kinematics, collision spheres, and wrench LP inside an online geodesic-tilt, barrier, and dynamic wrench safety filter. Across 177 objects and four embodiments in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, DexReach completed 24% to 182% more transfers than decoupled floating-hand selection (+10.9% to +14.6%) and exceeded static capacity ranking by +2.6% to +9.4%. DexReach outperformed BODex and FRoGGeR by +12.5% to +45.8%, solved 99.2% of constrained motion queries versus 87.5% for CAMP, lifted 88% of 100 HOPE trials in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a> versus 56% for GraspGen-X with <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a>, and raised perturbed concurrent bimanual completion from 40 to 53 of 81 rollouts (65.4% vs. 49.4%). On a physical 26-DoF bimanual multifingered robot, DexReach fused depth geometry onboard an 8 GB <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> in 1.51 s, rejected displaced-object closures via visuotactile gating, and completed closed-loop tactile-informed vessel relocation around moving obstacles on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> GPU (4.3 ms median solve, 24.3 ms round-trip time, RTT) and the onboard 8 GB Orin NX (36.0 ms solve, 54.2 ms RTT).
+                We present <strong>DexReach</strong>, a GPU-accelerated, task-driven whole-body grasp, contact-motion, and online safety formulation layered on NVIDIA cuRobo, Warp, Isaac Lab, and Newton. DexReach executes batched GPU signed-distance closure, arm IK, posture re-closure, and a batched GPU interior-point linear program (LP) to certify polyhedral task-wrench sets ($3.01\times$ faster than C++ HiGHS at 3,584 LPs), ranks candidates lexicographically over receptacle-filtered GPU transfer trajectories ($15\times$ faster obstructed detours, 0.72 ms/query in batch) and parallel GPU perturbed rollouts, co-optimizes motion and contact forces in $O(Tn_b^3)$ operations via a banded GPU Gauss–Newton solver over $T$ paired-knot blocks of variable dimension $n_b$ (linear in trajectory length), and reuses the shared GPU kinematics, collision spheres, and wrench LP inside an online geodesic-tilt, barrier, and dynamic wrench safety filter. Across 177 objects and four embodiments in NVIDIA Isaac Lab, DexReach completed 24% to 182% more transfers than decoupled floating-hand selection (+10.9% to +14.6%) and exceeded static capacity ranking by +2.6% to +9.4%. DexReach outperformed BODex and FRoGGeR by +12.5% to +45.8%, solved 99.2% of constrained motion queries versus 87.5% for CAMP, lifted 88% of 100 HOPE trials in NVIDIA Newton versus 56% for GraspGen-X with cuRobo, and raised perturbed concurrent bimanual completion from 40 to 53 of 81 rollouts (65.4% vs. 49.4%). On a physical 26-DoF bimanual multifingered robot, DexReach fused depth geometry onboard an 8 GB NVIDIA Jetson Orin NX in 1.51 s, rejected displaced-object closures via visuotactile gating, and completed closed-loop tactile-informed vessel relocation around moving obstacles on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> GPU (4.3 ms median solve, 24.3 ms round-trip time, RTT) and the onboard 8 GB Orin NX (36.0 ms solve, 54.2 ms RTT).
               </p>
             </div>
 
@@ -193,7 +193,7 @@
               </div>
               <div class="key-result">
                 <div class="kr-value">88% vs. 56% · 99.2%</div>
-                <div class="kr-label">HOPE Lifts vs. GraspGen-X + <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> in <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a> &amp; 595/600 Constrained Motion Queries vs. CAMP</div>
+                <div class="kr-label">HOPE Lifts vs. GraspGen-X + cuRobo in Newton &amp; 595/600 Constrained Motion Queries vs. CAMP</div>
               </div>
               <div class="key-result">
                 <div class="kr-value">3.01&times; LP · $O(Tn_b^3)$</div>
@@ -201,7 +201,7 @@
               </div>
               <div class="key-result">
                 <div class="kr-value">4.3 ms · 8 GB Orin NX</div>
-                <div class="kr-label">Physical 26-DoF Tactile-Informed Vessel Relocation on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> &amp; Onboard 8 GB Orin NX (1.51 s Mesh, 36.0 ms Solve)</div>
+                <div class="kr-label">Physical 26-DoF Tactile-Informed Vessel Relocation on RTX 5070 Ti &amp; Onboard 8 GB Orin NX (1.51 s Mesh, 36.0 ms Solve)</div>
               </div>
             </div>
 
@@ -212,7 +212,7 @@
               </p>
 
               <p>
-                <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks and external baseline comparisons were executed in physics simulation (<a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 workcell validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> workstation GPU (<code>553</code> cycles, <code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT) and an onboard 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> module (<code>1,771</code> cycles, <code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, trading avoidance speed for self-contained onboard execution).
+                <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks and external baseline comparisons were executed in physics simulation (NVIDIA Isaac Lab, NVIDIA Newton, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 workcell validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an RTX 5070 Ti workstation GPU (<code>553</code> cycles, <code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT) and an onboard 8 GB Jetson Orin NX module (<code>1,771</code> cycles, <code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, trading avoidance speed for self-contained onboard execution).
               </p>
             </div>
           </div>
@@ -224,7 +224,7 @@
             <h2 class="gdf-h2">GPU-Accelerated Task-Driven Grasp, Contact-Motion &amp; Safety Architecture</h2>
             <div class="gdf-prose">
               <p>
-                Given a declarative robot registry entry specifying articulated coordinates $q=(q_a,q_h)\in\mathbb{R}^n$, joint coupling maps, actuator effort limits $\tau_{\max}$, fingertip force caps $f_{\mathrm{cap}}$, workspace obstacles $\mathcal{O}$, and rigid objects with initial poses $X_{WO}(0)$, masses $m_o$, inertias $I_o^O$, and friction $\mu$, DexReach couples offline task-driven whole-body synthesis and banded contact-motion optimization prior to execution with online task-wrench and orientation safety filtering at control-loop rates over a shared <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a>, cuRobo/cuRoboV2, <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>, and <a href="https://developer.nvidia.com/cuda/toolkit" target="_blank" rel="noopener">CUDA</a> / 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> foundation.
+                Given a declarative robot registry entry specifying articulated coordinates $q=(q_a,q_h)\in\mathbb{R}^n$, joint coupling maps, actuator effort limits $\tau_{\max}$, fingertip force caps $f_{\mathrm{cap}}$, workspace obstacles $\mathcal{O}$, and rigid objects with initial poses $X_{WO}(0)$, masses $m_o$, inertias $I_o^O$, and friction $\mu$, DexReach couples offline task-driven whole-body synthesis and banded contact-motion optimization prior to execution with online task-wrench and orientation safety filtering at control-loop rates over a shared NVIDIA Warp, cuRobo/cuRoboV2, Isaac Lab, Newton, and <a href="https://developer.nvidia.com/cuda/toolkit" target="_blank" rel="noopener">CUDA</a> / 8 GB Jetson Orin NX foundation.
               </p>
             </div>
 
@@ -232,12 +232,12 @@
               <article class="dx-card" role="listitem">
                 <span class="dx-card-kicker">Offline Stages 1 &amp; 2 · Before Motion Starts</span>
                 <h3>Posture-Coupled Grasp &amp; Trajectory Selection</h3>
-                <p>Synthesize articulated or $2\times 2$ pad-area grasps over <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a> mesh signed-distance fields, re-close coupled finger transmissions at the <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> IK arm posture, certify task-wrench sets ($\lambda_T \ge 1$) under full-chain Jacobians and gravity via batched GPU interior-point LPs, filter receptacle release clearance $z_{\mathrm{rel}}$, and rank candidates lexicographically across planned transfers and parallel perturbed <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> rollouts.</p>
+                <p>Synthesize articulated or $2\times 2$ pad-area grasps over Warp mesh signed-distance fields, re-close coupled finger transmissions at the cuRobo IK arm posture, certify task-wrench sets ($\lambda_T \ge 1$) under full-chain Jacobians and gravity via batched GPU interior-point LPs, filter receptacle release clearance $z_{\mathrm{rel}}$, and rank candidates lexicographically across planned transfers and parallel perturbed Isaac Lab rollouts.</p>
               </article>
               <article class="dx-card" role="listitem">
                 <span class="dx-card-kicker">Offline Stage 3 · Before Motion Starts</span>
                 <h3>Banded $O(Tn_b^3)$ Contact-Motion Solver</h3>
-                <p>Given an active contact schedule $\sigma(t)$, co-optimize robot motion, Newton–Euler object dynamics, smoothed friction cones, differentiable <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> RNEA efforts ($|\tau|\le\tau_{\max}$), and bimanual clearances with a paired-knot block-tridiagonal GPU Gauss–Newton augmented-Lagrangian solver whose factorization scales linearly in trajectory length ($O(T n_b^3)$).</p>
+                <p>Given an active contact schedule $\sigma(t)$, co-optimize robot motion, Newton–Euler object dynamics, smoothed friction cones, differentiable cuRobo RNEA efforts ($|\tau|\le\tau_{\max}$), and bimanual clearances with a paired-knot block-tridiagonal GPU Gauss–Newton augmented-Lagrangian solver whose factorization scales linearly in trajectory length ($O(T n_b^3)$).</p>
               </article>
               <article class="dx-card" role="listitem">
                 <span class="dx-card-kicker">Online Filter &amp; Tactile Gate · During Execution</span>
@@ -264,10 +264,10 @@
             <h2 class="gdf-h2">Benchmark Results</h2>
 
             <!-- 4A. 177-Object Matched Transfer Benchmark -->
-            <h3 class="gdf-h3" id="matched-177">177-Object Matched Transfer Benchmark (<a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>)</h3>
+            <h3 class="gdf-h3" id="matched-177">177-Object Matched Transfer Benchmark (NVIDIA Isaac Lab)</h3>
             <div class="gdf-prose">
               <p>
-                We evaluated four arm–hand assemblies across 177 fixed objects (49 EGAD shapes, 28 YCB household objects, and 100 stratified DexGraspNet meshes), three independent initialization settings, and three scheduled grasps per object and initialization (1,593 scheduled 200 mm transfers per method and assembly). Every planned transfer executed once in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> at nominal friction (0.7) and nominal mass without randomization, counting completion only through placement, settling, release, and hand withdrawal. Across all four assemblies, DexReach completed 24% to 182% more transfers than the decoupled floating-hand baseline (+10.9% to +14.6%) and +2.6% to +9.4% more than static capacity ranking over the identical reached grasp pool, with every 95% object-paired bootstrap interval strictly above zero.
+                We evaluated four arm–hand assemblies across 177 fixed objects (49 EGAD shapes, 28 YCB household objects, and 100 stratified DexGraspNet meshes), three independent initialization settings, and three scheduled grasps per object and initialization (1,593 scheduled 200 mm transfers per method and assembly). Every planned transfer executed once in NVIDIA Isaac Lab at nominal friction (0.7) and nominal mass without randomization, counting completion only through placement, settling, release, and hand withdrawal. Across all four assemblies, DexReach completed 24% to 182% more transfers than the decoupled floating-hand baseline (+10.9% to +14.6%) and +2.6% to +9.4% more than static capacity ranking over the identical reached grasp pool, with every 95% object-paired bootstrap interval strictly above zero.
               </p>
               <p>
                 On a stratified 24-object cohort (216 transfers per assembly), isolating trajectory and perturbed-rollout verification on floating-hand candidates (trajectory-verified floating-hand pool) recovered 73% and 82% of the cohort gap on Franka–Ability and Franka–LEAP, whereas posture-coupled generation added statistically significant gains beyond verified floating-hand pools on xArm7–LEAP (+8.3% [0.5, 17.1]) and the A7–L6 left arm (+10.6% [4.6, 17.1]).
@@ -280,13 +280,13 @@
                   alt="Bar charts showing 177-object matched transfer completion percentages across four assemblies and 24-object cohort decomposition in NVIDIA Isaac Lab">
               </div>
               <figcaption>
-                <strong>Matched 177-Object Transfer Completion and 24-Object Factor Decomposition (<a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>).</strong> (a) Completion rates over 1,593 scheduled transfers per assembly; bold labels report object-paired gains over the decoupled floating-hand baseline (all 95% bootstrap intervals strictly above zero). (b) Decomposition on 24 objects separating trajectory-verified selection on floating-hand candidates from posture-coupled generation; asterisks mark 95% intervals strictly above zero over the trajectory-verified floating-hand pool.
+                <strong>Matched 177-Object Transfer Completion and 24-Object Factor Decomposition (Isaac Lab).</strong> (a) Completion rates over 1,593 scheduled transfers per assembly; bold labels report object-paired gains over the decoupled floating-hand baseline (all 95% bootstrap intervals strictly above zero). (b) Decomposition on 24 objects separating trajectory-verified selection on floating-hand candidates from posture-coupled generation; asterisks mark 95% intervals strictly above zero over the trajectory-verified floating-hand pool.
               </figcaption>
             </figure>
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 1: Scheduled transfers completed through withdrawal out of 1,593 on the 177-object benchmark in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (three initialization settings, three transfers per object and initialization). Paired differences report DexReach minus comparator in % with 95% object bootstrap intervals.</caption>
+                <caption>Table 1: Scheduled transfers completed through withdrawal out of 1,593 on the 177-object benchmark in NVIDIA Isaac Lab (three initialization settings, three transfers per object and initialization). Paired differences report DexReach minus comparator in % with 95% object bootstrap intervals.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Assembly</th>
@@ -344,9 +344,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>xArm7–LEAP End-to-End Transfers</strong>
-                  Full grasp acquisition, transport, placement, release, and withdrawal sequences with YCB <code>tomato_soup_can</code>, <code>sugar_box</code>, and <code>mustard_bottle</code> simulated in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>.
+                  Full grasp acquisition, transport, placement, release, and withdrawal sequences with YCB <code>tomato_soup_can</code>, <code>sugar_box</code>, and <code>mustard_bottle</code> simulated in NVIDIA Isaac Lab.
                 </figcaption>
               </figure>
               <figure class="dx-vid-card">
@@ -358,9 +358,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Waypoint Reorientation in Transit</strong>
-                  Franka–Ability enforcing path-wide task-wrench capacity ($\lambda_{\mathrm{path}}\ge 1$) during $45^\circ$ final yaw and $30^\circ$ mid-transport tilt transfers on <code>EGAD_B1</code> in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (median orientation errors $4.94^\circ$–$5.63^\circ$).
+                  Franka–Ability enforcing path-wide task-wrench capacity ($\lambda_{\mathrm{path}}\ge 1$) during $45^\circ$ final yaw and $30^\circ$ mid-transport tilt transfers on <code>EGAD_B1</code> in NVIDIA Isaac Lab (median orientation errors $4.94^\circ$–$5.63^\circ$).
                 </figcaption>
               </figure>
             </div>
@@ -369,10 +369,10 @@
             <h3 class="gdf-h3" id="cross-embodiment">Cross-Embodiment Grasp Generators &amp; Parallel-Jaw Lifting</h3>
             <div class="gdf-prose">
               <p>
-                We compared DexReach against three published grasp generators under matched downstream motion planning and physics validation: <strong>GraspGen-X with <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a></strong> inside GraspGen-X's own <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a> grasp-and-lift harness on UR10e–ARX X5 (parallel jaw) and UR10e–Surge Hand (five-finger), and <strong>BODex</strong> and <strong>FRoGGeR</strong> on the 24-object cohort in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> across xArm7–LEAP, Franka–LEAP, Kinova Gen3–Allegro, and UR10e–Shadow (using deterministic friction-margin ranking without perturbed rollout screening).
+                We compared DexReach against three published grasp generators under matched downstream motion planning and physics validation: <strong>GraspGen-X with cuRobo</strong> inside GraspGen-X's own NVIDIA Newton grasp-and-lift harness on UR10e–ARX X5 (parallel jaw) and UR10e–Surge Hand (five-finger), and <strong>BODex</strong> and <strong>FRoGGeR</strong> on the 24-object cohort in NVIDIA Isaac Lab across xArm7–LEAP, Franka–LEAP, Kinova Gen3–Allegro, and UR10e–Shadow (using deterministic friction-margin ranking without perturbed rollout screening).
               </p>
               <p>
-                In <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>, DexReach's antipodal $2\times 2$ pad-area jaw scoring lifted <strong>50/50</strong> evaluation trials and <strong>35/35</strong> held-out confirmation trials on UR10e–ARX X5 against 33/50 and 15/35 for GraspGen-X with <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a>. Pooled across both grippers, DexReach lifted <strong>88/100 (88%)</strong> on the 10-object HOPE evaluation set against 56/100 (56%) and <strong>61/70 (87.1%)</strong> on the 7-object confirmation set against 33/70 (47.1%). Against BODex and FRoGGeR, DexReach completed +12.5% to +45.8% more transfers on every assembly–generator pair because reachability- and collision-screened grasp pools eliminated upstream IK and grasp-acquisition planning failures. On the Jacta $180^\circ$ Allegro cube-turn benchmark, Kinova Gen3–Allegro grasped and turned the cube with $11.6^\circ$ and 9.3 mm terminal error and zero hand self-penetration across ten initializations, compared with median $83.6^\circ$ and 50.3 mm error and self-penetration in 9/10 MuJoCo runs for Jacta.
+                In NVIDIA Newton, DexReach's antipodal $2\times 2$ pad-area jaw scoring lifted <strong>50/50</strong> evaluation trials and <strong>35/35</strong> held-out confirmation trials on UR10e–ARX X5 against 33/50 and 15/35 for GraspGen-X with cuRobo. Pooled across both grippers, DexReach lifted <strong>88/100 (88%)</strong> on the 10-object HOPE evaluation set against 56/100 (56%) and <strong>61/70 (87.1%)</strong> on the 7-object confirmation set against 33/70 (47.1%). Against BODex and FRoGGeR, DexReach completed +12.5% to +45.8% more transfers on every assembly–generator pair because reachability- and collision-screened grasp pools eliminated upstream IK and grasp-acquisition planning failures. On the Jacta $180^\circ$ Allegro cube-turn benchmark, Kinova Gen3–Allegro grasped and turned the cube with $11.6^\circ$ and 9.3 mm terminal error and zero hand self-penetration across ten initializations, compared with median $83.6^\circ$ and 50.3 mm error and self-penetration in 9/10 MuJoCo runs for Jacta.
               </p>
             </div>
 
@@ -382,17 +382,17 @@
                   alt="Three-panel benchmark plot comparing DexReach against GraspGen-X with cuRobo in Newton, CAMP on UR10e-Shadow, and BODex and FRoGGeR across four assemblies">
               </div>
               <figcaption>
-                <strong>External Comparisons Across Simulators and Embodiments.</strong> (a) UR10e lift rates in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a> against GraspGen-X with <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> on ten HOPE evaluation objects and seven held-out confirmation objects. (b) Success rates on six constrained UR10e–Shadow motion tasks against CAMP under standard and strict MuJoCo self-contact checks. (c) 24-object transfer completion in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> against source-ranked BODex and FRoGGeR.
+                <strong>External Comparisons Across Simulators and Embodiments.</strong> (a) UR10e lift rates in NVIDIA Newton against GraspGen-X with cuRobo on ten HOPE evaluation objects and seven held-out confirmation objects. (b) Success rates on six constrained UR10e–Shadow motion tasks against CAMP under standard and strict MuJoCo self-contact checks. (c) 24-object transfer completion in NVIDIA Isaac Lab against source-ranked BODex and FRoGGeR.
               </figcaption>
             </figure>
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 2: UR10e cross-gripper lifts (&gt;50 mm peak rise) in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a> inside the GraspGen-X evaluation harness across five initialization settings per HOPE object (<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>). Differences report DexReach minus GraspGen-X lift rates in % with 95% object bootstrap intervals.</caption>
+                <caption>Table 2: UR10e cross-gripper lifts (&gt;50 mm peak rise) in NVIDIA Newton inside the GraspGen-X evaluation harness across five initialization settings per HOPE object (<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>). Differences report DexReach minus GraspGen-X lift rates in % with 95% object bootstrap intervals.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Split &amp; Gripper</th>
-                    <th scope="col">GraspGen-X + <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a></th>
+                    <th scope="col">GraspGen-X + cuRobo</th>
                     <th scope="col">DexReach</th>
                     <th scope="col">Difference [95% CI]</th>
                   </tr>
@@ -447,11 +447,11 @@
                 <div class="dx-pair-row">
                   <figure class="dx-pair-cell">
                     <img class="zoomable" src="./static/images/ur10e_arx_granola_approach.jpg" loading="lazy" alt="UR10e-ARX X5 approaching HOPE GranolaBars in NVIDIA Newton rendered in Isaac Lab">
-                    <figcaption>Approach (<a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>)</figcaption>
+                    <figcaption>Approach (Newton)</figcaption>
                   </figure>
                   <figure class="dx-pair-cell">
                     <img class="zoomable" src="./static/images/ur10e_arx_granola_hold.jpg" loading="lazy" alt="UR10e-ARX X5 holding HOPE GranolaBars at 85.9 mm settled height in NVIDIA Newton rendered in Isaac Lab">
-                    <figcaption>Settled Hold (<a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>)</figcaption>
+                    <figcaption>Settled Hold (Newton)</figcaption>
                   </figure>
                 </div>
               </div>
@@ -460,11 +460,11 @@
                 <div class="dx-pair-row">
                   <figure class="dx-pair-cell">
                     <img class="zoomable" src="./static/images/ur10e_arx_mustard_closure.jpg" loading="lazy" alt="UR10e-ARX X5 closing jaws on HOPE Mustard in NVIDIA Newton rendered in Isaac Lab">
-                    <figcaption>Jaw Closure (<a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>)</figcaption>
+                    <figcaption>Jaw Closure (Newton)</figcaption>
                   </figure>
                   <figure class="dx-pair-cell">
                     <img class="zoomable" src="./static/images/ur10e_arx_mustard_hold.jpg" loading="lazy" alt="UR10e-ARX X5 holding HOPE Mustard at 96.4 mm settled height in NVIDIA Newton rendered in Isaac Lab">
-                    <figcaption>Settled Hold (<a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>)</figcaption>
+                    <figcaption>Settled Hold (Newton)</figcaption>
                   </figure>
                 </div>
               </div>
@@ -472,7 +472,7 @@
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 3: External grasp generators on the 24-object cohort in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> under identical downstream transfer planning and validation. DexReach used friction-margin ranking without the planning-time Isaac check; external generators used their native rankings.</caption>
+                <caption>Table 3: External grasp generators on the 24-object cohort in NVIDIA Isaac Lab under identical downstream transfer planning and validation. DexReach used friction-margin ranking without the planning-time Isaac check; external generators used their native rankings.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Assembly</th>
@@ -562,9 +562,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Kinova Gen3–Allegro &amp; UR10e–Shadow Transfers</strong>
-                  First-ranked DexReach transfers completing through withdrawal on <code>EGAD_A0</code> (Kinova–Allegro) and YCB <code>apple</code> (UR10e–Shadow) in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, where source-ranked BODex lacked a feasible grasp-acquisition trajectory.
+                  First-ranked DexReach transfers completing through withdrawal on <code>EGAD_A0</code> (Kinova–Allegro) and YCB <code>apple</code> (UR10e–Shadow) in NVIDIA Isaac Lab, where source-ranked BODex lacked a feasible grasp-acquisition trajectory.
                 </figcaption>
               </figure>
               <figure class="dx-vid-card">
@@ -576,9 +576,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Kinova Gen3–Allegro $180^\circ$ Cube Turn</strong>
-                  Grasp, arm-driven half-turn, placement, and withdrawal in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> ($11.6^\circ$, 9.3 mm final error, zero hand self-penetration across ten initializations).
+                  Grasp, arm-driven half-turn, placement, and withdrawal in NVIDIA Isaac Lab ($11.6^\circ$, 9.3 mm final error, zero hand self-penetration across ten initializations).
                 </figcaption>
               </figure>
             </div>
@@ -587,13 +587,13 @@
             <h3 class="gdf-h3" id="coupled-motion">Free-Posture Coupled Arm–Hand Motion Generation (MuJoCo-Verified)</h3>
             <div class="gdf-prose">
               <p>
-                Leaving hand shape free within joint limits along the trajectory lets the arm–hand assembly fold its fingers dynamically to clear narrow slots and dense obstacles. On six constrained UR10e–Shadow tasks (18 planned coordinates, 100 SHA-256-frozen trials per task, 120 s budget on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>), DexReach's multi-seed <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> B-spline and full-configuration RRT planner with fine-resolution convex-hull checking succeeded in <strong>595/600 (99.2%)</strong> trials against <strong>525/600 (87.5%)</strong> for our implementation of CAMP (+11.7%), with zero MuJoCo collisions across 1,785 paths (deepest contact 0.04 mm) and <strong>593/600</strong> vs. <strong>401/600</strong> (+32.0%) under strict robot–robot self-contact verification. Two extra planner initializations reproduced 595/600 on the identical five Multi-Sphere failures.
+                Leaving hand shape free within joint limits along the trajectory lets the arm–hand assembly fold its fingers dynamically to clear narrow slots and dense obstacles. On six constrained UR10e–Shadow tasks (18 planned coordinates, 100 SHA-256-frozen trials per task, 120 s budget on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>), DexReach's multi-seed cuRobo B-spline and full-configuration RRT planner with fine-resolution convex-hull checking succeeded in <strong>595/600 (99.2%)</strong> trials against <strong>525/600 (87.5%)</strong> for our implementation of CAMP (+11.7%), with zero MuJoCo collisions across 1,785 paths (deepest contact 0.04 mm) and <strong>593/600</strong> vs. <strong>401/600</strong> (+32.0%) under strict robot–robot self-contact verification. Two extra planner initializations reproduced 595/600 on the identical five Multi-Sphere failures.
               </p>
             </div>
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 4: Constrained UR10e–Shadow arm–hand motion tasks (100 frozen trials/task, 120 s budget on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>). Success requires &le;0.01 rad start/goal joint error, &le;5 mm fingertip error, and &le;1 mm penetration in an independent MuJoCo convex-hull check.</caption>
+                <caption>Table 4: Constrained UR10e–Shadow arm–hand motion tasks (100 frozen trials/task, 120 s budget on RTX 5090). Success requires &le;0.01 rad start/goal joint error, &le;5 mm fingertip error, and &le;1 mm penetration in an independent MuJoCo convex-hull check.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Constrained Task</th>
@@ -668,10 +668,10 @@
             <h3 class="gdf-h3" id="bimanual-force">Bimanual Scheduling, Force-Aware Execution &amp; Contact-Rich Assembly</h3>
             <div class="gdf-prose">
               <p>
-                DexReach extends directly to multi-arm scheduling, shared-object transport, contact-constrained force optimization, and depth-registered assembly. On <strong>RoboTwin 2.0 Place Dual Shoes</strong> mapped to dual Franka–Ability in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, goal-pose filtering and serial scheduling completed <strong>70/100</strong> episodes under RoboTwin's line-for-line ported success check (median errors 8.0 mm and $5.6^\circ$; task-difficulty reference: RoboTwin scripted expert 68/100 in SAPIEN). On 72 dual Franka–Ability object pairs in <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, concurrent scheduling matched serial completion (39/72 pairs) while cutting median cycle time from 12.17 s to 6.45 s (47% reduction). On 72 dual-hand shared-object attempts (boxes and edge-standing YCB <code>bleach_cleanser</code>, <code>sugar_box</code>, and <code>cracker_box</code>), coordinated dual-hand transport completed 36/72 attempts with 3.0 mm median error, whereas opening the right hand dropped completion to 6/41.
+                DexReach extends directly to multi-arm scheduling, shared-object transport, contact-constrained force optimization, and depth-registered assembly. On <strong>RoboTwin 2.0 Place Dual Shoes</strong> mapped to dual Franka–Ability in NVIDIA Isaac Lab, goal-pose filtering and serial scheduling completed <strong>70/100</strong> episodes under RoboTwin's line-for-line ported success check (median errors 8.0 mm and $5.6^\circ$; task-difficulty reference: RoboTwin scripted expert 68/100 in SAPIEN). On 72 dual Franka–Ability object pairs in Isaac Lab, concurrent scheduling matched serial completion (39/72 pairs) while cutting median cycle time from 12.17 s to 6.45 s (47% reduction). On 72 dual-hand shared-object attempts (boxes and edge-standing YCB <code>bleach_cleanser</code>, <code>sugar_box</code>, and <code>cracker_box</code>), coordinated dual-hand transport completed 36/72 attempts with 3.0 mm median error, whereas opening the right hand dropped completion to 6/41.
               </p>
               <p>
-                On the dual A7–L6 manipulator in <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, concurrent banded GPU contact-constrained trajectory optimization halved nominal cycle time (17.4 s to 8.9 s) while raising both-object completion from 5/9 (serial) to 7/9 (concurrent kinematic) and <strong>8/9</strong> (concurrent force-aware). Across three independent held-out perturbation randomizations with ground-truth initial-pose retargeting, force-aware execution planned at uncertainty bounds (friction 0.5, $1.2\times$ <code>tomato_soup_can</code> mass) raised pooled both-object completion from <strong>40/81 (49.4%)</strong> to <strong>53/81 (65.4%)</strong>, outperforming kinematic execution in every randomization. Under increasing transport acceleration (2, 4, and 8 m/s$^2$), full-RNEA force-aware execution with support-height equalities held Franka–LEAP <code>tomato_soup_can</code> completion steady at 26/30 while kinematic retargeting dropped to 23/30.
+                On the dual A7–L6 manipulator in Isaac Lab, concurrent banded GPU contact-constrained trajectory optimization halved nominal cycle time (17.4 s to 8.9 s) while raising both-object completion from 5/9 (serial) to 7/9 (concurrent kinematic) and <strong>8/9</strong> (concurrent force-aware). Across three independent held-out perturbation randomizations with ground-truth initial-pose retargeting, force-aware execution planned at uncertainty bounds (friction 0.5, $1.2\times$ <code>tomato_soup_can</code> mass) raised pooled both-object completion from <strong>40/81 (49.4%)</strong> to <strong>53/81 (65.4%)</strong>, outperforming kinematic execution in every randomization. Under increasing transport acceleration (2, 4, and 8 m/s$^2$), full-RNEA force-aware execution with support-height equalities held Franka–LEAP <code>tomato_soup_can</code> completion steady at 26/30 while kinematic retargeting dropped to 23/30.
               </p>
               <p id="key-insertion">
                 In <strong>contact-rich bimanual key insertion</strong> simulated in MuJoCo under two noisy rendered depth cameras (1.5 mm axial noise at 0.7 m, 4% dropout), the A7–L6 left hand stabilized a free housing ($24\times 22$ mm aperture, 3 mm clearance per side) while the right hand inserted an $18\times 16$ mm key. All <strong>18/18</strong> registered-housing trials completed across perturbed placements ($\pm 10$ mm, $\pm 5^\circ$), held-out placements ($\pm 25$ mm, $\pm 10^\circ$), physical-rig geometry dimensions, and a 3 N lateral load (0.19 mm peak housing displacement; holding the left hand stationary away from the housing under a 3 N load caused 26.4 mm housing drift and prevented seating).
@@ -688,9 +688,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Serial vs. Concurrent Schedules</strong>
-                  Dual Franka–Ability transferring YCB <code>apple</code> and <code>sugar_box</code> in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>: concurrent timing trims median cycle time by 47% (12.17 s to 6.45 s).
+                  Dual Franka–Ability transferring YCB <code>apple</code> and <code>sugar_box</code> in NVIDIA Isaac Lab: concurrent timing trims median cycle time by 47% (12.17 s to 6.45 s).
                 </figcaption>
               </figure>
               <figure class="dx-vid-card">
@@ -702,9 +702,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Shared-Object Dual-Hand Transport</strong>
-                  Coordinated dual-hand lifting and placement of elongated boxes and YCB containers in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (36/72 attempts, 3.0 mm median error).
+                  Coordinated dual-hand lifting and placement of elongated boxes and YCB containers in NVIDIA Isaac Lab (36/72 attempts, 3.0 mm median error).
                 </figcaption>
               </figure>
               <figure class="dx-vid-card">
@@ -716,9 +716,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">MuJoCo (<a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> render)</span>
+                  <span class="dx-sim-tag">MuJoCo (Isaac Lab render)</span>
                   <strong>Bimanual Key Insertion (18/18)</strong>
-                  Dual A7–L6 left-hand housing stabilization and right-hand key insertion under 3 N lateral load and noisy depth feedback, simulated in MuJoCo and rendered in <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>.
+                  Dual A7–L6 left-hand housing stabilization and right-hand key insertion under 3 N lateral load and noisy depth feedback, simulated in MuJoCo and rendered in Isaac Lab.
                 </figcaption>
               </figure>
             </div>
@@ -729,7 +729,7 @@
                   alt="Stage-by-stage Franka-LEAP soup-can completion and dual A7-L6 perturbed both-object completion comparing kinematic and force-aware execution in Isaac Lab">
               </div>
               <figcaption>
-                <strong>Pose Retargeting and Force-Aware Execution (<a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>).</strong> (a) Franka–LEAP <code>tomato_soup_can</code> stage counts over 30 perturbed replicates: initial-pose retargeting lifts both kinematic and force-aware completion to 26/30. (b) Dual A7–L6 both-object completion out of 27 under the primary perturbation randomization rises from 12/27 (serial and concurrent kinematic) to 19/27 with uncertainty-bounded force-aware optimization (53/81 pooled across three randomizations vs. 40/81 kinematic).
+                <strong>Pose Retargeting and Force-Aware Execution (Isaac Lab).</strong> (a) Franka–LEAP <code>tomato_soup_can</code> stage counts over 30 perturbed replicates: initial-pose retargeting lifts both kinematic and force-aware completion to 26/30. (b) Dual A7–L6 both-object completion out of 27 under the primary perturbation randomization rises from 12/27 (serial and concurrent kinematic) to 19/27 with uncertainty-bounded force-aware optimization (53/81 pooled across three randomizations vs. 40/81 kinematic).
               </figcaption>
             </figure>
           </div>
@@ -741,7 +741,7 @@
             <h2 class="gdf-h2">Online Safety Filtering</h2>
             <div class="gdf-prose">
               <p>During execution, DexReach checks each nominal joint increment against actuator bounds, obstacle clearance, upright orientation, and dynamic task-wrench feasibility. Geodesic $\mathrm{SO}(3)$ tilt projection and a task-space control Lyapunov function–control barrier function (CLF–CBF) quadratic program constrain the commanded motion; batched seven-vertex wrench checks attenuate increments when the candidate orientation and induced acceleration reduce the task-wrench scale below $\lambda=1$. Swept-segment verification checks the resulting motion, while RGB-D alignment and opposing fingertip tactile contacts verify object capture before lift.</p>
-              <p>The <a href="#hardware-edge">physical workcell demonstrations</a> evaluate tactile-informed vessel relocation under live obstacle intrusion on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> workstation and an onboard <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a>. In calibrated 240 Hz simulation, the filter recovered from an adversarial $45^\circ$ wrist roll while maintaining 14.9 mm obstacle clearance and $0.01^\circ$ settled tilt. The loaded-hold experiment below evaluates full-chain grasp feasibility in simulation.</p>
+              <p>The <a href="#hardware-edge">physical workcell demonstrations</a> evaluate tactile-informed vessel relocation under live obstacle intrusion on an RTX 5070 Ti workstation and an onboard Jetson Orin NX. In calibrated 240 Hz simulation, the filter recovered from an adversarial $45^\circ$ wrist roll while maintaining 14.9 mm obstacle clearance and $0.01^\circ$ settled tilt. The loaded-hold experiment below evaluates full-chain grasp feasibility in simulation.</p>
             </div>
             <div class="dx-vid-grid">
               <figure class="dx-vid-card">
@@ -753,9 +753,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Unitree G1–Dex3 Whole-Chain Loaded Hold</strong>
-                  Pelvis-fixed, coupled 17-DoF upper-body chain (3 waist + 7 right arm + 7 Dex3 hand) in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>: 90 scheduled queries across ten objects yielded 37 simulated plans and 36 successful lifts, 23 holding nominal load (median $2.1\times$ before slip), 3 <code>tomato_soup_can</code> grasps holding the full $6\times$ ramp (7.93 N), and a separate ten-grasp box study achieved 10/10 lifts of a 125 g box above 9.91 cm, sustaining a 6.11 N downward ramp above gravity at 9.64 cm terminal elevation.
+                  Pelvis-fixed, coupled 17-DoF upper-body chain (3 waist + 7 right arm + 7 Dex3 hand) in NVIDIA Isaac Lab: 90 scheduled queries across ten objects yielded 37 simulated plans and 36 successful lifts, 23 holding nominal load (median $2.1\times$ before slip), 3 <code>tomato_soup_can</code> grasps holding the full $6\times$ ramp (7.93 N), and a separate ten-grasp box study achieved 10/10 lifts of a 125 g box above 9.91 cm, sustaining a 6.11 N downward ramp above gravity at 9.64 cm terminal elevation.
                 </figcaption>
               </figure>
 
@@ -766,16 +766,16 @@
         <!-- 7. Hardware Testbeds, Real-Camera Sensing & 8 GB Jetson Orin NX Edge Deployment -->
         <section class="gdf-section gdf-section--alt" id="hardware-edge">
           <div class="gdf-wrap">
-            <h2 class="gdf-h2">Dual A7–L6 Hardware Workcell, Real-Camera Sensing &amp; 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> Deployment</h2>
+            <h2 class="gdf-h2">Dual A7–L6 Hardware Workcell, Real-Camera Sensing &amp; 8 GB Jetson Orin NX Deployment</h2>
             <div class="gdf-prose">
               <p>
-                To validate CAD-free depth reconstruction before motion starts, tactile-informed grasp gating, and online task-wrench safety filtering during live physical execution, we deployed DexReach on a physical 26-DoF bimanual <strong>RealHand A7–L6</strong> workcell (two 7-DoF A7 arms with tactile-sensorized 6-DoF / 11-joint L6 hands) instrumented with a torso-mounted Intel RealSense D435i, a torso-top Slamtec RPLIDAR S2 Pro, and an external ZED 2i stereo camera, driven either by an <strong><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> workstation GPU</strong> or self-contained onboard an <strong>8 GB <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></strong> module.
+                To validate CAD-free depth reconstruction before motion starts, tactile-informed grasp gating, and online task-wrench safety filtering during live physical execution, we deployed DexReach on a physical 26-DoF bimanual <strong>RealHand A7–L6</strong> workcell (two 7-DoF A7 arms with tactile-sensorized 6-DoF / 11-joint L6 hands) instrumented with a torso-mounted Intel RealSense D435i, a torso-top Slamtec RPLIDAR S2 Pro, and an external ZED 2i stereo camera, driven either by an <strong>RTX 5070 Ti workstation GPU</strong> or self-contained onboard an <strong>8 GB NVIDIA Jetson Orin NX</strong> module.
               </p>
               <p>
-                Before motion starts, 23-frame RealSense D435i depth fusion reconstructed an unknown cylinder (-9.2% volume error) and empty soup can (-1.9% volume error). Top-ranked plans achieved 39/40 (cylinder) and 38/40 (soup can) perturbed rollouts in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>; unconditioned ten-trajectory aggregates achieved 63/100 (sensed mesh) and 65/100 (reference mesh) for the cylinder, and 80/100 (sensed) and 70/100 (reference) for the soup can. The calibrated MuJoCo twin recorded 0.024 rad peak joint error and 10.5 mm minimum table clearance for the cylinder, and 0.013 rad and 4.5 mm for the soup can. Soup-can reach and retreat used half-speed execution; nominal-speed tracking gave 0.1056 rad peak error. On physical hardware, the right arm completed tactile-informed vessel acquisition, 16 cm lateral transport under live obstacle intrusion, and target placement under an $18^\circ$ upright tilt limit. The <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> run recorded <code>553</code> cycles, <code>4.3 ms</code> median solver time, and <code>24.3 ms</code> median round-trip time (RTT); the onboard 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> run recorded <code>1,771</code> cycles, <code>36.0 ms</code> median solver time, and <code>54.2 ms</code> median RTT. Additional physical trials demonstrated approximately 22 cm of human-hand evasion and visuotactile rejection of a displaced object before lift.
+                Before motion starts, 23-frame RealSense D435i depth fusion reconstructed an unknown cylinder (-9.2% volume error) and empty soup can (-1.9% volume error). Top-ranked plans achieved 39/40 (cylinder) and 38/40 (soup can) perturbed rollouts in NVIDIA Isaac Lab; unconditioned ten-trajectory aggregates achieved 63/100 (sensed mesh) and 65/100 (reference mesh) for the cylinder, and 80/100 (sensed) and 70/100 (reference) for the soup can. The calibrated MuJoCo twin recorded 0.024 rad peak joint error and 10.5 mm minimum table clearance for the cylinder, and 0.013 rad and 4.5 mm for the soup can. Soup-can reach and retreat used half-speed execution; nominal-speed tracking gave 0.1056 rad peak error. On physical hardware, the right arm completed tactile-informed vessel acquisition, 16 cm lateral transport under live obstacle intrusion, and target placement under an $18^\circ$ upright tilt limit. The RTX 5070 Ti run recorded <code>553</code> cycles, <code>4.3 ms</code> median solver time, and <code>24.3 ms</code> median round-trip time (RTT); the onboard 8 GB Jetson Orin NX run recorded <code>1,771</code> cycles, <code>36.0 ms</code> median solver time, and <code>54.2 ms</code> median RTT. Additional physical trials demonstrated approximately 22 cm of human-hand evasion and visuotactile rejection of a displaced object before lift.
               </p>
               <p>
-                In isolated embedded profiling on the <strong>8 GB <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></strong> (<a href="https://developer.nvidia.com/embedded/jetpack" target="_blank" rel="noopener">JetPack</a> 6.2.2, MAXN mode, TorchScript), <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> Mapper completed recorded-depth reconstruction in <strong>1.51–1.52 s</strong> (0.87 mm mean surface agreement with <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a>) and ten-grasp certification in 178.0–178.6 s within 4,900–4,959 MB peak whole-board RAM (of 7,607 MB). Complete 23-DoF xArm7–LEAP grasp synthesis (83/440 verified in 276.0 s), cached grasp-acquisition planning (19.13–19.53 s for three candidates), and 200 mm transfer planning (16.1 s) also ran end to end onboard Orin NX, with all three Orin-planned trajectories completing through withdrawal in <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (0.81–4.56 mm final 3D errors). Across desktop GPUs, batched task-wrench LPs reached <strong>$3.01\times$</strong> speedup over single-core HiGHS at 3,584 LPs on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a> (1.80 s vs. 5.42 s) and <strong>$1.41\times$</strong> on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>, while batched <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> GPU bidirectional RRT solved 64 obstructed detours at 0.72 ms/query (<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>) and 2.2 ms/query (<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>).
+                In isolated embedded profiling on the <strong>8 GB NVIDIA Jetson Orin NX</strong> (<a href="https://developer.nvidia.com/embedded/jetpack" target="_blank" rel="noopener">JetPack</a> 6.2.2, MAXN mode, TorchScript), cuRobo Mapper completed recorded-depth reconstruction in <strong>1.51–1.52 s</strong> (0.87 mm mean surface agreement with RTX 5070 Ti) and ten-grasp certification in 178.0–178.6 s within 4,900–4,959 MB peak whole-board RAM (of 7,607 MB). Complete 23-DoF xArm7–LEAP grasp synthesis (83/440 verified in 276.0 s), cached grasp-acquisition planning (19.13–19.53 s for three candidates), and 200 mm transfer planning (16.1 s) also ran end to end onboard Orin NX, with all three Orin-planned trajectories completing through withdrawal in Isaac Lab (0.81–4.56 mm final 3D errors). Across desktop GPUs, batched task-wrench LPs reached <strong>$3.01\times$</strong> speedup over single-core HiGHS at 3,584 LPs on RTX 5090 (1.80 s vs. 5.42 s) and <strong>$1.41\times$</strong> on RTX 4070, while batched cuRobo GPU bidirectional RRT solved 64 obstructed detours at 0.72 ms/query (RTX 5090) and 2.2 ms/query (RTX 4070).
               </p>
             </div>
 
@@ -785,14 +785,14 @@
                   alt="Annotated physical 26-DoF Dual RealHand A7-L6 workcell showing Slamtec RPLIDAR S2 Pro, Torso RealSense D435i, ZED 2i stereo camera, tactile-informed grasp-to-target 16 cm vessel relocation workspace, and onboard 8 GB NVIDIA Jetson Orin NX">
               </div>
               <figcaption>
-                <strong>Physical 26-DoF Bimanual Workcell and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (red ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an $18^\circ$ upright tilt cone, driven by an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> workstation GPU or self-contained onboard an 8 GB <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a>.
+                <strong>Physical 26-DoF Bimanual Workcell and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (red ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an $18^\circ$ upright tilt cone, driven by an RTX 5070 Ti workstation GPU or self-contained onboard an 8 GB NVIDIA Jetson Orin NX.
               </figcaption>
             </figure>
 
             <h3 class="gdf-h3" id="hw-a7-l6-validation">Physical Dual A7–L6 Closed-Loop Tactile-Informed Relocation</h3>
             <div class="gdf-prose">
               <p>
-                The hardware clips and still below record physical Dual A7–L6 execution using live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 taxel arrays. Both the <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> workstation server (<code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT, <code>553</code> cycles) and the onboard 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> server (<code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, <code>1,771</code> cycles) completed closed-loop tactile-informed vessel grasp, dynamic obstacle evasion, and upright target placement.
+                The hardware clips and still below record physical Dual A7–L6 execution using live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 taxel arrays. Both the RTX 5070 Ti workstation server (<code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT, <code>553</code> cycles) and the onboard 8 GB Jetson Orin NX server (<code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, <code>1,771</code> cycles) completed closed-loop tactile-informed vessel grasp, dynamic obstacle evasion, and upright target placement.
               </p>
             </div>
 
@@ -806,8 +806,8 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> Server</span>
-                  <strong>Closed-Loop Tactile-Informed Vessel Relocation (<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a>, 4.3 ms Solve)</strong>
+                  <span class="dx-sim-tag">Physical Hardware · RTX 5070 Ti Server</span>
+                  <strong>Closed-Loop Tactile-Informed Vessel Relocation (RTX 5070 Ti, 4.3 ms Solve)</strong>
                   Autonomous RGB-D and tactile-informed vessel grasp, 7-DoF reactive obstacle evasion during upright 16 cm transport, and target placement (<code>553</code> cycles, <code>4.3 ms</code> median solver time, <code>24.3 ms</code> median round-trip time).
                 </figcaption>
               </figure>
@@ -821,8 +821,8 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Onboard 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></span>
-                  <strong>Closed-Loop Tactile-Informed Vessel Relocation (8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a>, 36.0 ms Solve)</strong>
+                  <span class="dx-sim-tag">Physical Hardware · Onboard 8 GB Jetson Orin NX</span>
+                  <strong>Closed-Loop Tactile-Informed Vessel Relocation (8 GB Jetson Orin NX, 36.0 ms Solve)</strong>
                   Autonomous RGB-D and tactile-informed vessel grasp, reactive evasion of a mid-transit box intruder during upright transport, and target placement (<code>1,771</code> cycles, <code>36.0 ms</code> median solver time, <code>54.2 ms</code> median RTT).
                 </figcaption>
               </figure>
@@ -893,7 +893,7 @@
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 5: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 workcell, and the 8 GB <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>.</caption>
+                <caption>Table 5: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 workcell, and the 8 GB NVIDIA Jetson Orin NX (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in NVIDIA Isaac Lab.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Workload</th>
@@ -905,7 +905,7 @@
                 <tbody>
                   <tr>
                     <th scope="row">Dual A7–L6 Tactile-Informed Vessel Relocation</th>
-                    <td class="dx-col-left">Physical A7–L6 + <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a></td>
+                    <td class="dx-col-left">Physical A7–L6 + RTX 5070 Ti</td>
                     <td class="dx-ours">4.3 ms median solve · 24.3 ms median RTT (<code>553</code> cycles)</td>
                     <td>grasp, evasion, upright placement</td>
                   </tr>
@@ -916,26 +916,26 @@
                     <td>self-contained onboard completion</td>
                   </tr>
                   <tr>
-                    <th scope="row">RealSense D435i Depth Fusion (<a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a> Mapper)</th>
-                    <td class="dx-col-left">8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></td>
+                    <th scope="row">RealSense D435i Depth Fusion (cuRobo Mapper)</th>
+                    <td class="dx-col-left">8 GB Jetson Orin NX</td>
                     <td class="dx-ours">1.51–1.52 s fusion · 178.0–178.6 s planning</td>
                     <td>4,900–4,959 MB RAM · 10–11 verified grasps</td>
                   </tr>
                   <tr>
                     <th scope="row">Full 23-DoF Onboard Synthesis (<code>tomato_soup_can</code>)</th>
-                    <td class="dx-col-left">8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a></td>
+                    <td class="dx-col-left">8 GB Jetson Orin NX</td>
                     <td class="dx-ours">276.0 s grasp · 19.1–19.5 s acquisition · 16.1 s transfer</td>
-                    <td>3/3 <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> transfers (0.81–4.56 mm error)</td>
+                    <td>3/3 Isaac Lab transfers (0.81–4.56 mm error)</td>
                   </tr>
                   <tr>
                     <th scope="row">2,590 MotionBenchMaker + MPINets Problems</th>
-                    <td class="dx-col-left">Orin NX vs. <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a></td>
+                    <td class="dx-col-left">Orin NX vs. RTX 5070 Ti</td>
                     <td>75.5–80.2 ms (Orin) vs. 5.72–6.09 ms (desktop)</td>
                     <td>Matched 2,583/2,590 (99.73%)</td>
                   </tr>
                   <tr>
                     <th scope="row">3,584 Batched Task-Wrench LPs (256 Grasps)</th>
-                    <td class="dx-col-left"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a> / <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a></td>
+                    <td class="dx-col-left">RTX 5090 / RTX 4070</td>
                     <td class="dx-ours">1.80 s ($3.01\times$) / 4.25 s ($1.41\times$ vs. HiGHS)</td>
                     <td>558 MiB allocated VRAM · 62/62 decision match at $\mu=0.70$</td>
                   </tr>
@@ -965,9 +965,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag"><a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (<a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a>)</span>
+                  <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Transfer From Noisy Depth-Camera Pose Estimates</strong>
-                  xArm7–LEAP planning and transferring YCB <code>apple</code> from two noisy depth views in <a href="https://www.nvidia.com/" target="_blank" rel="noopener">NVIDIA</a> <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a> (75.0% nominal / 74.2% perturbed completion vs. 76.7% / 68.3% from ground-truth poses).
+                  xArm7–LEAP planning and transferring YCB <code>apple</code> from two noisy depth views in NVIDIA Isaac Lab (75.0% nominal / 74.2% perturbed completion vs. 76.7% / 68.3% from ground-truth poses).
                 </figcaption>
               </figure>
             </div>
