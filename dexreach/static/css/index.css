@@ -25,14 +25,14 @@ video {
 
 .dexreach-page .dx-section-links {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   max-width: 960px;
   margin: 0.65rem auto 0;
 }
 
 .dexreach-page .dx-section-links .gdf-btn { justify-content: center; }
 
-/* The six section destinations need three columns below sidebar width. */
+/* Section destinations wrap below sidebar width. */
 @media (max-width: 1100px) {
   .dexreach-page .dx-section-links {
     grid-template-columns: repeat(3, minmax(0, 1fr));

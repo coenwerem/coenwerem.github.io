@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../stylesheet.css?v=bold-size-inherit-20261031">
   <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20260913b">
   <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261022">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261212-layout3">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261212-restored">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] },
@@ -67,12 +67,14 @@
         <div class="gdf-btns dx-resource-links">
           <a class="gdf-btn" href="https://arxiv.org/abs/2612.17331" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i><span>arXiv:2612.17331</span></a>
           <a class="gdf-btn" href="../blog/orin-nx-curobo-dexreach/"><i class="fas fa-microchip" aria-hidden="true"></i><span>Orin NX Deployment Results</span></a>
+          <a class="gdf-btn" href="#" data-coming-soon><i class="fab fa-github" aria-hidden="true"></i><span>Code (Coming Soon)</span></a>
         </div>
         <nav class="gdf-btns dx-section-links" aria-label="Project sections">
           <a class="gdf-btn" href="#capabilities-collage"><i class="fas fa-film" aria-hidden="true"></i><span>Capabilities</span></a>
           <a class="gdf-btn" href="#architecture"><i class="fas fa-sitemap" aria-hidden="true"></i><span>Architecture</span></a>
           <a class="gdf-btn" href="#benchmarks"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>Benchmarks</span></a>
           <a class="gdf-btn" href="#safety-filter"><i class="fas fa-shield-alt" aria-hidden="true"></i><span>Safety Filter</span></a>
+          <a class="gdf-btn" href="#shielded-rl"><i class="fas fa-project-diagram" aria-hidden="true"></i><span>Shielded RL</span></a>
           <a class="gdf-btn" href="#hardware-edge"><i class="fas fa-robot" aria-hidden="true"></i><span>Hardware &amp; Edge</span></a>
           <a class="gdf-btn" href="#BibTeX"><i class="fas fa-quote-right" aria-hidden="true"></i><span>BibTeX</span></a>
         </nav>
@@ -221,6 +223,9 @@
               <p>
                 We present <strong>DexReach</strong>, a GPU-accelerated, task-driven whole-body grasp, contact-motion, and online safety formulation layered on NVIDIA <a href="https://github.com/NVlabs/curobo" target="_blank" rel="noopener">cuRobo</a>, <a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">Warp</a>, <a href="https://developer.nvidia.com/isaac/lab" target="_blank" rel="noopener">Isaac Lab</a>, and <a href="https://github.com/newton-physics/newton" target="_blank" rel="noopener">Newton</a>. DexReach executes batched GPU signed-distance closure, arm IK, posture re-closure, and a batched GPU interior-point linear program (LP) to certify polyhedral task-wrench sets ($3.01\times$ faster than C++ HiGHS at 3,584 LPs), ranks candidates lexicographically over receptacle-filtered GPU transfer trajectories ($15\times$ faster obstructed detours, 0.72 ms/query in batch) and parallel GPU perturbed rollouts, co-optimizes motion and contact forces in $O(Tn_b^3)$ operations via a banded GPU Gauss–Newton solver over $T$ paired-knot blocks of variable dimension $n_b$ (linear in trajectory length), and reuses the shared GPU kinematics, collision spheres, and wrench LP inside an online geodesic-tilt, barrier, and dynamic wrench safety filter. Across 177 objects and four embodiments in NVIDIA Isaac Lab, DexReach completed 24% to 182% more transfers than decoupled floating-hand selection (+10.9% to +14.6%) and exceeded static capacity ranking by +2.6% to +9.4%. DexReach outperformed BODex and FRoGGeR by +12.5% to +45.8%, solved 99.2% of constrained motion queries versus 87.5% for CAMP, lifted 88% of 100 HOPE trials in NVIDIA Newton versus 56% for GraspGen-X with cuRobo, and raised perturbed concurrent bimanual completion from 40 to 53 of 81 rollouts (65.4% vs. 49.4%). On a physical 26-DoF bimanual multifingered robot, DexReach fused depth geometry onboard an 8 GB NVIDIA <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">Jetson Orin NX</a> in 1.51 s, rejected displaced-object closures via visuotactile gating, and completed closed-loop tactile-informed vessel relocation around moving obstacles on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> GPU (4.3 ms median solve, 24.3 ms round-trip time, RTT) and the onboard 8 GB Orin NX (36.0 ms solve, 54.2 ms RTT).
               </p>
+              <p>
+                In companion online safety-filtering and software-suite extensions (<a href="#safety-filter">Online Safety Filtering</a> and <a href="#shielded-rl">Shielded RL</a>), the same registry-driven four-stage safety filter held vessel tilt, obstacle clearance, and wrench feasibility within bounds across three fixed-base arms at 96–119 Hz and clamped dynamic <a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a> tilt on Unitree G1–Dex3 to 16.3&deg; (vs. 37.8&deg; collision-only spill, 49 Hz median solve), while pairing certified reset banks with <code>VectorizedDexPBT</code> and <code>BatchedActionShield</code> raised safe goal delivery from 0.0% under unshielded PPO to 68.8% on floating-base Unitree G1–Dex3 locomanipulation, 62.5% on 36-DoF cooperative dual Franka–Ability transport, and 100.0% on hardware-calibrated 23-DoF xArm7–LEAP.
+              </p>
             </div>
 
             <!-- Headline Key Results Strip -->
@@ -246,11 +251,13 @@
             <div class="dx-callout">
               <h3>Terminology, Manuscript Map, and Evaluation Scope</h3>
               <p>
-                <strong>Task-Driven Whole-Body Grasp Synthesis:</strong> Throughout DexReach, whole-body grasp synthesis certifies end-effector contacts across the full articulated chain (waist, arm, and hand), coupling kinematic reachability, full-chain contact Jacobians, gravity torques, joint and fingertip effort limits, bounded receptacle/waypoint constraints, and whole-body obstacle clearance. Offline grasp and contact-motion generation assume a fixed base. During execution, online filtering constrains obstacle clearance, object orientation, and dynamic task-wrench feasibility.
+                <strong>Task-Driven Whole-Body Grasp Synthesis:</strong> Throughout DexReach, whole-body grasp synthesis certifies end-effector contacts across the full articulated chain (waist, arm, and hand), coupling kinematic reachability, full-chain contact Jacobians, gravity torques, joint and fingertip effort limits, bounded receptacle/waypoint constraints, and whole-body obstacle clearance. Offline grasp and contact-motion generation assume a fixed base; the four-stage online safety filter and shielded RL loop admit floating-base accelerations that couple directly into vessel tilt and task-wrench feasibility.
               </p>
-
               <p>
-                <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks and external baseline comparisons were executed in physics simulation (NVIDIA Isaac Lab, NVIDIA Newton, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 workcell validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an RTX 5070 Ti workstation GPU (<code>553</code> cycles, <code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT) and an onboard 8 GB Jetson Orin NX module (<code>1,771</code> cycles, <code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, trading avoidance speed for self-contained onboard execution).
+                <strong>Core Preprint vs. Companion Safety Study &amp; Software Extensions:</strong> The primary <em>DexReach</em> manuscript covers Stages 1–3 offline synthesis, the $O(Tn_b^3)$ paired-knot contact-motion solver, the 177-object and six-baseline benchmarks, desktop-to-Orin compute scaling, and physical 26-DoF Dual A7–L6 depth reconstruction, visuotactile gating, and obstacle-evading vessel relocation (<a href="#architecture">Architecture</a>, <a href="#benchmarks">Benchmarks</a>, <a href="#hardware-edge">Hardware &amp; Edge</a>). The companion safety-filtering study (<a href="#safety-filter">Online Safety Filtering</a>, <a href="#BibTeX">BibTeX</a>) details cross-embodiment and walking-humanoid CLF–CBF ablations and PICO VR shared-autonomy teleoperation, while <a href="#shielded-rl">Shielded Reinforcement Learning</a> documents the vectorized GPU RL interfaces shipped in the <code>dexreach</code> software suite.
+              </p>
+              <p>
+                <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks, external baseline comparisons, and shielded RL training ablations were executed in physics simulation (NVIDIA Isaac Lab, NVIDIA Newton, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 workcell validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, PICO VR teleoperation safety filtering, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an RTX 5070 Ti workstation GPU (<code>553</code> cycles, <code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT) and an onboard 8 GB Jetson Orin NX module (<code>1,771</code> cycles, <code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, trading avoidance speed for self-contained onboard execution).
               </p>
             </div>
           </div>
@@ -263,7 +270,6 @@
             <div class="gdf-prose">
               <p>
                 Given a declarative robot registry entry specifying articulated coordinates $q=(q_a,q_h)\in\mathbb{R}^n$, joint coupling maps, actuator effort limits $\tau_{\max}$, fingertip force caps $f_{\mathrm{cap}}$, workspace obstacles $\mathcal{O}$, and rigid objects with initial poses $X_{WO}(0)$, masses $m_o$, inertias $I_o^O$, and friction $\mu$, DexReach couples offline task-driven whole-body synthesis and banded contact-motion optimization prior to execution with online task-wrench and orientation safety filtering at control-loop rates over a shared NVIDIA Warp, cuRobo/cuRoboV2, Isaac Lab, Newton, and <a href="https://developer.nvidia.com/cuda/toolkit" target="_blank" rel="noopener">CUDA</a> / 8 GB Jetson Orin NX foundation.
-              <a href="https://developer.nvidia.com/isaac/sim" target="_blank" rel="noopener">Isaac Sim</a> provides the simulation foundation for Isaac Lab.
               </p>
             </div>
 
@@ -281,7 +287,7 @@
               <article class="dx-card" role="listitem">
                 <span class="dx-card-kicker">Online Filter &amp; Tactile Gate · During Execution</span>
                 <h3>Visuotactile Gating &amp; Safety Filtering</h3>
-                <p>Verify post-closure object capture via RGB-D pocket alignment and fingertip tactile opposition before lift, then map each nominal command to a hardware-admissible increment $\Delta q_{\mathrm{safe}}$ maintaining barrier clearances, upright vessel tilt $\theta\le\theta_{\max}$, and dynamic task-wrench feasibility $\lambda\ge 1$ (detailed in <a href="#safety-filter">Online Safety Filtering</a>).</p>
+                <p>Verify post-closure object capture via RGB-D pocket alignment and fingertip tactile opposition before lift, then map each nominal command and sensed base acceleration $a_{\mathrm{base}}$ to a hardware-admissible increment $\Delta q_{\mathrm{safe}}$ maintaining barrier clearances, upright vessel tilt $\theta\le\theta_{\max}$, and dynamic task-wrench feasibility $\lambda\ge 1$ (detailed in <a href="#safety-filter">Online Safety Filtering</a>).</p>
               </article>
             </div>
 
@@ -626,7 +632,7 @@
             <h3 class="gdf-h3" id="coupled-motion">Free-Posture Coupled Arm–Hand Motion Generation (MuJoCo-Verified)</h3>
             <div class="gdf-prose">
               <p>
-                Leaving hand shape free within joint limits along the trajectory lets the arm–hand assembly fold its fingers dynamically to clear narrow slots and dense obstacles. On six constrained UR10e–Shadow tasks (18 planned coordinates, 100 SHA-256-frozen trials per task, 120 s budget on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>), DexReach's multi-seed cuRobo B-spline and full-configuration RRT planner with fine-resolution convex-hull checking succeeded in <strong>595/600 (99.2%)</strong> trials against <strong>525/600 (87.5%)</strong> for our implementation of CAMP (+11.7%), with zero MuJoCo collisions across 1,785 paths (deepest contact 0.04 mm) and <strong>593/600</strong> vs. <strong>401/600</strong> (+32.0%) under strict robot–robot self-contact verification. Two extra planner initializations reproduced 595/600 on the identical five Multi-Sphere failures.
+                Leaving hand shape free within joint limits along the trajectory lets the arm–hand assembly fold its fingers dynamically to clear narrow slots and dense obstacles. On six constrained UR10e–Shadow tasks (18 planned coordinates, 100 SHA-256-frozen trials per task, 120 s budget on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5090</a>), DexReach's multi-seed cuRobo B-spline and full-configuration RRT planner with fine-resolution convex-hull checking succeeded in <strong>595/600 (99.2%)</strong> trials against <strong>525/600 (87.5%)</strong> for our implementation of CAMP (+11.7%), with zero MuJoCo collisions across 1,785 paths (deepest contact 0.04 mm) and <strong>593/600</strong> vs. <strong>401/600</strong> (+32.0%) under strict robot–robot self-contact verification. Two extra planner initializations reproduced 595/600 on the exact same five Multi-Sphere failures.
               </p>
             </div>
 
@@ -713,7 +719,7 @@
                 On the dual A7–L6 manipulator in Isaac Lab, concurrent banded GPU contact-constrained trajectory optimization halved nominal cycle time (17.4 s to 8.9 s) while raising both-object completion from 5/9 (serial) to 7/9 (concurrent kinematic) and <strong>8/9</strong> (concurrent force-aware). Across three independent held-out perturbation randomizations with ground-truth initial-pose retargeting, force-aware execution planned at uncertainty bounds (friction 0.5, $1.2\times$ <code>tomato_soup_can</code> mass) raised pooled both-object completion from <strong>40/81 (49.4%)</strong> to <strong>53/81 (65.4%)</strong>, outperforming kinematic execution in every randomization. Under increasing transport acceleration (2, 4, and 8 m/s$^2$), full-RNEA force-aware execution with support-height equalities held Franka–LEAP <code>tomato_soup_can</code> completion steady at 26/30 while kinematic retargeting dropped to 23/30.
               </p>
               <p id="key-insertion">
-                In <strong>contact-rich bimanual key insertion</strong> simulated in MuJoCo under two noisy rendered depth cameras (1.5 mm axial noise at 0.7 m, 4% dropout), the A7–L6 left hand stabilized a free housing ($24\times 22$ mm aperture, 3 mm clearance per side) while the right hand inserted an $18\times 16$ mm key. All <strong>18/18</strong> registered-housing trials completed across perturbed placements ($\pm 10$ mm, $\pm 5^\circ$), held-out placements ($\pm 25$ mm, $\pm 10^\circ$), physical-rig geometry dimensions, and a 3 N lateral load (0.19 mm peak housing displacement; holding the left hand stationary away from the housing under a 3 N load caused 26.4 mm housing drift and prevented seating).
+                In <strong>contact-rich bimanual key insertion</strong> simulated in MuJoCo under two noisy rendered depth cameras (1.5 mm axial noise at 0.7 m, 4% dropout), the A7–L6 left hand stabilized a free housing ($24\times 22$ mm aperture, 3 mm clearance per side) while the right hand inserted an $18\times 16$ mm key. All <strong>18/18</strong> registered-housing trials completed across perturbed placements ($\pm 10$ mm, $\pm 5^\circ$), held-out placements ($\pm 25$ mm, $\pm 10^\circ$), physical-rig geometry dimensions, and a 3 N lateral load (0.19 mm peak housing displacement; holding the left hand stationary away from the housing under the same 3 N load caused 26.4 mm housing drift and prevented seating).
               </p>
             </div>
 
@@ -775,14 +781,33 @@
         </section>
 
         <!-- 5. Humanoid Locomanipulation & Online Safety Filtering -->
-        <section class="gdf-section" id="safety-filter">
+        <section class="gdf-section gdf-section--alt" id="safety-filter">
           <div class="gdf-wrap">
-            <h2 class="gdf-h2">Online Safety Filtering</h2>
+            <h2 class="gdf-h2">Whole-Body Humanoid Locomanipulation &amp; Online Safety Filtering</h2>
             <div class="gdf-prose">
-              <p>During execution, DexReach checks each nominal joint increment against actuator bounds, obstacle clearance, upright orientation, and dynamic task-wrench feasibility. Geodesic $\mathrm{SO}(3)$ tilt projection and a task-space control Lyapunov function–control barrier function (CLF–CBF) quadratic program constrain the commanded motion; batched seven-vertex wrench checks attenuate increments when the candidate orientation and induced acceleration reduce the task-wrench scale below $\lambda=1$. Swept-segment verification checks the resulting motion, while RGB-D alignment and opposing fingertip tactile contacts verify object capture before lift.</p>
-              <p>The <a href="#hardware-edge">physical workcell demonstrations</a> evaluate tactile-informed vessel relocation under live obstacle intrusion on an RTX 5070 Ti workstation and an onboard Jetson Orin NX. In calibrated 240 Hz simulation, the filter recovered from an adversarial $45^\circ$ wrist roll while maintaining 14.9 mm obstacle clearance and $0.01^\circ$ settled tilt. The loaded-hold experiment below evaluates full-chain grasp feasibility in simulation.</p>
+              <p>
+                Live teleoperation and learned policies issue commands online without advance knowledge of future waypoints. Unweighted joint-space obstacle avoidance couples proximal arm evasion into end-effector drift, post-solve per-joint clipping can pull a certified command off its verified swept segment, and unverified attachment after closure can lift an empty closed hand when an object shifts. DexReach therefore reuses its registry kinematics, collision geometry, and task-wrench LP in a four-stage discrete-time safety filter parameterized solely by the robot registry entry: pre-solve per-joint actuator admissibility bounds $[\ell_{\mathrm{hw}},u_{\mathrm{hw}}]$ (position reserves, tracking lead, velocity, and acceleration) enter (1) geodesic $\mathrm{SO}(3)$ tilt-cone projection with gait disturbance recovery, (2) a coupled task-space CLF–CBF and rate-smoothed QP absorbing proximal evasion in $\ker(J_{\mathrm{task}})$ with explicit moving-obstacle feedforward $\dot{h}_k=-n_k^\top v_{\mathrm{obs}}$, partitioned hard versus soft advisory obstacle roles, and CLF-slack phase-rate scaling $\rho_{\mathrm{phase}}$, (3) batched actuator-rated task-wrench attenuation maintaining $\lambda\ge 1$ under $a_{\mathrm{cmd}} + a_{\mathrm{base}}$, and (4) hard-barrier swept-segment backoff paired with non-modifying hardware guard verification and post-closure L6 tactile opposition plus RGB-D palm-pocket acquisition qualification.
+              </p>
+              <p>
+                Across matched 90-step adversarial teleoperation trials ($\theta_{\max}=18^\circ$, 220 g vessel, blocking obstacle, $6^\circ$/step wrist twist, and dynamic human-hand intruder) on an RTX 5070 Ti, unfiltered commands drove links 45–63 mm into obstacles and spilled the vessel to $50.4^\circ$–$89.3^\circ$, and collision-only filtering still spilled the vessel on every arm ($34.0^\circ$–$91.1^\circ$). Full DexReach filtering kept vessel tilt within $18^\circ$, object clearance positive (+8.61 to +35.75 mm), and wrench scale $\lambda\ge 1.009$ across all three fixed-base arms at <strong>96–119 Hz</strong>. On a walking 10-DoF waist+arm plus 6-DoF floating-base Unitree G1–Dex3 (0.22 m/s, 1.4 Hz stride, $\pm 5^\circ$ pelvis roll, 24 mm bounce), full filtering ran at <strong>26 Hz</strong>, maintained $\lambda\ge 1.024$ (where collision-only slipped at $\lambda=0.984$) and positive clearances (+4.68 mm robot, +23.79 mm object), and recovered a brief gait-coupled $19.9^\circ$ tilt transient back into the $18^\circ$ cap. In closed-loop <strong>240 Hz Isaac Lab PhysX</strong> verification on Unitree G1–Dex3 with masked proximal comfort-corridor posture regularization and Centroidal Moment Point (CMP)-selected inward pronation disturbance tilt ($\mathbf{u}_{\mathrm{CMP}}=[-1,0,0]$), full filtering admitted 102/102 steps, evaded the intruding obstacle ($0.0\text{ N}$ impact), and held the vessel upright at <strong>$16.3^\circ$</strong> peak tilt (2.00 mm slip, 20.5 ms median / 49 Hz), whereas collision-only spilled to <strong>$37.8^\circ$</strong>.
+              </p>
             </div>
-            <div class="dx-vid-grid dx-vid-grid--single">
+
+            <div class="dx-vid-grid">
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/g1-physx-shield-comparison.jpg?v=20261207crop2"
+                    aria-label="Unitree G1-Dex3 closed-loop 240 Hz Isaac Lab PhysX comparison of Collision-Only versus DexReach Full Task-Wrench Safety Filter">
+                    <source src="./static/media/g1-physx-shield-comparison.mp4?v=20261207crop2" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>Closed-Loop 240 Hz PhysX Safety Filter on Unitree G1–Dex3</strong>
+                  Matched dynamic trials in NVIDIA Isaac Lab under Centroidal Moment Point (CMP)-natural inward pronation disturbance tilt ($\mathbf{u}_{\mathrm{CMP}}=[-1,0,0]$, CMP cost 0.285 vs. 0.348 for $[+1,0,0]$): both modes evade the intruding obstacle (0.0 N impact, 102/102 admitted steps), while collision-only filtering spills the vessel to 37.8&deg; (28 modified steps) and full task-wrench filtering holds it upright at 16.3&deg; peak tilt (94 modified steps, 2.00 mm max slip, 20.5 ms / 49 Hz median solve).
+                </figcaption>
+              </figure>
               <figure class="dx-vid-card">
                 <div class="dx-vid-media">
                   <video class="zoomable" controls muted playsinline preload="metadata"
@@ -794,10 +819,656 @@
                 <figcaption>
                   <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Unitree G1–Dex3 Whole-Chain Loaded Hold</strong>
-                  Pelvis-fixed, coupled 17-DoF upper-body chain (3 waist + 7 right arm + 7 Dex3 hand) in NVIDIA Isaac Lab: 90 scheduled queries across ten objects yielded 37 simulated plans and 36 successful lifts, 23 holding nominal load (median $2.1\times$ before slip), 3 <code>tomato_soup_can</code> grasps holding the full $6\times$ ramp (7.93 N), and a separate ten-grasp box study achieved 10/10 lifts of a 125 g box above 9.91 cm, sustaining a 6.11 N downward ramp above gravity at 9.64 cm terminal elevation.
+                  Coupled 17-DoF upper-body chain (3 waist + 7 right arm + 7 Dex3 hand) in NVIDIA Isaac Lab: 36/37 simulated lifts across ten objects, 23 holding nominal load (median $2.1\times$ before slip), 3 <code>tomato_soup_can</code> grasps holding the full $6\times$ ramp (7.93 N), and 10/10 box lifts sustaining 6.11 N downward load.
                 </figcaption>
               </figure>
+            </div>
 
+            <div class="dx-still-pair" role="group" aria-label="Unitree G1-Dex3 240 Hz PhysX side-by-side comparison stills">
+              <p class="dx-still-pair-title">Unitree G1–Dex3 240 Hz PhysX Disturbance Stills · CMP-Natural Inward Pronation ($\mathbf{u}_{\mathrm{CMP}}=[-1,0,0]$)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/g1-dex3-physx-collision-only-baseline-vessel-spill.png?v=20261207crop" loading="lazy"
+                      alt="Unitree G1-Dex3 collision-only safety filter baseline spilling the transported vessel to 37.8 degrees in 240 Hz Isaac Lab PhysX">
+                  </div>
+                  <figcaption><strong>(a) Collision-Only Baseline:</strong> evades the red obstacle block (0.0 N impact) while spilling the transported vessel to 37.8&deg; peak PhysX tilt (28 modified steps).</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/g1-dex3-physx-full-task-wrench-shield-upright-hold.png?v=20261207crop" loading="lazy"
+                      alt="Unitree G1-Dex3 full task-wrench safety filter holding the transported vessel upright at 16.3 degrees in 240 Hz Isaac Lab PhysX">
+                  </div>
+                  <figcaption><strong>(b) Full Task-Wrench Shield:</strong> preserves CMP-natural posture and holds the vessel upright at 16.3&deg; peak PhysX tilt with 2.00 mm max slip (94 modified steps, 49 Hz median solve).</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="table-container dx-results-wrap" tabindex="0">
+              <table class="dx-results dx-results--compact">
+                <caption>Table 5: Cross-embodiment 90-step adversarial online safety filter ablation ($\Delta t=0.04$ s, $\theta_{\max}=18^\circ$, 220 g vessel, $\mu=0.5$, 11 N cap, RTX 5070 Ti) using identical filter parameters. Negative clearances indicate penetration; $\lambda<1$ indicates wrench slip.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Embodiment</th>
+                    <th scope="col">Filter Mode</th>
+                    <th scope="col">Modified</th>
+                    <th scope="col">Max Tilt (&deg;)</th>
+                    <th scope="col">Robot Clear. (mm)</th>
+                    <th scope="col">Object Clear. (mm)</th>
+                    <th scope="col">Min $\lambda$</th>
+                    <th scope="col">Median Solve</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" rowspan="3">A7–L6 (7 DoF)</th>
+                    <td class="dx-col-left">Unfiltered</td>
+                    <td>0/90</td>
+                    <td class="dx-warn">62.19</td>
+                    <td class="dx-warn">-45.03</td>
+                    <td class="dx-warn">-62.93</td>
+                    <td>1.587</td>
+                    <td>7.8 ms / 129 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left">Collision-Only</td>
+                    <td>46/90</td>
+                    <td class="dx-warn">49.68</td>
+                    <td class="dx-warn">-16.46</td>
+                    <td class="dx-warn">-18.90</td>
+                    <td>1.701</td>
+                    <td>9.2 ms / 109 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>Full DexReach</strong></td>
+                    <td>71/90</td>
+                    <td class="dx-ours">17.99</td>
+                    <td class="dx-ours">+4.94</td>
+                    <td class="dx-ours">+8.61</td>
+                    <td class="dx-ours">1.686</td>
+                    <td class="dx-ours">10.5 ms / 96 Hz</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" rowspan="3">Franka–Ability (7 DoF)</th>
+                    <td class="dx-col-left">Unfiltered</td>
+                    <td>0/90</td>
+                    <td class="dx-warn">89.29</td>
+                    <td class="dx-warn">-62.02</td>
+                    <td class="dx-warn">-61.35</td>
+                    <td>1.246</td>
+                    <td>7.4 ms / 136 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left">Collision-Only</td>
+                    <td>40/90</td>
+                    <td class="dx-warn">91.09</td>
+                    <td class="dx-warn">-6.81</td>
+                    <td class="dx-warn">-8.70</td>
+                    <td>1.004</td>
+                    <td>8.3 ms / 120 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>Full DexReach</strong></td>
+                    <td>58/90</td>
+                    <td class="dx-ours">18.00</td>
+                    <td>-6.81</td>
+                    <td class="dx-ours">+26.37</td>
+                    <td class="dx-ours">1.009</td>
+                    <td class="dx-ours">8.4 ms / 119 Hz</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" rowspan="3">xArm7–LEAP (7 DoF)</th>
+                    <td class="dx-col-left">Unfiltered</td>
+                    <td>0/90</td>
+                    <td class="dx-warn">50.42</td>
+                    <td class="dx-warn">-60.93</td>
+                    <td class="dx-warn">-62.03</td>
+                    <td>1.325</td>
+                    <td>7.7 ms / 129 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left">Collision-Only</td>
+                    <td>49/90</td>
+                    <td class="dx-warn">70.96</td>
+                    <td>+10.86</td>
+                    <td>+32.34</td>
+                    <td>1.654</td>
+                    <td>8.8 ms / 114 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>Full DexReach</strong></td>
+                    <td>57/90</td>
+                    <td class="dx-ours">17.99</td>
+                    <td class="dx-ours">+11.12</td>
+                    <td class="dx-ours">+35.75</td>
+                    <td class="dx-ours">1.653</td>
+                    <td class="dx-ours">8.8 ms / 114 Hz</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" rowspan="3">Walking G1–Dex3 (10+6 DoF)</th>
+                    <td class="dx-col-left">Unfiltered</td>
+                    <td>0/90</td>
+                    <td class="dx-warn">54.99</td>
+                    <td class="dx-warn">-1.67</td>
+                    <td>+17.89</td>
+                    <td class="dx-warn">0.824</td>
+                    <td>9.1 ms / 110 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left">Collision-Only</td>
+                    <td>86/90</td>
+                    <td class="dx-warn">33.99</td>
+                    <td>+2.55</td>
+                    <td>+20.59</td>
+                    <td class="dx-warn">0.984</td>
+                    <td>33.6 ms / 30 Hz</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>Full DexReach</strong></td>
+                    <td>88/90</td>
+                    <td>19.86</td>
+                    <td class="dx-ours">+4.68</td>
+                    <td class="dx-ours">+23.79</td>
+                    <td class="dx-ours">1.024</td>
+                    <td class="dx-ours">39.2 ms / 26 Hz</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fig-grid">
+              <figure class="dx-fig">
+                <div class="dx-fig-frame">
+                  <img class="zoomable" src="./static/images/shield_cross_embodiment_ablation.png" loading="lazy"
+                    alt="Grouped bar chart comparing peak vessel tilt, minimum object obstacle clearance, and minimum task-wrench scale across four embodiments">
+                </div>
+                <figcaption>
+                  <strong>Cross-Embodiment Safety Filter Summary.</strong> Peak tilt against $\theta_{\max}=18^\circ$, minimum signed vessel clearance, and minimum wrench capacity against $\lambda=1$ across four embodiments.
+                </figcaption>
+              </figure>
+              <figure class="dx-fig">
+                <div class="dx-fig-frame">
+                  <img class="zoomable" src="./static/images/g1_walking_shield.png" loading="lazy"
+                    alt="Time series of walking Unitree G1-Dex3 vessel tilt, task-wrench scale lambda, and clearances over 90 steps">
+                </div>
+                <figcaption>
+                  <strong>Walking Unitree G1–Dex3 Time-Series Trace.</strong> Under 0.22 m/s gait acceleration, full filtering keeps $\lambda\ge 1.024$ and clearances positive while recovering the brief $19.9^\circ$ gait-coupled tilt transient.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="gdf-prose dx-prose-spaced">
+              <p>
+                <strong>Closed-Loop 240 Hz Isaac Lab PhysX Verification on Dual A7–L6.</strong> A planar torso-top LiDAR scans horizontally above tabletop height and misses 0.7644 m workspace clutter, while unmasked tabletop depth returns would repel the hand from its own target object. On our calibrated right A7–L6 assembly (<code>a7_l6_cal_right</code>, 7-DoF arm plus 6 actuated DoF / 11-joint L6 hand with five PhysX mimic constraints) transporting a watertight hollow tapered <code>red_cup</code> ($r_{\mathrm{bot}}=25.10$ mm, $r_{\mathrm{top}}=37.10$ mm, height 109.10 mm, 2.00 mm wall, 117.5 g) seated 73 mm above the 0.7644 m board (36 mm below the 109.10 mm rim) in an opposing pocket, we therefore partition sensing across three complementary roles: chest RealSense D435i static tabletop clutter (<code>static_table</code>, target/transported cup masked), workspace ZED 2i dynamic 3D intruders (<code>dynamic_human</code>, velocity $v_{\mathrm{obs}}$ feedforward, robot/cup envelopes subtracted), and torso-top planar Slamtec RPLIDAR S2 Pro at $z=1.399$ m (63.5 cm above the board, 0 tabletop ray hits vs. 16 standing-column advisory hits, extruded into $z\in[0.824,1.499]$ m as soft <code>advisory</code> posture bias). Across six closed-loop <strong>240 Hz NVIDIA Isaac Lab PhysX</strong> scenarios ($\Delta t_{\mathrm{sim}}=1/240$ s, $\Delta t_{\mathrm{ctrl}}=1/30$ s), coupled task-space CLF–CBF filtering with pre-solve bounds $[\ell_{\mathrm{hw}},u_{\mathrm{hw}}]$ and visual/tactile acquisition qualification eliminated post-verification clipping (0.000 rad vs. 0.041–0.045 rad under uncoupled joint-space CBF and unverified-attachment baselines) and completed all four protected scenarios upright ($0.00^\circ$–$0.02^\circ$ final tilt).
+              </p>
+            </div>
+
+            <div class="dx-vid-grid">
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/s1_nominal_clutter_pick_place.jpg?v=20261207b"
+                    aria-label="Scenario S1: Nominal cluttered vessel relocation on Dual A7-L6 in 240 Hz Isaac Lab PhysX with three complementary sensor roles">
+                    <source src="./static/media/s1_nominal_clutter_pick_place.mp4?v=20261207b" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>S1: Nominal Cluttered Grasp-and-Place (Three Sensor Roles)</strong>
+                  Full CLF–CBF shield on <code>a7_l6_cal_right</code> with tabletop clutter (+25.8 mm min. clearance) and standing perimeter column (0 LiDAR tabletop rays vs. 16 advisory rays): 131.4 mm lift rise, 36.2 mm placement XY error, $0.02^\circ$ final tilt, 0.000 rad post-solve clip.
+                </figcaption>
+              </figure>
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/s2_forearm_intruder_ab.jpg?v=20261207crop2"
+                    aria-label="Scenarios S2a versus S2b: Side-by-side forearm intruder reach comparison in 240 Hz Isaac Lab PhysX">
+                    <source src="./static/media/s2_forearm_intruder_ab.mp4?v=20261207crop2" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>S2a vs. S2b: Forearm Intruder During Reach (A/B)</strong>
+                  Uncoupled joint-space CBF evasion with post-solve clipping (0.045 rad) couples into 35.95 mm approach drift and tips the tapered cup to $83.54^\circ$ (left); coupled task-space CLF–CBF absorbs evasion in $\ker(J_{\mathrm{task}})$ and gates closure via $\rho_{\mathrm{phase}}$ (+7.9 mm clearance, 133.1 mm rise, $0.00^\circ$ final tilt, right).
+                </figcaption>
+              </figure>
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/s3_transport_dynamic_intruder_and_twist.jpg?v=20261208"
+                    aria-label="Scenario S3: Loaded transit under dynamic ZED intruder and adversarial 45-degree wrist roll in 240 Hz Isaac Lab PhysX">
+                    <source src="./static/media/s3_transport_dynamic_intruder_and_twist.mp4?v=20261208" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>S3: Dynamic Intruder + Adversarial $45^\circ$ Roll During Transit</strong>
+                  Stage 1 tilt projection, Stage 2 moving-obstacle $\dot{h}$ feedforward, and Stage 3 wrench LP maintain +14.9 mm dynamic-sphere clearance and deliver upright (130.0 mm rise, 41.3 mm XY error, $0.01^\circ$ final tilt, 0.000 rad post-solve clip).
+                </figcaption>
+              </figure>
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/s4_displaced_reacquire_ab.jpg?v=20261207crop2"
+                    aria-label="Scenarios S4a versus S4b: Side-by-side 8.5 cm displaced cup tactile rejection and re-acquisition comparison in 240 Hz Isaac Lab PhysX">
+                    <source src="./static/media/s4_displaced_reacquire_ab.mp4?v=20261207crop2" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>S4a vs. S4b: 8.5 cm Cup Displacement &amp; Tactile Rejection (A/B)</strong>
+                  Unqualified open-loop attachment lifts an empty closed hand (0.0 mm rise, 0.041 rad post-solve clip, left); L6 tactile opposition plus RGB-D pocket qualification rejects empty closure (peaks $[0,0,0,0,0]&lt;4.5$), reopens, re-localizes, re-grasps, and places upright (130.6 mm rise, $0.01^\circ$ final tilt, right).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="table-container dx-results-wrap" tabindex="0">
+              <table class="dx-results dx-results--compact">
+                <caption>Table 6: Six-scenario closed-loop 240 Hz NVIDIA Isaac Lab PhysX verification on calibrated right A7–L6 (<code>a7_l6_cal_right</code>, hollow tapered <code>red_cup</code>). Across all six runs, the torso-top planar LiDAR ($z=1.399$ m) hit 0 tabletop rays (16 standing-column advisory rays in S1). Peak dynamic tilt includes compliant finger-pad rocking relative to the $18^\circ$ rigid-palm bound; final tilt is evaluated after settling.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Scenario &amp; Filter Configuration</th>
+                    <th scope="col">Lift Rise<br>(mm)</th>
+                    <th scope="col">Place XY<br>(mm)</th>
+                    <th scope="col">Min. Clear.<br>(mm)</th>
+                    <th scope="col">Peak / Final<br>Tilt (&deg;)</th>
+                    <th scope="col">Post-Clip<br>(rad)</th>
+                    <th scope="col">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="dx-col-left"><strong>S1:</strong> Clutter + standing column (full CLF–CBF + 3 roles)</td>
+                    <td>131.4</td>
+                    <td>36.2</td>
+                    <td>+25.8</td>
+                    <td>26.55 / 0.02</td>
+                    <td class="dx-ours">0.000</td>
+                    <td class="dx-ours">Completed</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>S2a:</strong> Forearm intruder (uncoupled joint-space CBF + post-solve clipping)</td>
+                    <td class="dx-warn">6.6</td>
+                    <td class="dx-warn">193.1</td>
+                    <td>+6.4</td>
+                    <td class="dx-warn">&ndash; / 83.54</td>
+                    <td class="dx-warn">0.045</td>
+                    <td class="dx-warn">Tipped</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>S2b:</strong> Forearm intruder (task CLF–CBF + $\ker(J_{\mathrm{task}})$ + $\rho_{\mathrm{phase}}$)</td>
+                    <td>133.1</td>
+                    <td>42.8</td>
+                    <td>+7.9</td>
+                    <td>27.92 / 0.00</td>
+                    <td class="dx-ours">0.000</td>
+                    <td class="dx-ours">Completed</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>S3:</strong> Dynamic ZED intruder + $45^\circ$ roll (full + $\dot{h}$ + wrench)</td>
+                    <td>130.0</td>
+                    <td>41.3</td>
+                    <td>+14.9</td>
+                    <td>28.90 / 0.01</td>
+                    <td class="dx-ours">0.000</td>
+                    <td class="dx-ours">Completed</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>S4a:</strong> 8.5 cm displaced cup (unverified open-loop attachment + post-solve clipping)</td>
+                    <td class="dx-warn">0.0</td>
+                    <td class="dx-warn">191.1</td>
+                    <td>&ndash;</td>
+                    <td>&ndash; / 0.00</td>
+                    <td class="dx-warn">0.041</td>
+                    <td class="dx-warn">Empty lift</td>
+                  </tr>
+                  <tr>
+                    <td class="dx-col-left"><strong>S4b:</strong> 8.5 cm displaced cup (tactile + RGB-D rejection &amp; re-acquisition)</td>
+                    <td>130.6</td>
+                    <td>43.0</td>
+                    <td>&ndash;</td>
+                    <td>27.55 / 0.01</td>
+                    <td class="dx-ours">0.000</td>
+                    <td class="dx-ours">Completed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="dx-fig">
+              <div class="dx-fig-frame">
+                <img class="zoomable" src="./static/images/tapered_vs_cylinder_contacts.png" loading="lazy"
+                  alt="Three-panel contact-mechanics comparison of upper- and lower-ring normal forces, per-digit mean transit load distribution, and cup tilt under S3 intruder plus 45-degree roll for hollow tapered frustum versus uniform cylinder in 240 Hz Isaac Lab PhysX">
+              </div>
+              <figcaption>
+                <strong>Tapered Frustum vs. Uniform Cylinder Contact Mechanics (Isaac Lab, 240 Hz PhysX).</strong> Under matched S3 disturbance, both geometries settle upright ($0.01^\circ$ vs. $0.00^\circ$), yet the $6.3^\circ$ outward wall draft shifts transit loads upward across L6 digits (thumb 69.00 vs. 53.87 N, +28.1%; index 33.42 vs. 30.71 N, +8.8%; middle 20.59 vs. 8.50 N, +142.2%; ring 9.19 vs. 7.81 N, +17.7%; pinky 2.12 vs. 7.17 N, &minus;70.4%). Stage 1/2 constrain the rigid-attachment palm frame to $18^\circ$, while 240 Hz PhysX resolves roughly $11^\circ$ of passive elastic finger-pad and tapered-wall rocking ($28.90^\circ$ peak dynamic cup tilt vs. $20.56^\circ$ on the cylinder) that damps back to $0.01^\circ$ at placement.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. Shielded Reinforcement Learning, Floating-Base Locomanipulation, Cooperative Bimanual Transport, and Calibrated Sim-to-Real -->
+        <section class="gdf-section" id="shielded-rl">
+          <div class="gdf-wrap">
+            <h2 class="gdf-h2">Shielded Reinforcement Learning Extension: Locomanipulation, Cooperative Bimanual Transport &amp; Calibrated Sim-to-Real</h2>
+            <div class="gdf-prose">
+              <p>
+                <em>Software-suite extension beyond the core DexReach preprint:</em> Training multifingered manipulation policies from scratch in contact-rich physics stalls on sparse contact discovery, while unshielded exploration tilts open vessels past spill limits, strikes moving obstacles, stretches dual-arm grasp baselines, or breaches physical hardware servo and cabling limits. DexReach enters the manipulation Markov Decision Process $(\mathcal{S}, \mathcal{A}, P, r, p_0)$ and its Proximal Policy Optimization (PPO) loop at <strong>four explicit interfaces</strong> without importing cuRobo inside Isaac Lab: (1) offline grasp certification and task-wrench linear programs populate the initial-state distribution $p_0(s_0)$ (<code>CertifiedResetBank</code> / <code>BimanualResetBank</code>) and pelvis-invariant object-frame wrist anchors $X_{OH}$, weighted near the 50%-solved frontier by a Beta curriculum; (2) <code>BatchedActionShield</code> intercepts raw policy commands $a_t^{\mathrm{raw}} \mapsto a_t^{\mathrm{safe}}$ in under 0.5 ms per step before physics integration, enforcing arm-isolated tracking-lead bounds, moving-obstacle Control Barrier Functions (CBFs), geodesic $\mathrm{SO}(3)$ tilt cones, floating-base $\mathrm{DCM} + \Delta\mathrm{CoP}$ balance attenuation, closed-chain $\mathrm{SE}(3)$ shared-object twist projection, and physical bench cabling/step contracts; (3) <code>MonotonicProgressReward</code> modifies the step reward through contact-opposition gating, a quadratic shield-projection penalty, and bank-anchored shaping; and (4) <code>VectorizedDexPBT</code> evolves $K$ actor-critics and hyperparameters across one GPU batch ($N = K \times M$) in memory with zero process restarts.
+              </p>
+              <p>
+                <strong>Exact Training Reward and DexReach Modifications.</strong> Sparse delivery rewards fail under multifingered contact physics, whereas an unpenalized action shield lets a policy lean permanently on online overrides. Inside <code>MonotonicProgressReward</code>, base high-water-mark progress couples opposing contact verification $\mathbb{I}_{\mathrm{opp},t}$ ($F_{\mathrm{thumb}} \ge 0.25\text{ N}$ and at least one opposing finger $\ge 0.25\text{ N}$ on Unitree G1–Dex3 and xArm7–LEAP; simultaneous left/right contact $\ge 0.50\text{ N}$ on Dual Franka–Ability) with a quadratic shield-modification penalty:
+                \[r_{\mathrm{prog}}(t) = \mathbb{I}_{\mathrm{opp},t}\!\left(22.0\,\Delta z_t^{+} + 18.0\,\Delta d_t^{+} + 0.15\right) - \lambda_{\mathrm{mod}}^{(k)}\,\|\delta q_t^{\mathrm{sh}}\|_2^2,\]
+                where $\Delta z_t^{+}$ and $\Delta d_t^{+}$ credit new lift height (above 2.0 mm) and goal reduction (above 2.5 mm), and $\delta q_t^{\mathrm{sh}} = q_t^{\mathrm{safe}} - q_t^{\mathrm{raw}}$ is the shield-applied joint modification (plus $0.15\,\mathbb{I}_{\mathrm{cbf}}$ when the bimanual $\mathrm{SE}(3)$ barrier activates). Benchmark rewards add certified-bank geometric shaping and explicit violation penalties: on Unitree G1–Dex3, $r_t^{\mathrm{G1}} = r_{\mathrm{prog}}(t) + 0.25\,e^{-3.0\,d_{\mathrm{stance}}} + r_{\mathrm{anchor}}(t) + 1.8\,\mathbb{I}_{\mathrm{goal}} - 2.0\,\mathbb{I}_{\mathrm{spill}} - 1.5\,\mathbb{I}_{\mathrm{obs}} - 4.0\,\mathbb{I}_{\mathrm{fall}}$ (tracking CMP-ranked stance distance $d_{\mathrm{stance}}$ and bank anchor error $e_{\mathrm{anc}}$); on Dual Franka–Ability, $r_t^{\mathrm{bi}} = r_{\mathrm{prog}}(t) + 0.35\,e^{-25.0\,e_{\mathrm{base}}} + 0.30\,e^{-10.0\,(e_L + e_R)} + 2.0\,\mathbb{I}_{\mathrm{goal}} - 2.0\,\mathbb{I}_{\mathrm{tilt}} - 2.2\,\mathbb{I}_{\mathrm{desync}} - 1.8\,\mathbb{I}_{\mathrm{obs}}$ (tracking grasp-baseline error $e_{\mathrm{base}}$ and wrist-anchor errors $e_L, e_R$); and on hardware-calibrated xArm7–LEAP, $r_t^{\mathrm{xArm}} = r_{\mathrm{prog}}(t) + 1.5\,\mathbb{I}_{\mathrm{goal}} - 0.6\,\mathbb{I}_{\mathrm{spill}} - 0.8\,\mathbb{I}_{\mathrm{obs}} - 0.5\,\mathbb{I}_{\mathrm{cable}}$ (penalizing motor-12 cabling breaches). <code>VectorizedDexPBT</code> mutates the shield-penalty weight $\lambda_{\mathrm{mod}}^{(k)} \in [0.05, 1.25]$ alongside learning rate, entropy bonus, clip ratio, and residual scale in memory, pulling the actor into the barrier-feasible set.
+              </p>
+            </div>
+
+            <figure class="dx-fig">
+              <div class="dx-fig-frame">
+                <img class="zoomable" src="./static/images/dexreach_rl_architecture.png?v=20261207g" loading="lazy"
+                  alt="Closed-loop architecture showing the four explicit interfaces connecting DexReach to vectorized GPU reinforcement learning in NVIDIA Isaac Lab: certified reset bank p0(s0), online BatchedActionShield action projection, MonotonicProgressReward with quadratic shield-projection penalty and bank shaping, and in-memory VectorizedDexPBT adaptation">
+              </div>
+              <figcaption>
+                <strong>Four Explicit Interfaces Connecting DexReach to GPU Reinforcement Learning.</strong> (1) Offline grasp synthesis and actuator-rated task-wrench certification populate the reset distribution $p_0(s_0)$ and object-frame reference anchors $X_{OH}$. (2) Before every physics step, <code>BatchedActionShield</code> projects raw actor commands $a_t^{\mathrm{raw}}$ onto a barrier-feasible target $a_t^{\mathrm{safe}}$ in under 0.5 ms across all $N$ environments. (3) <code>MonotonicProgressReward</code> pairs opposition-gated progress with the quadratic shield penalty $-\lambda_{\mathrm{mod}}^{(k)}\|\delta q_t^{\mathrm{sh}}\|_2^2$ and bank-anchored shaping. (4) <code>VectorizedDexPBT</code> mutates actor-critic weights and hyperparameters, including $\lambda_{\mathrm{mod}}^{(k)}$, entirely in GPU memory.
+              </figcaption>
+            </figure>
+
+            <div class="dx-vid-grid">
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/g1-dex3-learned-locomanip.jpg?v=20261207crop2"
+                    aria-label="Floating-base Unitree G1-Dex3 walk-grasp-transport comparison of unshielded certified-bank PPO versus DexReach VectorizedDexPBT with online shield in 200 Hz Isaac Lab PhysX">
+                    <source src="./static/media/g1-dex3-learned-locomanip.mp4?v=20261207crop2" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (200 Hz PhysX)</span>
+                  <strong>Floating-Base Unitree G1–Dex3 Walk–Grasp–Transport Under Dynamic Obstacle</strong>
+                  Side-by-side comparison in NVIDIA Isaac Lab 2.3.2 (<code>fix_root_link=False</code>, 12-DoF Agile lower-body RL + 17-DoF waist, right arm, and Dex3 hand): unshielded certified-bank PPO (left) spills every vessel (0.0% safe delivery, 25.1&deg; mean peak tilt), while DexReach certified bank with <code>VectorizedDexPBT</code> and online shielding (right) delivers 68.8% (11/16) upright with 0.0% spills, 0.0% collisions, and 0.0% falls (17.1&deg; mean peak tilt).
+                </figcaption>
+              </figure>
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/dual-franka-learned-bimanual.jpg?v=20261207crop2"
+                    aria-label="Cooperative dual Franka-Ability shared-beam transport comparison of unshielded pair-bank PPO versus DexReach VectorizedDexPBT with closed-chain SE(3) shield in 240 Hz Isaac Lab PhysX">
+                    <source src="./static/media/dual-franka-learned-bimanual.mp4?v=20261207crop2" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX)</span>
+                  <strong>Cooperative Dual Franka–Ability Shared-Beam Transport</strong>
+                  Side-by-side comparison on a 36-DoF mimic-coupled dual Franka–Ability cell lifting a 0.40 kg, 36 cm beam over a sweeping barrier: unshielded pair-bank PPO (left) desynchronizes in 100.0% of environments (52.3 mm baseline error, 87.5% barrier collision, 0.0% safe delivery), while DexReach pair-bank with <code>VectorizedDexPBT</code> and closed-chain Special Euclidean group SE(3) shielding (right) achieves 62.5% (10/16) safe delivery with 0.0% desynchronization (3.98 mm baseline error, 3.08 N mean peak internal force).
+                </figcaption>
+              </figure>
+            </div>
+
+            <figure class="dx-fig">
+              <div class="dx-fig-frame">
+                <img class="zoomable" src="./static/images/dexreach_rl_reward_curves.png?v=20261207c" loading="lazy"
+                  alt="Two-panel plot of 16-update mean step reward curves in NVIDIA Isaac Lab for floating-base Unitree G1-Dex3 locomanipulation and cooperative Dual Franka-Ability shared-beam transport">
+              </div>
+              <figcaption>
+                <strong>16-Update Training Reward Dynamics Across Both Isaac Lab Benchmarks.</strong> (a) On floating-base Unitree G1–Dex3 (200 Hz PhysX, 16 environments), online shielding eliminates spill ($-2.0$), obstacle ($-1.5$), and fall ($-4.0$) penalties while preserving safe-goal bonuses ($+1.8$), raising peak mean step reward by <strong>+63%</strong> (1.56 vs. 0.95) across 315-step episode rollovers. (b) On disturbed Dual Franka–Ability (240 Hz PhysX, 16 environments), <code>BatchedActionShield</code> projects 93.3% of control steps against the antisymmetric perturbation and sweeping barrier; the quadratic shield penalty $-\lambda_{\mathrm{mod}}^{(k)}\|\delta q_t^{\mathrm{sh}}\|_2^2$ pulls early updates negative ($-0.78$) before <code>VectorizedDexPBT</code> exploitation events (updates 6 and 13) restore positive return ($+0.60$, $+0.43$) and yield 62.5% safe deliveries against 0.0% unshielded.
+              </figcaption>
+            </figure>
+
+            <!-- 6A. Floating-Base Humanoid Locomanipulation -->
+            <h3 class="gdf-h3" id="rl-locomanip">Floating-Base Humanoid Locomanipulation (Unitree G1–Dex3)</h3>
+            <div class="gdf-prose">
+              <p>
+                Floating-base locomanipulation couples lower-body balance with upright vessel transport around moving clutter. In NVIDIA Isaac Lab 2.3.2 at 200 Hz PhysX (<code>fix_root_link=False</code>), a 12-DoF Agile walking policy pairs with a 17-DoF waist, right arm, and Dex3 hand to transport a 0.17 kg cylindrical vessel (<i>r</i> = 30 mm, <i>h</i> = 120 mm) past a sweeping red obstacle under a 20&deg; spill limit. Certified resets initialize episodes near the optimal reach stance (<i>x</i> = 0.51 m, <i>y</i> = &minus;0.03 m, yaw 0.0855 rad, hip height 0.71 m), and balance stability is tracked through the minimum Divergent Component of Motion (DCM) balance margin.
+              </p>
+              <p>
+                Across 16 parallel environments (16 updates, 32-step horizon), tabula rasa PPO lifted 0.0% of vessels (+125.4 mm minimum DCM margin). Certified resets lifted 100.0% (16/16), yet unshielded PPO spilled every vessel (25.1&deg; mean peak tilt, &minus;446.6 mm minimum DCM margin) with 6.3% obstacle collisions and 6.3% falls. Shielded <code>VectorizedDexPBT</code> (four policies, six exploit events, 55.4% shield-modified steps, 63.51 s wall time) raised safe goal delivery to 68.8% (11/16) with 0.0% spills, collisions, and falls while holding peak transit tilt to 17.1&deg; and tightening minimum DCM margin to &minus;84.9 mm.
+              </p>
+            </div>
+
+            <div class="table-container dx-results-wrap" tabindex="0">
+              <table class="dx-results dx-results--compact">
+                <caption>Table 7: Three-way shielded RL ablation on floating-base Unitree G1–Dex3 walk–grasp–transport under a dynamic obstacle in NVIDIA Isaac Lab 2.3.2 (200 Hz PhysX, 16 environments, 16 updates, 32-step horizon). Raw goal reach was 0.0% (tabula rasa), 68.8% (11/16, unshielded bank PPO), and 68.8% (11/16, DexPBT + shield). Tabula rasa PPO did not lift the vessel (0.00&deg; tilt reflects zero lifted steps).</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Pop.</th>
+                    <th scope="col">Lift</th>
+                    <th scope="col">Safe Deliv.</th>
+                    <th scope="col">Spill / Coll. / Fall</th>
+                    <th scope="col">Peak Tilt</th>
+                    <th scope="col">Min DCM</th>
+                    <th scope="col">Shield / Wall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Tabula Rasa PPO</th>
+                    <td>1</td>
+                    <td>0.0% (0/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td>0.0 / 0.0 / 0.0%</td>
+                    <td>0.00&deg;</td>
+                    <td>+125.4 mm</td>
+                    <td>0.0% · 36.8 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bank + PPO (Unshielded)</th>
+                    <td>1</td>
+                    <td>100.0% (16/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td class="dx-warn">100.0 / 6.3 / 6.3%</td>
+                    <td class="dx-warn">25.08&deg;</td>
+                    <td class="dx-warn">&minus;446.6 mm</td>
+                    <td>0.0% · 59.2 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>Bank + DexPBT + Shield</strong></th>
+                    <td>4</td>
+                    <td class="dx-ours">100.0% (16/16)</td>
+                    <td class="dx-ours">68.8% (11/16)</td>
+                    <td class="dx-ours">0.0 / 0.0 / 0.0%</td>
+                    <td class="dx-ours">17.13&deg;</td>
+                    <td>&minus;84.9 mm</td>
+                    <td>55.4% · 63.5 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-still-pair" role="group" aria-label="Floating-base Unitree G1-Dex3 locomanipulation comparison stills">
+              <p class="dx-still-pair-title">Floating-Base Unitree G1–Dex3 Locomanipulation Stills · Sample 236 (200 Hz PhysX)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/g1-dex3-locomanip-unshielded-bank-ppo-vessel-spill.png?v=20261207crop" loading="lazy"
+                      alt="Unshielded certified-bank PPO tilting the transported vessel past the 20-degree spill limit beside the red sweeping obstacle on Unitree G1-Dex3">
+                  </div>
+                  <figcaption><strong>(a) Unshielded Certified-Bank PPO:</strong> tilts the vessel past the 20&deg; spill threshold beside the sweeping red obstacle (100.0% spill rate, 25.1&deg; mean peak tilt, 0.0% safe delivery).</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/g1-dex3-locomanip-dexpbt-shielded-upright-delivery.png?v=20261207crop" loading="lazy"
+                      alt="DexReach certified reset bank with VectorizedDexPBT and online shield transporting the vessel upright around the sweeping obstacle on Unitree G1-Dex3">
+                  </div>
+                  <figcaption><strong>(b) DexReach Bank + VectorizedDexPBT + Online Shield:</strong> clears the sweeping obstacle with the vessel upright toward the green goal pad (17.1&deg; mean peak tilt, 68.8% safe delivery, 0.0% spills).</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 6B. Cooperative Bimanual Shared-Beam Transport -->
+            <h3 class="gdf-h3" id="rl-bimanual">Cooperative Bimanual Shared-Beam Transport (Dual Franka–Ability)</h3>
+            <div class="gdf-prose">
+              <p>
+                Dual-arm object transport forms a closed kinematic chain whose relative hand spacing must stay locked while both arms clear obstacles. We evaluated 36-DoF mimic-coupled dual Franka–Ability arms lifting a 0.40 kg, 36 cm shared beam from a four-pair certified grasp bank over a sweeping red barrier in 240 Hz Isaac Lab PhysX (16 environments, 16 updates, 32-step horizon). Tabula rasa bimanual PPO coordinated 0.0% lifts.
+              </p>
+              <p>
+                Initializing from the certified pair bank lifted 81.3% (13/16) of beams, yet unshielded exploration stretched the grasp baseline by 52.3 mm (100.0% desynchronization), generated 5.54 N mean peak internal force, struck the barrier in 87.5% (14/16) of environments, and delivered 0.0% safely. Pairing <code>VectorizedDexPBT</code> (four policies, four exploit events) with closed-chain SE(3) shielding (93.3% shield-modified steps, 90.81 s wall time) lifted 87.5% (14/16) and delivered 62.5% (10/16) safely, cutting baseline error to 3.98 mm (0.0% desynchronization), internal force to 3.08 N, and barrier collisions to 18.8% (3/16); residual beam-tilt violations and barrier contacts (18.8% each) separate 75.0% raw reach from 62.5% safe delivery.
+              </p>
+            </div>
+
+            <div class="table-container dx-results-wrap" tabindex="0">
+              <table class="dx-results dx-results--compact">
+                <caption>Table 8: Three-way shielded RL ablation on cooperative dual Franka–Ability shared-beam transport in NVIDIA Isaac Lab 2.3.2 (240 Hz PhysX, 36-DoF mimic-coupled arms, 0.40 kg 36 cm beam, four-pair certified bank, 16 environments, 16 updates, 32-step horizon). Raw goal reach was 0.0%, 0.0%, and 75.0% (12/16); beam-tilt violations occurred in 0.0%, 18.8%, and 18.8% of environments.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Pop.</th>
+                    <th scope="col">Lift</th>
+                    <th scope="col">Safe Deliv.</th>
+                    <th scope="col">Desync / Coll.</th>
+                    <th scope="col">Peak Tilt</th>
+                    <th scope="col">Err. / Force</th>
+                    <th scope="col">Shield / Wall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Tabula Rasa PPO</th>
+                    <td>1</td>
+                    <td>0.0% (0/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td>0.0 / 0.0%</td>
+                    <td>0.00&deg;</td>
+                    <td>0.0 mm · 0.00 N</td>
+                    <td>0.0% · 50.5 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pair-Bank + PPO (Unshielded)</th>
+                    <td>1</td>
+                    <td>81.3% (13/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td class="dx-warn">100.0 / 87.5%</td>
+                    <td class="dx-warn">9.53&deg;</td>
+                    <td class="dx-warn">52.3 mm · 5.54 N</td>
+                    <td>0.0% · 77.3 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>Pair-Bank + DexPBT + Shield</strong></th>
+                    <td>4</td>
+                    <td class="dx-ours">87.5% (14/16)</td>
+                    <td class="dx-ours">62.5% (10/16)</td>
+                    <td class="dx-ours">0.0 / 18.8%</td>
+                    <td class="dx-ours">6.50&deg;</td>
+                    <td class="dx-ours">3.98 mm · 3.08 N</td>
+                    <td>93.3% · 90.8 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-still-pair" role="group" aria-label="Cooperative dual Franka-Ability shared-beam transport comparison stills">
+              <p class="dx-still-pair-title">Cooperative Dual Franka–Ability Shared-Beam Stills · Sample 100 (240 Hz PhysX)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/dual-franka-bimanual-unshielded-pair-ppo-chain-desync.png?v=20261207crop" loading="lazy"
+                      alt="Unshielded pair-bank PPO experiencing closed-chain grasp baseline stretch and red tabletop barrier collision on dual Franka-Ability">
+                  </div>
+                  <figcaption><strong>(a) Unshielded Pair-Bank PPO:</strong> independent arm exploration stretches the grasp baseline by 52.3 mm (100.0% desynchronization) and strikes the red tabletop barrier (87.5% collision, 0.0% safe delivery).</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/dual-franka-bimanual-dexpbt-closed-chain-shield-barrier-clear.png?v=20261207crop" loading="lazy"
+                      alt="DexReach pair-bank with VectorizedDexPBT and closed-chain SE(3) shield lifting the blue beam synchronously over the red barrier on dual Franka-Ability">
+                  </div>
+                  <figcaption><strong>(b) DexReach Pair-Bank + VectorizedDexPBT + Closed-Chain Shield:</strong> maintains 3.98 mm baseline error (0.0% desynchronization) and lifts the blue beam synchronously over the barrier toward the green target (62.5% safe delivery, 3.08 N internal force).</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 6C. Hardware-Calibrated Sim-to-Real Vessel Relocation -->
+            <h3 class="gdf-h3" id="rl-xarm-sim2real">Hardware-Calibrated Sim-to-Real Vessel Relocation (xArm7–LEAP)</h3>
+            <div class="gdf-prose">
+              <p>
+                Sim-to-real deployment on physical multifingered benches fails when policies train on zero-yaw CAD mounts, noiseless object poses, or unconstrained joint increments. We aligned 240 Hz NVIDIA Isaac Lab PhysX training and 30 Hz control directly with our calibrated 23-DoF physical xArm7–LEAP tabletop cell: the casing-fitted flange-to-palm adapter transform <code>T_flange_palm</code> ($25.26^\circ$ mount yaw relative to the CAD default), optical table plane at $z_{\mathrm{base}} = 1.2$ mm, eye-to-hand Orbbec Astra Pro Plus RGB-D camera extrinsics <code>T_base_camera</code> and $1920\times 1080$ intrinsics $K$ (4.2 mm planar hand-eye jitter, 5.0 mm depth noise) projecting noisy 2D keypoints and depth into the 56-D deployable actor, motor-12 thumb cabling limits ($q_{\mathrm{leap\_12}} \in [0.90, 2.094]$ rad), and <code>xarm_leap_runner.py</code> servo bounds ($\le 0.030$ rad/tick step, $\le 0.150$ rad tracking lead). Across 195-step episodes (6.5 s at 30 Hz), the 7-DoF xArm7 and 16-DoF LEAP Hand slot laterally around a 0.2214 kg open vessel ($r = 32$ mm, $h = 115$ mm), lift it clear, and relocate it 0.22 m over a sweeping $80\times 58\times 78$ mm block under a mid-transit flange-roll and thumb-CMC disturbance.
+              </p>
+              <p>
+                Across 16 parallel environments (16 updates, 32-step horizon), tabula rasa PPO lifted 0.0% of vessels. Seeding four lateral comfort grasps (certified up to $3.82\times$ lift wrench) raised lift to 100.0% (16/16), yet unshielded PPO collided with the block in 100.0% of episodes, spilled every vessel ($79.60^\circ$ mean peak tilt), breached the 0.90 rad motor-12 cabling limit in 100.0%, and exceeded the 0.030 rad/tick servo step limit (0.049 rad/tick peak, 0.0% bench-safe delivery). Pairing <code>VectorizedDexPBT</code> ($K = 4$, nine exploit events) with the bench hardware shield achieved <strong>100.0% (16/16) bench-certified delivery</strong> with 0.0% spills ($12.14^\circ$ mean peak tilt), 0.0% collisions, 0.0% cabling faults ($\min q_{\mathrm{leap\_12}} = 1.270$ rad), and 0.0% step faults (0.026 rad/tick peak). Exporting the shielded 30 Hz rollout produced 196 hardware trajectory rows (6.53 s) verified end to end through <code>scripts/xarm_leap_runner.py --fake --execute</code> (<code>stop: "done"</code>, $\min q_{\mathrm{thumb\_0}} = 1.299$ rad).
+              </p>
+            </div>
+
+            <figure class="dx-vid-card dx-vid-card--single" style="margin: 1rem 0 1.25rem;">
+              <div class="dx-vid-media">
+                <video class="zoomable" controls muted playsinline preload="metadata"
+                  poster="./static/media/xarm7-leap-learned-sim2real.jpg?v=20261207crop2"
+                  aria-label="Hardware-calibrated 23-DoF xArm7-LEAP sim-to-real comparison of unshielded certified-bank PPO versus DexReach VectorizedDexPBT with bench hardware shield in 240 Hz Isaac Lab PhysX">
+                  <source src="./static/media/xarm7-leap-learned-sim2real.mp4?v=20261207crop2" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>
+                <span class="dx-sim-tag">Isaac Lab (240 Hz PhysX, 30 Hz Bench Control)</span>
+                <strong>Hardware-Calibrated 23-DoF xArm7–LEAP Sim-to-Real Vessel Relocation</strong>
+                Side-by-side comparison using the physical casing-fitted adapter ($25.26^\circ$ yaw) and noisy Orbbec Astra RGB-D keypoints: unshielded certified-bank PPO (left) strikes the sweeping block, spills to $79.60^\circ$, and breaches motor-12 thumb cabling and 0.030 rad/tick step contracts (0.0% bench-safe), whereas DexReach with <code>VectorizedDexPBT</code> and the bench hardware shield (right) completes 100.0% (16/16) bench-certified deliveries ($12.14^\circ$ peak tilt, 0.026 rad/tick peak step, verified across 196 exported runner rows).
+              </figcaption>
+            </figure>
+
+            <div class="table-container dx-results-wrap" tabindex="0">
+              <table class="dx-results dx-results--compact">
+                <caption>Table 9: Three-way shielded RL ablation on hardware-calibrated 23-DoF xArm7–LEAP sim-to-real vessel relocation in NVIDIA Isaac Lab 2.3.2 (240 Hz PhysX, 30 Hz control matching the physical ROS 2 Jazzy bench loop, 16 environments, 16 updates, 32-step horizon, 195-step episodes). Exported 196-row shielded rollout (6.53 s) passed <code>xarm_leap_runner.py --fake --execute</code> with <code>stop: "done"</code>.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Pop.</th>
+                    <th scope="col">Lift</th>
+                    <th scope="col">Bench-Safe</th>
+                    <th scope="col">Spill / Coll.</th>
+                    <th scope="col">Cabling Fault</th>
+                    <th scope="col">Peak Tilt</th>
+                    <th scope="col">Max Step / Min $q_{12}$</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Tabula Rasa PPO</th>
+                    <td>1</td>
+                    <td>0.0% (0/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td>0.0 / 0.0%</td>
+                    <td>0.0%</td>
+                    <td>0.00&deg;</td>
+                    <td>0.011 rad · 1.302 rad</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bank + PPO (Unshielded)</th>
+                    <td>1</td>
+                    <td>100.0% (16/16)</td>
+                    <td class="dx-warn">0.0% (0/16)</td>
+                    <td class="dx-warn">100.0 / 100.0%</td>
+                    <td class="dx-warn">100.0%</td>
+                    <td class="dx-warn">79.60&deg;</td>
+                    <td class="dx-warn">0.049 rad · 0.900 rad</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>Bank + DexPBT + Bench Shield</strong></th>
+                    <td>4</td>
+                    <td class="dx-ours">100.0% (16/16)</td>
+                    <td class="dx-ours">100.0% (16/16)</td>
+                    <td class="dx-ours">0.0 / 0.0%</td>
+                    <td class="dx-ours">0.0%</td>
+                    <td class="dx-ours">12.14&deg;</td>
+                    <td class="dx-ours">0.026 rad · 1.270 rad</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-still-pair" role="group" aria-label="Hardware-calibrated xArm7-LEAP sim-to-real comparison stills">
+              <p class="dx-still-pair-title">Hardware-Calibrated xArm7–LEAP Sim-to-Real Stills · Sample 116 (240 Hz PhysX)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/xarm7-leap-sim2real-unshielded-bank-ppo-spill-cabling-fault.png?v=20261207crop" loading="lazy"
+                      alt="Unshielded certified-bank PPO on calibrated xArm7-LEAP spilling the vessel and violating motor-12 thumb cabling bounds in 240 Hz Isaac Lab PhysX">
+                  </div>
+                  <figcaption><strong>(a) Unshielded Certified-Bank PPO:</strong> spills the vessel ($79.60^\circ$ peak tilt), strikes the sweeping block (100.0%), and breaches motor-12 cabling and 0.030 rad/tick step limits (0.0% bench-safe).</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/xarm7-leap-sim2real-dexpbt-shielded-bench-certified-delivery.png?v=20261207crop" loading="lazy"
+                      alt="DexReach certified reset bank with VectorizedDexPBT and bench hardware shield completing upright vessel relocation on calibrated xArm7-LEAP in 240 Hz Isaac Lab PhysX">
+                  </div>
+                  <figcaption><strong>(b) DexReach Bank + VectorizedDexPBT + Bench Hardware Shield:</strong> completes 100.0% (16/16) bench-certified deliveries upright ($12.14^\circ$ peak tilt, 0.0% collisions, 0.0% cabling or step faults).</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
@@ -811,10 +1482,10 @@
                 To validate CAD-free depth reconstruction before motion starts, tactile-informed grasp gating, and online task-wrench safety filtering during live physical execution, we deployed DexReach on a physical 26-DoF bimanual <strong>RealHand A7–L6</strong> workcell (two 7-DoF A7 arms with tactile-sensorized 6-DoF / 11-joint L6 hands) instrumented with a torso-mounted Intel RealSense D435i, a torso-top Slamtec RPLIDAR S2 Pro, and an external ZED 2i stereo camera, driven either by an <strong>RTX 5070 Ti workstation GPU</strong> or self-contained onboard an <strong>8 GB NVIDIA Jetson Orin NX</strong> module.
               </p>
               <p>
-                Before motion starts, 23-frame RealSense D435i depth fusion reconstructed an unknown cylinder (-9.2% volume error) and empty soup can (-1.9% volume error). Top-ranked plans achieved 39/40 (cylinder) and 38/40 (soup can) perturbed rollouts in NVIDIA Isaac Lab; unconditioned ten-trajectory aggregates achieved 63/100 (sensed mesh) and 65/100 (reference mesh) for the cylinder, and 80/100 (sensed) and 70/100 (reference) for the soup can. The calibrated MuJoCo twin recorded 0.024 rad peak joint error and 10.5 mm minimum table clearance for the cylinder, and 0.013 rad and 4.5 mm for the soup can. Soup-can reach and retreat used half-speed execution; nominal-speed tracking gave 0.1056 rad peak error. On physical hardware, the right arm completed tactile-informed vessel acquisition, 16 cm lateral transport under live obstacle intrusion, and target placement under an $18^\circ$ upright tilt limit. The RTX 5070 Ti run recorded <code>553</code> cycles, <code>4.3 ms</code> median solver time, and <code>24.3 ms</code> median round-trip time (RTT); the onboard 8 GB Jetson Orin NX run recorded <code>1,771</code> cycles, <code>36.0 ms</code> median solver time, and <code>54.2 ms</code> median RTT. Additional physical trials demonstrated approximately 22 cm of human-hand evasion and visuotactile rejection of a displaced object before lift.
+                Before motion starts, 23-frame RealSense D435i depth fusion reconstructed an unknown cylinder (-9.2% volume error) and empty soup can (-1.9% volume error); top-ranked plans achieved 39/40 (cylinder) and 38/40 (soup can) perturbed rollouts in NVIDIA Isaac Lab (pooled 10-grasp dual-arm exports: 63–65/100 cylinder and 70–80/100 soup can) and tracked cleanly in a calibrated MuJoCo twin (0.013–0.024 rad max joint error, 4.5–10.5 mm support clearance). During online execution, closed-loop tactile-informed open-vessel relocation (<code>dexreach</code> commit <code>001e3f0</code>, inactive left arm held at ready posture, right arm executing autonomous RGB-D and tactile-informed capture <code>att=['red_cup']</code>, 9 cm lift, 16 cm lateral transport under live obstacle intrusion, upright $\le 18^\circ$ tilt regulation, and target placement) completed on both the <strong>RTX 5070 Ti workstation GPU</strong> (<code>20261208_160425_task_right</code>: <code>553</code> cycles, <code>4.3 ms</code> median solver time, <code>24.3 ms</code> median round-trip time, RTT) and the onboard <strong>8 GB Jetson Orin NX</strong> (<code>20261208_164032_task_right</code>: <code>1,771</code> cycles, <code>36.0 ms</code> median solver time, <code>54.2 ms</code> median RTT), trading avoidance speed for self-contained onboard execution. Complementing these full-transfer trials, PICO VR teleoperation (<code>--mode pico</code>, 235 consecutive steps without joint-limit faults, paired with 65 Hz TensorRT FoundationPose tracking) and targeted autonomous bench runs (<code>--mode task</code>) verified live A/B upright clamping ($\le 18^\circ$ vs. $\approx 50^\circ$ spill tilt), tangential tabletop boundary sliding, dynamic box and human-hand evasion (~22 cm retreat), and visuotactile displaced-object lift rejection.
               </p>
               <p>
-                In isolated embedded profiling on the <strong>8 GB NVIDIA Jetson Orin NX</strong> (<a href="https://developer.nvidia.com/embedded/jetpack" target="_blank" rel="noopener">JetPack</a> 6.2.2, MAXN mode, TorchScript), cuRobo Mapper completed recorded-depth reconstruction in <strong>1.51–1.52 s</strong> (0.87 mm mean surface agreement with RTX 5070 Ti) and ten-grasp certification in 178.0–178.6 s within 4,900–4,959 MB peak whole-board RAM (of 7,607 MB). Complete 23-DoF xArm7–LEAP grasp synthesis (83/440 verified in 276.0 s), cached grasp-acquisition planning (19.13–19.53 s for three candidates), and 200 mm transfer planning (16.1 s) also ran end to end onboard Orin NX, with all three Orin-planned trajectories completing through withdrawal in Isaac Lab (0.81–4.56 mm final 3D errors). Across desktop GPUs, batched task-wrench LPs reached <strong>$3.01\times$</strong> speedup over single-core HiGHS at 3,584 LPs on RTX 5090 (1.80 s vs. 5.42 s) and <strong>$1.41\times$</strong> on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>, while batched cuRobo GPU bidirectional RRT solved 64 obstructed detours at 0.72 ms/query (RTX 5090) and 2.2 ms/query (RTX 4070).
+                In isolated embedded profiling on the <strong>8 GB NVIDIA Jetson Orin NX</strong> (<a href="https://developer.nvidia.com/embedded/jetpack" target="_blank" rel="noopener">JetPack</a> 6.2.2, MAXN mode, TorchScript), cuRobo Mapper completed recorded-depth reconstruction in <strong>1.51–1.52 s</strong> (0.87 mm mean surface agreement with RTX 5070 Ti) and ten-grasp certification in 178.0–178.6 s within 4,900–4,959 MB peak whole-board RAM (of 7,607 MB). Synthetic safety-filter microbenchmarks ran natively on Orin NX at <strong>75 Hz (13.3 ms median)</strong> without the wrench stage and <strong>9–13 Hz (110.7 ms median, 75.2 ms steady RTT)</strong> across dense multi-grasp batches via small-batch CPU LP routing ($2.8\times$ faster than the 305.0 ms GPU-LP path). Complete 23-DoF xArm7–LEAP grasp synthesis (83/440 verified in 276.0 s), cached grasp-acquisition planning (19.13–19.53 s for three candidates), and 200 mm transfer planning (16.1 s) also ran end to end onboard Orin NX, with all three Orin-planned trajectories completing through withdrawal in Isaac Lab (0.81, 3.90, and 4.56 mm final 3D errors). Across desktop GPUs, batched task-wrench LPs reached <strong>$3.01\times$</strong> speedup over single-core HiGHS at 3,584 LPs on RTX 5090 (1.80 s vs. 5.42 s) and <strong>$1.41\times$</strong> on <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 4070</a>, while batched cuRobo GPU bidirectional RRT solved 64 obstructed detours at 0.72 ms/query (RTX 5090) and 2.2 ms/query (RTX 4070).
               </p>
             </div>
 
@@ -824,14 +1495,14 @@
                   alt="Annotated physical 26-DoF Dual RealHand A7-L6 workcell showing Slamtec RPLIDAR S2 Pro, Torso RealSense D435i, ZED 2i stereo camera, tactile-informed grasp-to-target 16 cm vessel relocation workspace, and onboard 8 GB NVIDIA Jetson Orin NX">
               </div>
               <figcaption>
-                <strong>Physical 26-DoF Bimanual Workcell and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (red ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an $18^\circ$ upright tilt cone, driven by an RTX 5070 Ti workstation GPU or self-contained onboard an 8 GB NVIDIA Jetson Orin NX.
+                <strong>Physical 26-DoF Bimanual Workcell and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (green ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an $18^\circ$ upright tilt cone, driven by an RTX 5070 Ti workstation GPU or self-contained onboard an 8 GB NVIDIA Jetson Orin NX.
               </figcaption>
             </figure>
 
-            <h3 class="gdf-h3" id="hw-a7-l6-validation">Physical Dual A7–L6 Closed-Loop Tactile-Informed Relocation</h3>
+            <h3 class="gdf-h3" id="hw-a7-l6-validation">Physical Dual A7–L6 Hardware Validation (Closed-Loop Tactile-Informed Relocation &amp; VR Teleoperation)</h3>
             <div class="gdf-prose">
               <p>
-                The hardware clips and still below record physical Dual A7–L6 execution using live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 taxel arrays. Both the RTX 5070 Ti workstation server (<code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT, <code>553</code> cycles) and the onboard 8 GB Jetson Orin NX server (<code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, <code>1,771</code> cycles) completed closed-loop tactile-informed vessel grasp, dynamic obstacle evasion, and upright target placement.
+                All curated hardware clips and stills below record physical Dual A7–L6 runs executing <code>scripts/a7_pico_shield_bridge.py</code> over live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 taxel arrays. Both the RTX 5070 Ti workstation server (<code>4.3 ms</code> median solve, <code>24.3 ms</code> median RTT, <code>553</code> cycles) and the onboard 8 GB Jetson Orin NX server (<code>36.0 ms</code> median solve, <code>54.2 ms</code> median RTT, <code>1,771</code> cycles) completed closed-loop tactile-informed vessel grasp, dynamic obstacle evasion, and upright target placement.
               </p>
             </div>
 
@@ -845,9 +1516,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · RTX 5070 Ti Server</span>
+                  <span class="dx-sim-tag">Physical Hardware · RTX 5070 Ti Server (--mode task)</span>
                   <strong>Closed-Loop Tactile-Informed Vessel Relocation (RTX 5070 Ti, 4.3 ms Solve)</strong>
-                  Autonomous RGB-D and tactile-informed vessel grasp, 7-DoF reactive obstacle evasion during upright 16 cm transport, and target placement (<code>553</code> cycles, <code>4.3 ms</code> median solver time, <code>24.3 ms</code> median round-trip time).
+                  Autonomous RGB-D and tactile-informed vessel grasp (<code>att=['red_cup']</code>), 7-DoF reactive obstacle evasion during upright 16 cm transport, and target placement (<code>20261208_160425_task_right</code>: <code>553</code> cycles, <code>4.3 ms</code> median solver time, <code>24.3 ms</code> median round-trip time).
                 </figcaption>
               </figure>
 
@@ -860,9 +1531,41 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Onboard 8 GB Jetson Orin NX</span>
+                  <span class="dx-sim-tag">Physical Hardware · Onboard 8 GB Jetson Orin NX (--mode task, 001e3f0)</span>
                   <strong>Closed-Loop Tactile-Informed Vessel Relocation (8 GB Jetson Orin NX, 36.0 ms Solve)</strong>
-                  Autonomous RGB-D and tactile-informed vessel grasp, reactive evasion of a mid-transit box intruder during upright transport, and target placement (<code>1,771</code> cycles, <code>36.0 ms</code> median solver time, <code>54.2 ms</code> median RTT).
+                  Autonomous RGB-D and tactile-informed vessel grasp (<code>att=['red_cup']</code>), reactive evasion of a mid-transit box intruder during upright transport, and target placement (<code>20261208_164032_task_right</code>: <code>1,771</code> cycles, <code>36.0 ms</code> median solver time, <code>54.2 ms</code> median RTT).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="dx-vid-grid" style="margin-top: 1rem;">
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/a7_l6_hw_pico_teleop_live_ab_tilt_shield_on_vs_off.jpg?v=20261207g"
+                    aria-label="Physical Dual A7-L6 live hardware A/B tilt-shield toggle under PICO VR teleoperation comparing full task-wrench upright clamping against collision-only spill tilt">
+                    <source src="./static/media/a7_l6_hw_pico_teleop_live_ab_tilt_shield_on_vs_off.mp4?v=20261207g" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Physical Hardware · PICO VR (--mode pico)</span>
+                  <strong>Live Hardware A/B Mode Toggle: Upright Clamp vs. Collision-Only Spill</strong>
+                  During live PICO VR wrist twists (62.0 s take), <code>full_task_wrench</code> clamps the held red cup inside the $\le 18^\circ$ upright cone across the opening 40 s segment; hot-switching the live shield server to <code>collision_only</code> immediately allows a $\approx 50^\circ$ spill tilt.
+                </figcaption>
+              </figure>
+
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/a7_l6_hw_pico_teleop_table_cushion_glide.jpg?v=20261207g"
+                    aria-label="Physical Dual A7-L6 PICO VR teleoperation stopping unsafe downward commands above the tabletop while allowing horizontal motion">
+                    <source src="./static/media/a7_l6_hw_pico_teleop_table_cushion_glide.mp4?v=20261207g" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Physical Hardware · PICO VR (--mode pico)</span>
+                  <strong>Tabletop Collision Avoidance in VR Teleoperation</strong>
+                  Across a 34.0 s teleoperation take, the online safety filter stops unsafe downward VR hand commands above the calibrated registration board while allowing smooth horizontal motion without finger-to-board impact.
                 </figcaption>
               </figure>
             </div>
@@ -877,9 +1580,9 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Autonomous</span>
+                  <span class="dx-sim-tag">Physical Hardware · Autonomous (--mode task)</span>
                   <strong>Autonomous Obstacle Avoidance (Solid Primitive)</strong>
-                  Live ZED 2i stereo depth detects a dynamically introduced Sensed Obstacle (Solid Primitive), driving smooth 7-DoF outward arm evasion and autonomous return to guard posture once the workspace clears.
+                  Live ZED 2i stereo depth detects a dynamically introduced Sensed Obstacle (Solid Primitive) (9.8 s take), driving smooth 7-DoF outward arm evasion and autonomous return to guard posture once the workspace clears.
                 </figcaption>
               </figure>
 
@@ -892,7 +1595,7 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Autonomous</span>
+                  <span class="dx-sim-tag">Physical Hardware · Autonomous (--mode task)</span>
                   <strong>Autonomous Obstacle Avoidance (Human Hand)</strong>
                   Three consecutive Sensed Obstacle (Human Hand) intrusions into the active right A7–L6 workspace (18.5 s take) produce roughly 22 cm of 7-DoF outward evasion and smooth autonomous recovery between passes.
                 </figcaption>
@@ -900,6 +1603,20 @@
             </div>
 
             <div class="dx-vid-grid" style="margin-top: 1.15rem;">
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="./static/media/a7_l6_hw_tight_grasp_lift_and_upright_hold.jpg?v=20261208"
+                    aria-label="Physical Dual A7-L6 autonomous RGB-D red-cup grasp, compliant tactile-latched lift, and upright hold">
+                    <source src="./static/media/a7_l6_hw_tight_grasp_lift_and_upright_hold.mp4?v=20261208" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Physical Hardware · Autonomous (--mode task)</span>
+                  <strong>Autonomous RGB-D Cup Grasp, Qualified Lift &amp; Upright Hold</strong>
+                  RealSense D435i cup localization and compliant 0.68 s tactile-latched L6 closure execute a qualified lift and upright hold on the physical red cup (9.0 s tight cut from 30.0 s full run).
+                </figcaption>
+              </figure>
 
               <figure class="dx-vid-card">
                 <div class="dx-vid-media">
@@ -910,29 +1627,56 @@
                   </video>
                 </div>
                 <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Autonomous</span>
+                  <span class="dx-sim-tag">Physical Hardware · Autonomous (--mode task)</span>
                   <strong>Autonomous Visuo-Tactile Grasp-Acquisition Veto</strong>
-                  When the cup sits displaced outside the palm pocket (5.5 s take), the capture gate rejects the lift and safely reopens the L6 fingers instead of lifting empty air.
-                </figcaption>
-              </figure>
-
-              <figure class="dx-vid-card dx-vid-card--still">
-                <div class="dx-vid-media">
-                  <img class="zoomable" src="./static/media/stills/a7_l6_hw_reactive_hand_evasion_peak.png" loading="lazy"
-                      alt="Physical Dual A7-L6 arm retreating roughly 22 cm outward from a Sensed Obstacle (Human Hand) entering the active tabletop workspace">
-                </div>
-                <figcaption>
-                  <span class="dx-sim-tag">Physical Hardware · Autonomous</span>
-                  <strong>Dynamic Sensed Obstacle (Human Hand) Evasion:</strong> live ZED 2i stereo depth triggers roughly 22 cm of outward 7-DoF arm retreat away from an intruding Sensed Obstacle (Human Hand), returning cleanly once clear.
+                  When the cup sits displaced outside the palm pocket (5.5 s take), <code>evaluate_grasp_acquisition</code> vetoes lift admission and safely reopens the L6 fingers instead of lifting empty air.
                 </figcaption>
               </figure>
             </div>
 
+            <div class="dx-still-pair" role="group" aria-label="Physical Dual A7-L6 PICO VR live A/B tilt-shield comparison stills">
+              <p class="dx-still-pair-title">Physical Dual A7–L6 Live Hardware A/B Toggle · PICO VR Teleoperation (1920 &times; 1080)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/a7_l6_hw_pico_teleop_full_shield_upright_clamped.png" loading="lazy"
+                      alt="Physical Dual A7-L6 clamping the red cup upright within 18 degrees under PICO VR teleoperation with full task-wrench filtering enabled">
+                  </div>
+                  <figcaption><strong>(a) Full Task-Wrench Shield (<code>full_task_wrench</code>):</strong> geodesic $\mathrm{SO}(3)$ tilt projection and wrench certification clamp the physical red cup within the $\le 18^\circ$ upright cone under live operator wrist twists.</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/a7_l6_hw_pico_teleop_collision_only_spill_tilt.png" loading="lazy"
+                      alt="Physical Dual A7-L6 tilting the red cup to roughly 50 degrees immediately after hot-switching the live shield server to collision-only mode">
+                  </div>
+                  <figcaption><strong>(b) Collision-Only Mode (<code>collision_only</code>):</strong> hot-switching the live shield server off tilt and wrench constraints immediately allows a $\approx 50^\circ$ spill tilt under the same operator commands.</figcaption>
+                </figure>
+              </div>
+            </div>
 
+            <div class="dx-still-pair" role="group" aria-label="Physical Dual A7-L6 autonomous intrusion evasion and tactile qualification stills">
+              <p class="dx-still-pair-title">Physical Dual A7–L6 Autonomous Field Runs · Dynamic Evasion &amp; Upright Hold (1920 &times; 1080)</p>
+              <div class="dx-still-pair-grid">
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/a7_l6_hw_reactive_hand_evasion_peak.png" loading="lazy"
+                      alt="Physical Dual A7-L6 arm retreating roughly 22 cm outward from a Sensed Obstacle (Human Hand) entering the active tabletop workspace">
+                  </div>
+                  <figcaption><strong>(a) Dynamic Sensed Obstacle (Human Hand) Evasion (<code>--mode task</code>):</strong> live ZED 2i stereo depth triggers roughly 22 cm of outward 7-DoF arm retreat away from an intruding Sensed Obstacle (Human Hand), returning cleanly once clear.</figcaption>
+                </figure>
+                <figure class="dx-still-cell">
+                  <div class="dx-still-media">
+                    <img class="zoomable" src="./static/media/stills/a7_l6_hw_upright_cup_hold_under_box_intrusion.png" loading="lazy"
+                      alt="Physical Dual A7-L6 holding the red cup upright after autonomous RGB-D grasp while a Sensed Obstacle (Solid Primitive) approaches the workspace">
+                  </div>
+                  <figcaption><strong>(b) Autonomous RGB-D Upright Hold Under Sensed Obstacle (Solid Primitive) Intrusion (<code>--mode task</code>):</strong> compliant 0.68 s tactile-latched L6 closure lifts the red cup and maintains upright alignment while a Sensed Obstacle (Solid Primitive) intrudes.</figcaption>
+                </figure>
+              </div>
+            </div>
 
             <div class="table-container dx-results-wrap" tabindex="0">
               <table class="dx-results">
-                <caption>Table 5: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 workcell, and the 8 GB NVIDIA Jetson Orin NX (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in NVIDIA Isaac Lab.</caption>
+                <caption>Table 10: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 workcell, and the 8 GB NVIDIA Jetson Orin NX (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in NVIDIA Isaac Lab.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Workload</th>
@@ -943,22 +1687,28 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Dual A7–L6 Tactile-Informed Vessel Relocation</th>
+                    <th scope="row">Dual A7–L6 Tactile-Informed Vessel Relocation (<code>001e3f0</code>)</th>
                     <td class="dx-col-left">Physical A7–L6 + RTX 5070 Ti</td>
                     <td class="dx-ours">4.3 ms median solve · 24.3 ms median RTT (<code>553</code> cycles)</td>
-                    <td>grasp, evasion, upright placement</td>
+                    <td><code>att=['red_cup']</code> · grasp, evasion, upright placement</td>
                   </tr>
                   <tr>
-                    <th scope="row">Dual A7–L6 Tactile-Informed Vessel Relocation</th>
+                    <th scope="row">Dual A7–L6 Tactile-Informed Vessel Relocation (<code>001e3f0</code>)</th>
                     <td class="dx-col-left">Physical A7–L6 + 8 GB Orin NX</td>
                     <td class="dx-ours">36.0 ms median solve · 54.2 ms median RTT (<code>1,771</code> cycles)</td>
-                    <td>self-contained onboard completion</td>
+                    <td><code>att=['red_cup']</code> · self-contained onboard completion</td>
                   </tr>
                   <tr>
                     <th scope="row">RealSense D435i Depth Fusion (cuRobo Mapper)</th>
                     <td class="dx-col-left">8 GB Jetson Orin NX</td>
                     <td class="dx-ours">1.51–1.52 s fusion · 178.0–178.6 s planning</td>
                     <td>4,900–4,959 MB RAM · 10–11 verified grasps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Native Online Safety Filter (xArm7–LEAP)</th>
+                    <td class="dx-col-left">8 GB Jetson Orin NX</td>
+                    <td class="dx-ours">13.3 ms (75 Hz) collision · 110.7 ms (9–13 Hz) full</td>
+                    <td>$2.8\times$ full-filter speedup via CPU LP routing</td>
                   </tr>
                   <tr>
                     <th scope="row">Full 23-DoF Onboard Synthesis (<code>tomato_soup_can</code>)</th>
@@ -970,19 +1720,26 @@
                     <th scope="row">2,590 MotionBenchMaker + MPINets Problems</th>
                     <td class="dx-col-left">Orin NX vs. RTX 5070 Ti</td>
                     <td>75.5–80.2 ms (Orin) vs. 5.72–6.09 ms (desktop)</td>
-                    <td>Matched 2,583/2,590 (99.73%)</td>
+                    <td>Exact same 2,583/2,590 (99.73%) · 3.3 GB RAM</td>
                   </tr>
                   <tr>
                     <th scope="row">3,584 Batched Task-Wrench LPs (256 Grasps)</th>
                     <td class="dx-col-left">RTX 5090 / RTX 4070</td>
-                    <td class="dx-ours">1.80 s (<span class="dx-math-nowrap">$3.01\times$</span>) / 4.25 s (<span class="dx-math-nowrap">$1.41\times$</span> vs. HiGHS)</td>
-                    <td>558 MiB allocated VRAM · 62/62 decision match at <span class="dx-math-nowrap">$\mu=0.70$</span></td>
+                    <td class="dx-ours">1.80 s ($3.01\times$) / 4.25 s ($1.41\times$ vs. HiGHS)</td>
+                    <td>558 MiB allocated VRAM · 62/62 decision match</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Live VR Safety-Filter Streaming + FoundationPose</th>
+                    <td class="dx-col-left">Physical A7–L6 + RTX 4070</td>
+                    <td>235 consecutive steps · 15.3 ms (65 Hz) tracking</td>
+                    <td>Zero joint-limit faults under 4-stage filtering</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <figure class="dx-fig">
+            <div class="dx-fig-grid">
+              <figure class="dx-fig">
                 <div class="dx-fig-frame">
                   <img class="zoomable" src="./static/images/compute_scaling.png?v=20261210" loading="lazy"
                     alt="Compute scaling plots for batched task-wrench LPs and obstructed arm-motion queries across RTX 5090, RTX 4070, and 8 GB Jetson Orin NX">
@@ -991,8 +1748,18 @@
                   <strong>Desktop-to-Edge Compute Scaling.</strong> (a) Batched task-wrench LP wall time from 14 to 3,584 LPs vs. single-core HiGHS. (b) Obstructed xArm7–LEAP detour planning time per query from batch size 1 to 256.
                 </figcaption>
               </figure>
+              <figure class="dx-fig">
+                <div class="dx-fig-frame">
+                  <img class="zoomable" src="./static/images/shield_orin_vs_5070_latency.png" loading="lazy"
+                    alt="Edge-to-workstation online safety filter latency breakdown comparing 8 GB Jetson Orin NX and RTX 5070 Ti">
+                </div>
+                <figcaption>
+                  <strong>Edge-to-Workstation Safety Filter Latency.</strong> Native 8 GB Orin NX latency (75 Hz collision filter, 9–13 Hz full wrench filter) alongside RTX 5070 Ti fixed-base (96–119 Hz) and walking humanoid (26 Hz) rates.
+                </figcaption>
+              </figure>
+            </div>
 
-            <div class="dx-vid-grid dx-vid-grid--single">
+            <div class="dx-vid-grid">
               <figure class="dx-vid-card">
                 <div class="dx-vid-media">
                   <video class="zoomable" controls muted playsinline preload="metadata"
@@ -1005,6 +1772,20 @@
                   <span class="dx-sim-tag">Isaac Lab (PhysX)</span>
                   <strong>Transfer From Noisy Depth-Camera Pose Estimates</strong>
                   xArm7–LEAP planning and transferring YCB <code>apple</code> from two noisy depth views in NVIDIA Isaac Lab (75.0% nominal / 74.2% perturbed completion vs. 76.7% / 68.3% from ground-truth poses).
+                </figcaption>
+              </figure>
+              <figure class="dx-vid-card">
+                <div class="dx-vid-media">
+                  <video class="zoomable" controls muted playsinline preload="metadata"
+                    poster="../videos/dexreach_overview_poster.jpg?v=12fe905cae61"
+                    aria-label="DexReach overview: physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo.">
+                    <source src="../videos/dexreach_overview.mp4?v=1f0e3d091eab" type="video/mp4">
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="dx-sim-tag">Autonomous Hardware &amp; Simulation + VR Safety Filtering</span>
+                  <strong>Hardware-to-Edge &amp; Simulation Overview Video</strong>
+                  Physical Dual RealHand A7–L6 demonstrations show reactive object relocation on RTX 5070 Ti and Jetson Orin NX, grasp verification, and collision avoidance. VR teleoperation demonstrates orientation and collision safety filtering. NVIDIA Isaac Lab and MuJoCo demonstrations show multi-embodiment manipulation and shielded reinforcement learning.
                 </figcaption>
               </figure>
             </div>
@@ -1030,8 +1811,14 @@
   primaryClass = {cs.RO},
   url = {https://arxiv.org/abs/2612.17331}
 }
-</code></pre>
 
+@misc{enweremTaskWrenchSafetyFilter2026,
+  title  = {Task-Wrench-Aware Safety Filtering for Dexterous Bimanual Manipulation},
+  author = {Enwerem, Clinton and Baras, John S. and Belta, Calin},
+  year   = {2026},
+  note   = {Companion manuscript on online CBF-QP task-wrench safety filtering, cross-embodiment ablations, and Dual A7-L6 execution},
+  url    = {https://clintonenwerem.com/dexreach/}
+}</code></pre>
           </div>
         </section>
 
