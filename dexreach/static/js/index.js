@@ -500,7 +500,7 @@
     groupedBars(p, {
       label_: "Completed transfers on the 177-object benchmark for decoupled selection, static capacity ranking, and DexReach on four assemblies.",
       groups: M.assemblies, label: "all",
-      subs: M.vsDecoupled.map(function (v) { return "+" + v[0].toFixed(1) + " pts"; }),
+      subs: M.vsDecoupled.map(function (v) { return v[0].toFixed(1) + "%"; }),
       y: { max: 62, ticks: [0, 15, 30, 45, 60], unit: "%" },
       series: [
         { name: "Decoupled floating-hand", cls: "s-a", values: pcts(M.decoupled, M.n), detail: counts(M.decoupled, M.n) },
@@ -596,7 +596,7 @@
   };
   defs.clearance = function (p) {
     groupedBars(p, {
-      label_: "Minimum signed vessel clearance in millimetres for three filter modes on four embodiments.",
+      label_: "Minimum signed vessel clearance in millimeters for three filter modes on four embodiments.",
       groups: shieldGroups, label: "ours", height: 220,
       y: { min: -70, max: 45, ticks: [-60, -30, 0, 30], decimals: 2, labelDecimals: 1, },
       series: shieldSeries("object")
