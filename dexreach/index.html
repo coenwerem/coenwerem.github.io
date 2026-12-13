@@ -24,7 +24,7 @@
   <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}t=t||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark-mode":"light-mode");document.documentElement.classList.add(t);})();</script>
   <link rel="preload" href="../fonts/computer-modern/cmunss.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../fonts/computer-modern/cmunsx.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./static/css/index.css?v=20261212e">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261213b">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] },
@@ -33,7 +33,7 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <script defer src="./static/js/data.js?v=20261212e"></script>
-  <script defer src="./static/js/index.js?v=20261213a"></script>
+  <script defer src="./static/js/index.js?v=20261213b"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -151,80 +151,72 @@
     <section class="sec" id="capabilities-collage" aria-label="Capability showcase">
       <div class="player" data-player>
         <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation onboard an 8 GB Jetson Orin NX">
-              <source src="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=20261212e" type="video/mp4">
-            </video>
-          </div>
-          <figcaption><b>Hardware Relocation</b> <span class="sim sim--hw">Physical hardware · 8 GB Jetson Orin NX</span> Physical Dual A7–L6 grasps a cup, evades a box introduced mid-transit, and places the cup upright, with the safety filter running onboard.</figcaption>
-        </figure>
-        <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-matched-panel-v2.jpg?v=20261212e" aria-label="177-object matched transfers across Franka-Ability, Franka-LEAP, xArm7-LEAP, and A7-L6 simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-matched-panel-v2.jpg?v=20261212e" aria-label="177-object matched transfers across Franka-Ability, Franka-LEAP, xArm7-LEAP, and A7-L6 simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-matched-panel-v2.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Object Relocation</b> <span class="sim">Isaac Lab (PhysX)</span> Matched transfers from the 177-object benchmark on Franka–Ability, Franka–LEAP, xArm7–LEAP, and A7–L6.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/camp-constrained-tasks.jpg?v=20261212e" aria-label="Coupled arm-hand motion planning with free hand shape on UR10e-Shadow verified in MuJoCo and rendered in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/camp-constrained-tasks.jpg?v=20261212e" aria-label="Coupled arm-hand motion planning with free hand shape on UR10e-Shadow verified in MuJoCo and rendered in NVIDIA Isaac Lab">
               <source src="./static/media/camp-constrained-tasks.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Constrained Motion</b> <span class="sim">MuJoCo-verified · Isaac Lab render</span> Coupled arm–hand motion planning with free hand shape on UR10e–Shadow.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-robotwin-dual-shoes.jpg?v=20261212e" aria-label="Dual Franka-Ability completing RoboTwin 2.0 Place Dual Shoes simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-robotwin-dual-shoes.jpg?v=20261212e" aria-label="Dual Franka-Ability completing RoboTwin 2.0 Place Dual Shoes simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-robotwin-dual-shoes.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Bimanual Placement</b> <span class="sim">Isaac Lab (PhysX)</span> Dual Franka–Ability completing RoboTwin 2.0 Place Dual Shoes.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-dex3-loaded-hold.jpg?v=20261212e" aria-label="Unitree G1-Dex3 17-DoF coupled upper-body loaded hold simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-dex3-loaded-hold.jpg?v=20261212e" aria-label="Unitree G1-Dex3 17-DoF coupled upper-body loaded hold simulated in NVIDIA Isaac Lab">
               <source src="./static/media/g1-dex3-loaded-hold.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Humanoid Loaded Hold</b> <span class="sim">Isaac Lab (PhysX)</span> Unitree G1–Dex3 sustaining a load ramp with the coupled 17-DoF upper-body chain.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s3-dynamic-intruder.jpg?v=20261212e" aria-label="Dual A7-L6 closed-loop 240 Hz Isaac Lab PhysX online safety filter under a dynamic intruder and an adversarial 45-degree wrist roll">
+          <div class="stage stage--video" style="--vw:1920;--vh:1076">
+            <video width="1920" height="1076" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s3-dynamic-intruder.jpg?v=20261212e" aria-label="Dual A7-L6 closed-loop 240 Hz Isaac Lab PhysX online safety filter under a dynamic intruder and an adversarial 45-degree wrist roll">
               <source src="./static/media/a7-scenario-s3-dynamic-intruder.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Online Safety Filter</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Dual A7–L6 transport under a dynamic intruder and an adversarial 45° wrist roll.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1076">
+            <video width="1920" height="1076" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
               <source src="./static/media/a7-bimanual-pour.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Bimanual Pouring</b> <span class="sim">Isaac Lab (PhysX)</span> Dual A7–L6 cup presentation and pouring with a collision-certified whole-body schedule.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-key-insertion-isaac.jpg?v=20261212e" aria-label="Dual A7-L6 contact-rich bimanual key insertion simulated in MuJoCo and rendered in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-key-insertion-isaac.jpg?v=20261212e" aria-label="Dual A7-L6 contact-rich bimanual key insertion simulated in MuJoCo and rendered in NVIDIA Isaac Lab">
               <source src="./static/media/a7-key-insertion-web.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Bimanual Assembly</b> <span class="sim">MuJoCo · Isaac Lab render</span> Dual A7–L6 contact-rich key insertion with housing stabilization.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-allegro-cube-turn.jpg?v=20261212e" aria-label="Kinova Gen3-Allegro 180-degree cube reorientation simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-allegro-cube-turn.jpg?v=20261212e" aria-label="Kinova Gen3-Allegro 180-degree cube reorientation simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-kinova-allegro-cube-turn.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Cube Reorientation</b> <span class="sim">Isaac Lab (PhysX)</span> Kinova Gen3–Allegro 180° cube reorientation.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-locomanipulation.jpg?v=20261212e" aria-label="Floating-base Unitree G1-Dex3 shielded reinforcement learning locomanipulation simulated in 200 Hz NVIDIA Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:892">
+            <video width="1920" height="892" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-locomanipulation.jpg?v=20261212e" aria-label="Floating-base Unitree G1-Dex3 shielded reinforcement learning locomanipulation simulated in 200 Hz NVIDIA Isaac Lab PhysX">
               <source src="./static/media/rl-g1-locomanipulation.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Unshielded PPO</span><span class="ab ab--r ab--ours">DexReach shield</span>
@@ -232,8 +224,8 @@
           <figcaption><b>Shielded Humanoid RL</b> <span class="sim">Isaac Lab (200 Hz PhysX)</span> Floating-base Unitree G1–Dex3 walk–grasp–transport under a dynamic obstacle.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-dual-franka-beam.jpg?v=20261212e" aria-label="Cooperative dual Franka-Ability shared-beam shielded reinforcement learning simulated in 240 Hz NVIDIA Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:762">
+            <video width="1920" height="762" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-dual-franka-beam.jpg?v=20261212e" aria-label="Cooperative dual Franka-Ability shared-beam shielded reinforcement learning simulated in 240 Hz NVIDIA Isaac Lab PhysX">
               <source src="./static/media/rl-dual-franka-beam.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Unshielded PPO</span><span class="ab ab--r ab--ours">DexReach shield</span>
@@ -241,8 +233,8 @@
           <figcaption><b>Cooperative Bimanual RL</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Dual Franka–Ability shared-beam transport over a sweeping barrier.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-xarm7-leap-relocation.jpg?v=20261212e" aria-label="Hardware-calibrated xArm7-LEAP sim-to-real shielded reinforcement learning simulated in 240 Hz NVIDIA Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:790">
+            <video width="1920" height="790" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-xarm7-leap-relocation.jpg?v=20261212e" aria-label="Hardware-calibrated xArm7-LEAP sim-to-real shielded reinforcement learning simulated in 240 Hz NVIDIA Isaac Lab PhysX">
               <source src="./static/media/rl-xarm7-leap-relocation.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Unshielded PPO</span><span class="ab ab--r ab--ours">DexReach shield</span>
@@ -250,16 +242,31 @@
           <figcaption><b>Calibrated Sim-to-Real RL</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Hardware-calibrated 23-DoF xArm7–LEAP vessel relocation.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/xarm7-leap-isaac.jpg?v=20261212e" aria-label="23-DoF xArm7-LEAP YCB grasp-and-place transfers simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:2050;--vh:960">
+            <video width="2050" height="960" data-auto muted loop playsinline controls preload="none" poster="./static/media/xarm7-leap-isaac.jpg?v=20261212e" aria-label="23-DoF xArm7-LEAP YCB grasp-and-place transfers simulated in NVIDIA Isaac Lab">
               <source src="./static/media/xarm7-leap-isaac.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>xArm7–LEAP Object Relocation</b> <span class="sim">Isaac Lab (PhysX)</span> 23-DoF xArm7–LEAP YCB grasp-and-place transfers.</figcaption>
         </figure>
+        <figure class="clip">
+          <div class="stage stage--video" style="--vw:1100;--vh:960">
+            <video width="1100" height="960" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation on the RTX 5070 Ti online safety-filter server under live obstacle intrusion">
+              <source src="./static/media/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=20261212e" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><b>Hardware Relocation</b> <span class="sim sim--hw">Physical hardware · RTX 5070 Ti</span> Physical Dual A7–L6 grasps a cup, evades a dynamic obstacle mid-transit, and places the cup upright under RTX 5070 Ti safety filtering (4.3 ms median solve, 24.3 ms RTT).</figcaption>
+        </figure>
+        <figure class="clip">
+          <div class="stage stage--video" style="--vw:1100;--vh:1078">
+            <video width="1100" height="1078" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation onboard an 8 GB Jetson Orin NX">
+              <source src="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=20261212e" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><b>Hardware Relocation</b> <span class="sim sim--hw">Physical hardware · 8 GB Jetson Orin NX</span> Physical Dual A7–L6 grasps a cup, evades a box introduced mid-transit, and places the cup upright, with the safety filter running onboard (36.0 ms median solve, 54.2 ms RTT).</figcaption>
+        </figure>
         <div class="thumbs" role="tablist" aria-label="Capability clips">
-          <button class="thumb" type="button" role="tab" aria-selected="true"><img src="./static/images/thumb-hw-orin.jpg?v=20261212e" alt="" loading="lazy"><span>Hardware, Orin NX</span></button>
-          <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-matched.jpg?v=20261212e" alt="" loading="lazy"><span>Object Relocation</span></button>
+          <button class="thumb" type="button" role="tab" aria-selected="true"><img src="./static/images/thumb-matched.jpg?v=20261212e" alt="" loading="lazy"><span>Object Relocation</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-camp.jpg?v=20261212e" alt="" loading="lazy"><span>Constrained Motion</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-shoes.jpg?v=20261212e" alt="" loading="lazy"><span>Bimanual Placement</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-g1-hold.jpg?v=20261212e" alt="" loading="lazy"><span>Humanoid Hold</span></button>
@@ -271,6 +278,8 @@
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-beam.jpg?v=20261212e" alt="" loading="lazy"><span>Bimanual RL</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-xarm.jpg?v=20261212e" alt="" loading="lazy"><span>Sim-to-Real RL</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-xarm-leap.jpg?v=20261212e" alt="" loading="lazy"><span>xArm7–LEAP</span></button>
+          <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-hw-5070.jpg?v=20261212e" alt="" loading="lazy"><span>Hardware, RTX 5070 Ti</span></button>
+          <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-hw-orin.jpg?v=20261212e" alt="" loading="lazy"><span>Hardware, Orin NX</span></button>
         </div>
       </div>
     </section>
@@ -347,7 +356,7 @@
           <div class="more-body">
 <p> <strong>Task-Driven Whole-Body Grasp Synthesis:</strong> Throughout DexReach, whole-body grasp synthesis certifies end-effector contacts across the full articulated chain (waist, arm, and hand), coupling kinematic reachability, full-chain contact Jacobians, gravity torques, joint and fingertip effort limits, bounded receptacle/waypoint constraints, and whole-body obstacle clearance. Offline grasp and contact-aware motion generation assume a fixed base; the four-stage online safety filter and shielded RL loop admit floating-base accelerations that couple directly into vessel tilt and task-wrench feasibility. </p>
 <p> <strong>Core Preprint vs. Companion Safety Study &amp; Software Extensions:</strong> The primary <em>DexReach</em> manuscript covers Stages 1–3 offline synthesis, the $O(Tn_b^3)$ paired-knot contact-aware motion solver, the 177-object and six-baseline benchmarks, desktop-to-Orin compute scaling, and physical 26-DoF Dual A7–L6 depth reconstruction, visuotactile gating, and obstacle-evading vessel relocation (<a href="#architecture">Architecture</a>, <a href="#benchmarks">Benchmarks</a>, <a href="#hardware-edge">Hardware &amp; Edge</a>). The companion safety-filtering study (<a href="#safety-filter">Online Safety Filtering</a>) details cross-embodiment and walking-humanoid CLF–CBF ablations, holding vessel tilt, obstacle clearance, and wrench feasibility within bounds across three fixed-base arms at 96–119 Hz and clamping dynamic <a href="https://github.com/NVIDIA-Omniverse/PhysX" target="_blank" rel="noopener">PhysX</a> tilt on Unitree G1–Dex3 to 16.3&deg; (vs. 37.8&deg; collision-only spill, 49 Hz median solve), together with PICO VR shared-autonomy teleoperation. <a href="#shielded-rl">Shielded Reinforcement Learning</a> documents the vectorized GPU RL interfaces shipped in the <code>dexreach</code> software suite, where pairing certified reset banks with <code>VectorizedDexPBT</code> and <code>BatchedActionShield</code> raised safe goal delivery from 0.0% under unshielded PPO to 68.8% on floating-base Unitree G1–Dex3 locomanipulation, 62.5% on 36-DoF cooperative dual Franka–Ability transport, and 100.0% on hardware-calibrated 23-DoF xArm7–LEAP. </p>
-<p> <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks, external baseline comparisons, and shielded RL training ablations were executed in physics simulation (NVIDIA Isaac Lab, NVIDIA Newton, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 workcell validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, PICO VR teleoperation safety filtering, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an RTX 5070 Ti workstation GPU (553 cycles, 4.3 ms median solve, 24.3 ms median RTT) and an onboard 8 GB Jetson Orin NX module (1,771 cycles, 36.0 ms median solve, 54.2 ms median RTT, trading avoidance speed for self-contained onboard execution). </p>
+<p> <strong>Simulation vs. Physical Hardware:</strong> Multi-object statistical transfer benchmarks, external baseline comparisons, and shielded RL training ablations were executed in physics simulation (NVIDIA Isaac Lab, NVIDIA Newton, or MuJoCo, attributed explicitly per table and video). Physical-hardware trials on the 26-DoF Dual RealHand A7–L6 manipulation platform validate RealSense D435i depth reconstruction, tactile-informed grasp gating and displaced-object lift rejection, PICO VR teleoperation safety filtering, dynamic obstacle evasion, and closed-loop upright vessel relocation across both an RTX 5070 Ti workstation GPU (553 cycles, 4.3 ms median solve, 24.3 ms median RTT) and an onboard 8 GB Jetson Orin NX module (1,771 cycles, 36.0 ms median solve, 54.2 ms median RTT, trading avoidance speed for self-contained onboard execution). </p>
           </div>
         </details>
       </div>
@@ -371,7 +380,7 @@
         <div class="arch-grid">
           <div class="arch-in"><b>Task Wrenches and Effort Bounds</b>Demand set $\mathcal{W}_T$, tilt $\theta_{\max}$, $(\tau_{\max}, f_{\mathrm{cap}})$</div>
           <div class="arch-in"><b>Task Waypoints and Receptacle Goals</b>Start $X_{WO}(0)$, path $X^{\mathrm{ref}}_{WO}(t)$, goal $\mathcal{O}_{\mathrm{goal}}$</div>
-          <div class="arch-in"><b>Contact Schedule and Live Sensing</b>Mode schedule $\sigma(t)$, RGB-D/stereo $\mathcal{O}_t$, taxels $T_f$</div>
+          <div class="arch-in"><b>Contact Schedule and Live Sensing</b>Mode schedule $\sigma(t)$, RGB-D/stereo $\mathcal{O}_t$, tactile arrays $T_f$</div>
 
           <article class="arch-stage">
             <header><span class="arch-tag">Stage 1</span><h3>GPU Posture-Coupled Certification</h3></header>
@@ -403,7 +412,7 @@
           <header><span>Shared GPU kinematics, SDF, and wrench-LP primitives</span><span>Online safety filter · RTX GPU and 8 GB Orin NX</span></header>
           <div class="arch-grid">
             <div class="arch-box"><b>Batched GPU Kinematics and SDFs</b>Contact Jacobians $J_i(q)$, gravity $\tau_g(q)$, swept collision spheres, and link hulls</div>
-            <div class="arch-box"><b>Visuotactile Acquisition Gate</b>Post-closure RGB-D capture $d_{xy}\le\delta_{xy}$ and opposing fingertip taxel thresholds</div>
+            <div class="arch-box"><b>Visuotactile Acquisition Gate</b>Post-closure RGB-D capture $d_{xy}\le\delta_{xy}$ and opposing fingertip tactile thresholds</div>
             <div class="arch-box"><b>Online Tilt, Barrier, and Wrench Filter</b>Geodesic $\mathrm{SO}(3)$ cone, null-space CLF–CBF, and 7-vertex wrench LP ($\lambda\ge 1$)</div>
           </div>
         </div>
@@ -541,24 +550,24 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-matched-panel-v2.jpg?v=20261212e" aria-label="177-object matched transfers across Franka-Ability, Franka-LEAP, xArm7-LEAP, and A7-L6 simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-matched-panel-v2.jpg?v=20261212e" aria-label="177-object matched transfers across Franka-Ability, Franka-LEAP, xArm7-LEAP, and A7-L6 simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-matched-panel-v2.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Matched Transfers</b> <span class="sim">Isaac Lab (PhysX)</span> Completed transfers from the 177-object benchmark on Franka–Ability, Franka–LEAP, xArm7–LEAP, and the A7–L6 left arm.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/xarm7-leap-isaac.jpg?v=20261212e" aria-label="xArm7-LEAP grasp-and-place transfers with tomato_soup_can, sugar_box, and mustard_bottle simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:2050;--vh:960">
+            <video width="2050" height="960" data-auto muted loop playsinline controls preload="none" poster="./static/media/xarm7-leap-isaac.jpg?v=20261212e" aria-label="xArm7-LEAP grasp-and-place transfers with tomato_soup_can, sugar_box, and mustard_bottle simulated in NVIDIA Isaac Lab">
               <source src="./static/media/xarm7-leap-isaac.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>xArm7–LEAP End-to-End Transfers</b> <span class="sim">Isaac Lab (PhysX)</span> Full grasp acquisition, transport, placement, release, and withdrawal sequences with YCB <code>tomato_soup_can</code>, <code>sugar_box</code>, and <code>mustard_bottle</code>.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/franka-ability-reorientation.jpg?v=20261212e" aria-label="Franka-Ability mid-transport reorientation with 45-degree yaw and 30-degree tilt on EGAD_B1 simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/franka-ability-reorientation.jpg?v=20261212e" aria-label="Franka-Ability mid-transport reorientation with 45-degree yaw and 30-degree tilt on EGAD_B1 simulated in NVIDIA Isaac Lab">
               <source src="./static/media/franka-ability-reorientation.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -769,16 +778,16 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-ur10e-transfers.jpg?v=20261212e" aria-label="DexReach transfers on Kinova Gen3-Allegro with EGAD_A0 and UR10e-Shadow with apple simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-ur10e-transfers.jpg?v=20261212e" aria-label="DexReach transfers on Kinova Gen3-Allegro with EGAD_A0 and UR10e-Shadow with apple simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-kinova-ur10e-transfers.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Kinova Gen3–Allegro and UR10e–Shadow Transfers</b> <span class="sim">Isaac Lab (PhysX)</span> First-ranked DexReach transfers completing through withdrawal on <code>EGAD_A0</code> (Kinova–Allegro) and YCB <code>apple</code> (UR10e–Shadow), where source-ranked BODex lacked a feasible grasp-acquisition trajectory.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-allegro-cube-turn.jpg?v=20261212e" aria-label="Kinova Gen3-Allegro completing a 180-degree cube turn simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-kinova-allegro-cube-turn.jpg?v=20261212e" aria-label="Kinova Gen3-Allegro completing a 180-degree cube turn simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-kinova-allegro-cube-turn.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -810,8 +819,8 @@
         </figure>
         <div class="player">
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/camp-constrained-tasks.jpg?v=20261212e" aria-label="Coupled arm-hand motion planning with free hand shape on UR10e-Shadow verified in MuJoCo and rendered in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/camp-constrained-tasks.jpg?v=20261212e" aria-label="Coupled arm-hand motion planning with free hand shape on UR10e-Shadow verified in MuJoCo and rendered in NVIDIA Isaac Lab">
               <source src="./static/media/camp-constrained-tasks.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -917,40 +926,40 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-robotwin-dual-shoes.jpg?v=20261212e" aria-label="Dual Franka-Ability completing RoboTwin 2.0 Place Dual Shoes simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dexreach-robotwin-dual-shoes.jpg?v=20261212e" aria-label="Dual Franka-Ability completing RoboTwin 2.0 Place Dual Shoes simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dexreach-robotwin-dual-shoes.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>RoboTwin 2.0 Place Dual Shoes</b> <span class="sim">Isaac Lab (PhysX)</span> Dual Franka–Ability placing both shoes with goal-pose filtering and serial scheduling (70/100 episodes under RoboTwin's ported success check).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dual-franka-ability-schedules.jpg?v=20261212e" aria-label="Serial versus concurrent dual-object schedules on dual Franka-Ability simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dual-franka-ability-schedules.jpg?v=20261212e" aria-label="Serial versus concurrent dual-object schedules on dual Franka-Ability simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dual-franka-ability-schedules.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Serial and Concurrent Schedules</b> <span class="sim">Isaac Lab (PhysX)</span> Dual Franka–Ability transferring YCB <code>apple</code> and <code>sugar_box</code>: concurrent timing trims median cycle time by 47% (12.17 s to 6.45 s).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/dual-franka-ability-shared-object.jpg?v=20261212e" aria-label="Dual Franka-Ability coordinating two hands to transport a shared elongated box simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/dual-franka-ability-shared-object.jpg?v=20261212e" aria-label="Dual Franka-Ability coordinating two hands to transport a shared elongated box simulated in NVIDIA Isaac Lab">
               <source src="./static/media/dual-franka-ability-shared-object.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Shared-Object Dual-Hand Transport</b> <span class="sim">Isaac Lab (PhysX)</span> Coordinated dual-hand lifting and placement of elongated boxes and YCB containers (36/72 attempts, 3.0 mm median error).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-key-insertion-isaac.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual key insertion with housing stabilization under noisy depth feedback simulated in MuJoCo and rendered in Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-key-insertion-isaac.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual key insertion with housing stabilization under noisy depth feedback simulated in MuJoCo and rendered in Isaac Lab">
               <source src="./static/media/a7-key-insertion-web.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Bimanual Key Insertion (18/18)</b> <span class="sim">MuJoCo · Isaac Lab render</span> Dual A7–L6 left-hand housing stabilization and right-hand key insertion under a 3 N lateral load and noisy depth feedback.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1076">
+            <video width="1920" height="1076" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261212e" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
               <source src="./static/media/a7-bimanual-pour.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -967,7 +976,7 @@
         <div class="wrap">
           <h4>Scheduling and Shared-Object Transport</h4>
           <p>
-            On <strong>RoboTwin 2.0 Place Dual Shoes</strong> mapped to dual Franka–Ability in NVIDIA Isaac Lab, goal-pose filtering and serial scheduling completed <strong>70/100</strong> episodes under RoboTwin's line-for-line ported success check (median errors 8.0 mm and 5.6°; task-difficulty reference: RoboTwin scripted expert 68/100 in SAPIEN). On 72 dual Franka–Ability object pairs in Isaac Lab, concurrent scheduling matched serial completion (39/72 pairs) while cutting median cycle time from 12.17 s to 6.45 s (47% reduction). On 72 dual-hand shared-object attempts (boxes and edge-standing YCB <code>bleach_cleanser</code>, <code>sugar_box</code>, and <code>cracker_box</code>), coordinated dual-hand transport completed 36/72 attempts with 3.0 mm median error, whereas opening the right hand dropped completion to 6/41.
+            On <strong>RoboTwin 2.0 Place Dual Shoes</strong> mapped to dual Franka–Ability in NVIDIA Isaac Lab, goal-pose filtering and serial scheduling completed <strong>70/100</strong> episodes under RoboTwin's line-for-line ported success check (median errors 8.0 mm and 5.6°; task-difficulty reference: RoboTwin scripted expert 68/100 in SAPIEN). On 72 dual Franka–Ability object pairs in Isaac Lab, concurrent scheduling matched serial completion (39/72 pairs) while reducing median cycle time from 12.17 s to 6.45 s (47% reduction). On 72 dual-hand shared-object attempts (boxes and edge-standing YCB <code>bleach_cleanser</code>, <code>sugar_box</code>, and <code>cracker_box</code>), coordinated dual-hand transport completed 36/72 attempts with 3.0 mm median error, whereas opening the right hand dropped completion to 6/41.
           </p>
           <h4>Force-Aware Execution</h4>
           <p>
@@ -1201,8 +1210,8 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-filter-comparison.jpg?v=20261212e" aria-label="Unitree G1-Dex3 closed-loop 240 Hz Isaac Lab PhysX comparison of collision-only filtering and the full DexReach task-wrench safety filter">
+          <div class="stage stage--video" style="--vw:1920;--vh:892">
+            <video width="1920" height="892" data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-filter-comparison.jpg?v=20261212e" aria-label="Unitree G1-Dex3 closed-loop 240 Hz Isaac Lab PhysX comparison of collision-only filtering and the full DexReach task-wrench safety filter">
               <source src="./static/media/g1-filter-comparison.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Collision-only</span><span class="ab ab--r ab--ours">Full DexReach filter</span>
@@ -1210,8 +1219,8 @@
           <figcaption><b>Closed-Loop 240 Hz PhysX Safety Filter on Unitree G1–Dex3</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Matched dynamic trials under CMP-natural inward pronation disturbance tilt ($\mathbf{u}_{\mathrm{CMP}}=[-1,0,0]$, CMP cost 0.285 vs. 0.348 for $[1,0,0]$). Both modes evade the intruding obstacle (0.0 N impact, 102/102 admitted steps). Collision-only filtering spills the vessel to 37.8&deg; (28 modified steps); full task-wrench filtering holds it upright at 16.3&deg; peak tilt (94 modified steps, 2.00 mm max slip, 20.5 ms / 49 Hz median solve).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-dex3-loaded-hold.jpg?v=20261212e" aria-label="Unitree G1-Dex3 waist-arm-hand loaded hold sustaining a 6x downward load ramp on tomato_soup_can simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/g1-dex3-loaded-hold.jpg?v=20261212e" aria-label="Unitree G1-Dex3 waist-arm-hand loaded hold sustaining a 6x downward load ramp on tomato_soup_can simulated in NVIDIA Isaac Lab">
               <source src="./static/media/g1-dex3-loaded-hold.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -1250,16 +1259,16 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s1-clutter.jpg?v=20261212e" aria-label="Scenario S1: nominal cluttered vessel relocation on Dual A7-L6 in 240 Hz Isaac Lab PhysX with three complementary sensor roles">
+          <div class="stage stage--video" style="--vw:1920;--vh:1076">
+            <video width="1920" height="1076" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s1-clutter.jpg?v=20261212e" aria-label="Scenario S1: nominal cluttered vessel relocation on Dual A7-L6 in 240 Hz Isaac Lab PhysX with three complementary sensor roles">
               <source src="./static/media/a7-scenario-s1-clutter.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>S1: Nominal Cluttered Grasp-and-Place with Three Sensor Roles</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Full CLF–CBF filter on the calibrated right A7–L6 arm with tabletop clutter (25.8 mm min. clearance) and a standing perimeter column (0 LiDAR tabletop rays vs. 16 advisory rays): 131.4 mm lift rise, 36.2 mm placement XY error, 0.02° final tilt, 0.000 rad post-solve clip.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s2-forearm-intruder.jpg?v=20261212e" aria-label="Scenarios S2a and S2b: side-by-side forearm intruder reach comparison in 240 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:830">
+            <video width="1920" height="830" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s2-forearm-intruder.jpg?v=20261212e" aria-label="Scenarios S2a and S2b: side-by-side forearm intruder reach comparison in 240 Hz Isaac Lab PhysX">
               <source src="./static/media/a7-scenario-s2-forearm-intruder.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Joint-space CBF + clipping</span><span class="ab ab--r ab--ours">Task-space CLF–CBF</span>
@@ -1267,16 +1276,16 @@
           <figcaption><b>S2a vs. S2b: Forearm Intruder During Reach</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Uncoupled joint-space CBF evasion with post-solve clipping (0.045 rad) couples into 35.95 mm approach drift and tips the tapered cup to 83.54° (left). Coupled task-space CLF–CBF absorbs evasion in $\ker(J_{\mathrm{task}})$ and gates closure via $\rho_{\mathrm{phase}}$ (7.9 mm clearance, 133.1 mm rise, 0.00° final tilt, right).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s3-dynamic-intruder.jpg?v=20261212e" aria-label="Scenario S3: loaded transit under a dynamic ZED intruder and an adversarial 45-degree wrist roll in 240 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:1076">
+            <video width="1920" height="1076" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s3-dynamic-intruder.jpg?v=20261212e" aria-label="Scenario S3: loaded transit under a dynamic ZED intruder and an adversarial 45-degree wrist roll in 240 Hz Isaac Lab PhysX">
               <source src="./static/media/a7-scenario-s3-dynamic-intruder.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>S3: Dynamic Intruder and Adversarial 45° Roll During Transit</b> <span class="sim">Isaac Lab (240 Hz PhysX)</span> Stage 1 tilt projection, Stage 2 moving-obstacle $\dot{h}$ feedforward, and Stage 3 wrench LP maintain 14.9 mm dynamic-sphere clearance and deliver upright (130.0 mm rise, 41.3 mm XY error, 0.01° final tilt, 0.000 rad post-solve clip).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s4-displaced-cup.jpg?v=20261212e" aria-label="Scenarios S4a and S4b: side-by-side 8.5 cm displaced cup tactile rejection and re-acquisition comparison in 240 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:830">
+            <video width="1920" height="830" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-scenario-s4-displaced-cup.jpg?v=20261212e" aria-label="Scenarios S4a and S4b: side-by-side 8.5 cm displaced cup tactile rejection and re-acquisition comparison in 240 Hz Isaac Lab PhysX">
               <source src="./static/media/a7-scenario-s4-displaced-cup.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Unverified attachment</span><span class="ab ab--r ab--ours">Tactile + RGB-D qualification</span>
@@ -1472,8 +1481,8 @@
           </div>
           <div class="player">
             <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-locomanipulation.jpg?v=20261212e" aria-label="Floating-base Unitree G1-Dex3 walk-grasp-transport comparison of unshielded certified-bank PPO and DexReach VectorizedDexPBT with online shield in 200 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:892">
+            <video width="1920" height="892" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-locomanipulation.jpg?v=20261212e" aria-label="Floating-base Unitree G1-Dex3 walk-grasp-transport comparison of unshielded certified-bank PPO and DexReach VectorizedDexPBT with online shield in 200 Hz Isaac Lab PhysX">
               <source src="./static/media/rl-g1-locomanipulation.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Certified bank + PPO, unshielded</span><span class="ab ab--r ab--ours">Bank + DexPBT + online shield</span>
@@ -1560,13 +1569,13 @@
               Dual-arm object transport forms a closed kinematic chain whose relative hand spacing must stay locked while both arms clear obstacles. We evaluated 36-DoF mimic-coupled dual Franka–Ability arms lifting a 0.40 kg, 36 cm shared beam from a four-pair certified grasp bank over a sweeping red barrier in 240 Hz Isaac Lab PhysX (16 environments, 16 updates, 32-step horizon). Tabula rasa bimanual PPO coordinated 0.0% lifts.
             </p>
             <p>
-              Initializing from the certified pair bank lifted 81.3% (13/16) of beams, yet unshielded exploration stretched the grasp baseline by 52.3 mm (100.0% desynchronization), generated 5.54 N mean peak internal force, struck the barrier in 87.5% (14/16) of environments, and delivered 0.0% safely. Pairing <code>VectorizedDexPBT</code> (four policies, four exploit events) with closed-chain $\mathrm{SE}(3)$ shielding (93.3% shield-modified steps, 90.81 s wall time) lifted 87.5% (14/16) and delivered 62.5% (10/16) safely, cutting baseline error to 3.98 mm (0.0% desynchronization), internal force to 3.08 N, and barrier collisions to 18.8% (3/16); residual beam-tilt violations and barrier contacts (18.8% each) separate 75.0% raw reach from 62.5% safe delivery.
+              Initializing from the certified pair bank lifted 81.3% (13/16) of beams, yet unshielded exploration stretched the grasp baseline by 52.3 mm (100.0% desynchronization), generated 5.54 N mean peak internal force, struck the barrier in 87.5% (14/16) of environments, and delivered 0.0% safely. Pairing <code>VectorizedDexPBT</code> (four policies, four exploit events) with closed-chain $\mathrm{SE}(3)$ shielding (93.3% shield-modified steps, 90.81 s wall time) lifted 87.5% (14/16) and delivered 62.5% (10/16) safely, reducing baseline error to 3.98 mm (0.0% desynchronization), internal force to 3.08 N, and barrier collisions to 18.8% (3/16); residual beam-tilt violations and barrier contacts (18.8% each) separate 75.0% raw reach from 62.5% safe delivery.
             </p>
           </div>
           <div class="player">
             <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-dual-franka-beam.jpg?v=20261212e" aria-label="Cooperative dual Franka-Ability shared-beam transport comparison of unshielded pair-bank PPO and DexReach VectorizedDexPBT with closed-chain SE(3) shield in 240 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:762">
+            <video width="1920" height="762" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-dual-franka-beam.jpg?v=20261212e" aria-label="Cooperative dual Franka-Ability shared-beam transport comparison of unshielded pair-bank PPO and DexReach VectorizedDexPBT with closed-chain SE(3) shield in 240 Hz Isaac Lab PhysX">
               <source src="./static/media/rl-dual-franka-beam.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Pair bank + PPO, unshielded</span><span class="ab ab--r ab--ours">Pair bank + DexPBT + closed-chain shield</span>
@@ -1658,8 +1667,8 @@
           </div>
           <div class="player">
             <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-xarm7-leap-relocation.jpg?v=20261212e" aria-label="Hardware-calibrated 23-DoF xArm7-LEAP sim-to-real comparison of unshielded certified-bank PPO and DexReach VectorizedDexPBT with bench hardware shield in 240 Hz Isaac Lab PhysX">
+          <div class="stage stage--video" style="--vw:1920;--vh:790">
+            <video width="1920" height="790" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-xarm7-leap-relocation.jpg?v=20261212e" aria-label="Hardware-calibrated 23-DoF xArm7-LEAP sim-to-real comparison of unshielded certified-bank PPO and DexReach VectorizedDexPBT with bench hardware shield in 240 Hz Isaac Lab PhysX">
               <source src="./static/media/rl-xarm7-leap-relocation.mp4?v=20261212e" type="video/mp4">
             </video>
             <span class="ab ab--l">Certified bank + PPO, unshielded</span><span class="ab ab--r ab--ours">Bank + DexPBT + bench shield</span>
@@ -1745,22 +1754,22 @@
       <div class="rule"></div>
       <div class="wrap">
         <p class="eyebrow">Hardware and edge deployment</p>
-        <h2>Physical Dual A7–L6 Workcell and Onboard Jetson Orin NX Deployment</h2>
+        <h2>Physical Dual A7–L6 Manipulation Platform and Onboard Jetson Orin NX Deployment</h2>
         <p class="lead">
-          To validate CAD-free depth reconstruction before motion starts, tactile-informed grasp gating, and online task-wrench safety filtering during live physical execution, we deployed DexReach on a physical 26-DoF bimanual <strong>RealHand A7–L6</strong> workcell.
+          To validate CAD-free depth reconstruction before motion starts, tactile-informed grasp gating, and online task-wrench safety filtering during live physical execution, we deployed DexReach on a physical 26-DoF bimanual <strong>RealHand A7–L6</strong> manipulation platform.
         </p>
         <p>
-          The workcell has two 7-DoF A7 arms with tactile-sensorized 6-DoF / 11-joint L6 hands, instrumented with a torso-mounted Intel RealSense D435i, a torso-top Slamtec RPLIDAR S2 Pro, and an external ZED 2i stereo camera. It is driven either by an <strong>RTX 5070 Ti workstation GPU</strong> or self-contained onboard an <strong>8 GB NVIDIA Jetson Orin NX</strong> module.
+          The platform has two 7-DoF A7 arms with tactile-sensorized 6-DoF / 11-joint L6 hands, instrumented with a torso-mounted Intel RealSense D435i, a torso-top Slamtec RPLIDAR S2 Pro, and an external ZED 2i stereo camera. It is driven either by an <strong>RTX 5070 Ti workstation GPU</strong> or self-contained onboard an <strong>8 GB NVIDIA Jetson Orin NX</strong> module.
         </p>
       </div>
 
       <figure class="fig">
         <div class="fig-frame">
           <img class="zoomable" src="./static/images/workcell-annotated.svg?v=20261211" loading="lazy"
-            alt="Annotated physical 26-DoF Dual RealHand A7-L6 workcell showing Slamtec RPLIDAR S2 Pro, Torso RealSense D435i, ZED 2i stereo camera, tactile-informed grasp-to-target 16 cm vessel relocation workspace, and onboard 8 GB NVIDIA Jetson Orin NX">
+            alt="Annotated physical 26-DoF Dual RealHand A7-L6 manipulation platform showing Slamtec RPLIDAR S2 Pro, Torso RealSense D435i, ZED 2i stereo camera, tactile-informed grasp-to-target 16 cm vessel relocation workspace, and onboard 8 GB NVIDIA Jetson Orin NX">
         </div>
         <figcaption>
-          <strong>Physical 26-DoF Bimanual Workcell and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (green ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an 18° upright tilt cone, driven by an RTX 5070 Ti workstation GPU or self-contained onboard an 8 GB NVIDIA Jetson Orin NX.
+          <strong>Physical 26-DoF Bimanual Manipulation Platform and Multi-Sensor Task Pipeline.</strong> Two 7-DoF RealHand A7 arms with 5-finger tactile L6 hands execute open-vessel relocation from an RGB-D reconstructed, tactile-informed grasp pose (green ring) across a 16 cm obstacle-evasion transfer (blue dashed arrow) to the placement target on the right (blue ring) within the calibrated workspace (dashed quadrilateral) and an 18° upright tilt cone, driven by an RTX 5070 Ti workstation GPU or self-contained onboard an 8 GB NVIDIA Jetson Orin NX.
         </figcaption>
       </figure>
 
@@ -1792,69 +1801,69 @@
         </div>
         <div class="wrap">
           <p>
-            All hardware clips and stills below record physical Dual A7–L6 trials over live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 taxel arrays. Complementing the full-transfer trials, PICO VR teleoperation (235 consecutive steps without joint-limit faults, paired with 65 Hz TensorRT FoundationPose tracking) and targeted autonomous bench runs verified live A/B upright clamping ($\le 18^\circ$ vs. $\approx 50^\circ$ spill tilt), tangential tabletop boundary sliding, dynamic box and human-hand evasion (roughly 22 cm retreat), and visuotactile displaced-object lift rejection.
+            All hardware clips and stills below record physical Dual A7–L6 trials over live RealSense D435i RGB-D, ZED 2i stereo depth, torso-top RPLIDAR S2 Pro, and 5-finger L6 tactile arrays. Complementing the full-transfer trials, PICO VR teleoperation (235 consecutive steps without joint-limit faults, paired with 65 Hz TensorRT FoundationPose tracking) and targeted autonomous bench runs verified live A/B upright clamping ($\le 18^\circ$ vs. $\approx 50^\circ$ spill tilt), tangential tabletop boundary sliding, dynamic box and human-hand evasion (roughly 22 cm retreat), and visuotactile displaced-object lift rejection.
           </p>
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation on the RTX 5070 Ti online safety-filter server under live obstacle intrusion">
+          <div class="stage stage--video" style="--vw:1100;--vh:960">
+            <video width="1100" height="960" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation on the RTX 5070 Ti online safety-filter server under live obstacle intrusion">
               <source src="./static/media/a7_l6_hw_rtx5070_reactive_upright_cup_pick_and_place.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Closed-Loop Tactile-Informed Vessel Relocation (RTX 5070 Ti, 4.3 ms Solve)</b> <span class="sim sim--hw">Physical hardware · RTX 5070 Ti server</span> Autonomous RGB-D and tactile-informed vessel grasp, 7-DoF reactive obstacle evasion during upright 16 cm transport, and target placement (553 cycles, 4.3 ms median solver time, 24.3 ms median RTT).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation onboard the 8 GB Jetson Orin NX under live cardboard-box obstacle intrusion">
+          <div class="stage stage--video" style="--vw:1100;--vh:1078">
+            <video width="1100" height="1078" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.jpg?v=20261212e" aria-label="Physical Dual A7-L6 closed-loop tactile-informed vessel relocation onboard the 8 GB Jetson Orin NX under live cardboard-box obstacle intrusion">
               <source src="./static/media/a7_l6_hw_orin_reactive_upright_cup_pick_and_place.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Closed-Loop Tactile-Informed Vessel Relocation (8 GB Jetson Orin NX, 36.0 ms Solve)</b> <span class="sim sim--hw">Physical hardware · onboard 8 GB Jetson Orin NX</span> Autonomous RGB-D and tactile-informed vessel grasp, reactive evasion of a mid-transit box intruder during upright transport, and target placement (1,771 cycles, 36.0 ms median solver time, 54.2 ms median RTT).</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_pico_teleop_live_ab_tilt_shield_on_vs_off.jpg?v=20261212e" aria-label="Physical Dual A7-L6 live hardware A/B tilt-filter toggle under PICO VR teleoperation comparing full task-wrench upright clamping with collision-only spill tilt">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_pico_teleop_live_ab_tilt_shield_on_vs_off.jpg?v=20261212e" aria-label="Physical Dual A7-L6 live hardware A/B tilt-filter toggle under PICO VR teleoperation comparing full task-wrench upright clamping with collision-only spill tilt">
               <source src="./static/media/a7_l6_hw_pico_teleop_live_ab_tilt_shield_on_vs_off.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Live Hardware A/B Mode Toggle: Upright Clamp vs. Collision-Only Spill</b> <span class="sim sim--hw">Physical hardware · PICO VR</span> During live PICO VR wrist twists, full task-wrench filtering clamps the held red cup inside the $\le 18^\circ$ upright cone across the opening 40 s segment; hot-switching the live filter server to collision-only mode immediately allows a $\approx 50^\circ$ spill tilt.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_pico_teleop_table_cushion_glide.jpg?v=20261212e" aria-label="Physical Dual A7-L6 PICO VR teleoperation stopping unsafe downward commands above the tabletop while allowing horizontal motion">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_pico_teleop_table_cushion_glide.jpg?v=20261212e" aria-label="Physical Dual A7-L6 PICO VR teleoperation stopping unsafe downward commands above the tabletop while allowing horizontal motion">
               <source src="./static/media/a7_l6_hw_pico_teleop_table_cushion_glide.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Tabletop Collision Avoidance in VR Teleoperation</b> <span class="sim sim--hw">Physical hardware · PICO VR</span> During live teleoperation, the online safety filter stops unsafe downward VR hand commands above the calibrated registration board while allowing smooth horizontal motion without finger-to-board impact.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_reactive_box_evasion_and_recovery.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous evasion of a box introduced into the workspace and recovery once the workspace clears">
+          <div class="stage stage--video" style="--vw:1560;--vh:1080">
+            <video width="1560" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_reactive_box_evasion_and_recovery.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous evasion of a box introduced into the workspace and recovery once the workspace clears">
               <source src="./static/media/a7_l6_hw_reactive_box_evasion_and_recovery.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Autonomous Obstacle Avoidance: Box</b> <span class="sim sim--hw">Physical hardware · autonomous</span> Live ZED 2i stereo depth detects a box introduced into the workspace, driving smooth 7-DoF outward arm evasion and autonomous return to guard posture once the workspace clears.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_reactive_hand_evasion_and_recovery.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous evasion of a human hand across three consecutive intrusions with recovery">
+          <div class="stage stage--video" style="--vw:1340;--vh:1080">
+            <video width="1340" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_reactive_hand_evasion_and_recovery.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous evasion of a human hand across three consecutive intrusions with recovery">
               <source src="./static/media/a7_l6_hw_reactive_hand_evasion_and_recovery.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Autonomous Obstacle Avoidance: Human Hand</b> <span class="sim sim--hw">Physical hardware · autonomous</span> Three consecutive human-hand intrusions into the active right A7–L6 workspace produce roughly 22 cm of 7-DoF outward evasion and smooth autonomous recovery between passes.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_tight_grasp_lift_and_upright_hold.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous RGB-D red-cup grasp, compliant tactile-latched lift, and upright hold">
+          <div class="stage stage--video" style="--vw:1564;--vh:880">
+            <video width="1564" height="880" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_tight_grasp_lift_and_upright_hold.jpg?v=20261212e" aria-label="Physical Dual A7-L6 autonomous RGB-D red-cup grasp, compliant tactile-latched lift, and upright hold">
               <source src="./static/media/a7_l6_hw_tight_grasp_lift_and_upright_hold.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Autonomous RGB-D Cup Grasp, Qualified Lift, and Upright Hold</b> <span class="sim sim--hw">Physical hardware · autonomous</span> RealSense D435i cup localization and compliant 0.68 s tactile-latched L6 closure execute a qualified lift and upright hold on the physical red cup.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_qualified_missed_grasp_veto_no_phantom_lift.jpg?v=20261212e" aria-label="Physical Dual A7-L6 qualified grasp-acquisition veto preventing a lift of an empty hand and reopening the L6 fingers">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7_l6_hw_qualified_missed_grasp_veto_no_phantom_lift.jpg?v=20261212e" aria-label="Physical Dual A7-L6 qualified grasp-acquisition veto preventing a lift of an empty hand and reopening the L6 fingers">
               <source src="./static/media/a7_l6_hw_qualified_missed_grasp_veto_no_phantom_lift.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>
@@ -1971,7 +1980,7 @@
             <div class="more-body">
 <div class="table-container" tabindex="0">
 <table class="t">
-<caption>Table 10: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 workcell, and the 8 GB NVIDIA Jetson Orin NX (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in NVIDIA Isaac Lab.</caption>
+<caption>Table 10: Physical-device benchmarks across desktop GPUs, the Dual RealHand A7–L6 manipulation platform, and the 8 GB NVIDIA Jetson Orin NX (MAXN mode, TorchScript). All runtimes and RAM figures were recorded directly on physical hardware; autonomous transfer completions of offline Orin-planned xArm7–LEAP trajectories were verified in NVIDIA Isaac Lab.</caption>
 <thead>
 <tr>
 <th scope="col">Workload</th>
@@ -2037,16 +2046,16 @@
         </div>
         <div class="player" data-player>
           <figure class="clip is-active">
-          <div class="stage">
-            <video data-auto muted playsinline controls preload="none" poster="../videos/dexreach_overview_poster.jpg?v=9fef6c3df019" aria-label="DexReach overview: physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted playsinline controls preload="none" poster="../videos/dexreach_overview_poster.jpg?v=9fef6c3df019" aria-label="DexReach overview: physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo">
               <source src="../videos/dexreach_overview.mp4?v=9fef6c3df019" type="video/mp4">
             </video>
           </div>
           <figcaption><b>Hardware-to-Edge and Simulation Overview Video</b> <span class="sim sim--hw">Autonomous hardware and simulation + VR safety filtering</span> Physical Dual RealHand A7–L6 demonstrations show reactive object relocation on RTX 5070 Ti and Jetson Orin NX, grasp verification, and collision avoidance. VR teleoperation demonstrates orientation and collision safety filtering. NVIDIA Isaac Lab and MuJoCo demonstrations show multi-embodiment manipulation and shielded reinforcement learning.</figcaption>
         </figure>
           <figure class="clip">
-          <div class="stage">
-            <video data-auto muted loop playsinline controls preload="none" poster="./static/media/perception-camera-estimate.jpg?v=20261212e" aria-label="xArm7-LEAP transferring YCB apple from a noisy depth-camera pose estimate simulated in NVIDIA Isaac Lab">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/perception-camera-estimate.jpg?v=20261212e" aria-label="xArm7-LEAP transferring YCB apple from a noisy depth-camera pose estimate simulated in NVIDIA Isaac Lab">
               <source src="./static/media/perception-camera-estimate.mp4?v=20261212e" type="video/mp4">
             </video>
           </div>

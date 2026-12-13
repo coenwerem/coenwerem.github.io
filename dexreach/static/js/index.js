@@ -85,10 +85,13 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && doc.body.classList.contains("toc-open")) { setToc(false); tocBtn.focus(); } });
   }
 
-  /* ---------- Video playback ---------- */
+  /* ---------- Video playback and GR00T 2 speed controls ---------- */
   function safePlay(v) {
     if (reduceMotion || v.dataset.userPaused === "1") return;
     v.muted = true;
+    if (v.defaultPlaybackRate && v.playbackRate !== v.defaultPlaybackRate) {
+      v.playbackRate = v.defaultPlaybackRate;
+    }
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
@@ -99,6 +102,100 @@
       if (!v.ended) v.dataset.userPaused = "1";
     });
     v.addEventListener("play", function () { v.dataset.userPaused = ""; });
+  });
+
+  var RATES = [0.5, 1, 1.5, 2];
+  var VICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>'
+  };
+  function vClock(t) {
+    var s = Math.max(0, Math.floor(t || 0));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  var stageFit = "ResizeObserver" in window ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      var bar = $(".vctl", e.target);
+      if (!bar) return;
+      var w = e.contentRect.width;
+      bar.classList.toggle("narrow", w <= 460);
+      bar.classList.toggle("tiny", w <= 300);
+    });
+  }) : null;
+
+  $$(".stage").forEach(function (stage) {
+    var v = $("video", stage);
+    if (!v) return;
+    v.removeAttribute("controls");
+    v.controls = false;
+    var bar = doc.createElement("div");
+    bar.className = "vctl";
+    bar.innerHTML =
+      '<button type="button" class="vc-play" aria-label="Play">' + VICON.play + '</button>' +
+      '<input class="vc-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">' +
+      '<span class="vc-time">0:00</span>' +
+      '<span class="vc-rates" role="group" aria-label="Playback speed">' +
+      RATES.map(function (r) {
+        var on = r === 1;
+        return '<button type="button" class="vc-rate' + (on ? ' on' : '') + '" data-r="' + r + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + r + '\u00d7</button>';
+      }).join("") +
+      '</span>';
+    stage.appendChild(bar);
+    if (stageFit) stageFit.observe(stage);
+    var playBtn = $(".vc-play", bar), seek = $(".vc-seek", bar), timeEl = $(".vc-time", bar), chips = $$(".vc-rate", bar);
+    function togglePlay() {
+      if (v.paused) {
+        v.dataset.userPaused = "";
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.dataset.userPaused = "1";
+        v.pause();
+      }
+    }
+    v.addEventListener("click", togglePlay);
+    playBtn.addEventListener("click", togglePlay);
+    function syncState() {
+      playBtn.innerHTML = v.paused ? VICON.play : VICON.pause;
+      playBtn.setAttribute("aria-label", v.paused ? "Play" : "Pause");
+      stage.classList.toggle("is-paused", v.paused && v.dataset.userPaused === "1");
+    }
+    v.addEventListener("play", syncState);
+    v.addEventListener("pause", syncState);
+    syncState();
+    var dragging = false;
+    v.addEventListener("timeupdate", function () {
+      if (dragging || !v.duration) return;
+      seek.value = Math.round((v.currentTime / v.duration) * 1000);
+      timeEl.textContent = vClock(v.currentTime);
+    });
+    v.addEventListener("loadedmetadata", function () {
+      timeEl.textContent = vClock(v.currentTime);
+    });
+    seek.addEventListener("input", function () {
+      dragging = true;
+      if (!v.duration) return;
+      v.currentTime = (Number(seek.value) / 1000) * v.duration;
+      timeEl.textContent = vClock(v.currentTime);
+    });
+    seek.addEventListener("change", function () { dragging = false; });
+    chips.forEach(function (btn, idx) {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var folded = chips.every(function (x) { return x === btn || !x.offsetParent; });
+        var pick = folded && btn.classList.contains("on") ? chips[(idx + 1) % chips.length] : btn;
+        var rate = Number(pick.getAttribute("data-r")) || 1;
+        v.defaultPlaybackRate = rate;
+        v.playbackRate = rate;
+        stage.classList.toggle("has-rate", rate !== 1);
+        chips.forEach(function (x) {
+          var isOn = x === pick;
+          x.classList.toggle("on", isOn);
+          x.setAttribute("aria-pressed", isOn ? "true" : "false");
+        });
+      });
+    });
   });
   var visible = new WeakMap();
   if ("IntersectionObserver" in window) {
@@ -314,7 +411,7 @@
   function groupedBars(plot, cfg) {
     var W = plot.clientWidth, narrow = W < 520;
     var n = cfg.series.length, g = cfg.groups.length;
-    var mL = 36, mR = cfg.ref ? 46 : 6, mT = cfg.y.title ? 34 : 24;
+    var mL = 36, mR = cfg.ref ? 56 : 8, mT = cfg.y.title ? 34 : 24;
     var band = (W - mL - mR) / g;
     var chars = Math.max(6, Math.floor(band / 6.6));
     var labelLines = cfg.groups.map(function (l) { return wrapLabel(l, chars); });
@@ -394,7 +491,7 @@
   /* Dumbbell rows. cfg: rows[{label, sub, a, b, aText, bText}], x{max,ticks,unit}, aName, bName */
   function dumbbell(plot, cfg) {
     var W = plot.clientWidth, narrow = W < 520;
-    var mL = narrow ? 128 : 190, mR = 46, mT = 8, rowH = 46, mB = 30;
+    var mL = narrow ? 128 : 190, mR = 54, mT = 8, rowH = 46, mB = 30;
     var H = mT + cfg.rows.length * rowH + mB;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": cfg.label_ }, null);
     var x = lin(0, cfg.x.max, mL, W - mR);
@@ -424,7 +521,7 @@
   /* Lines. cfg: series[{name, cls, dash, pts[[x,y]], markers}], x{domain,ticks,log,title,labels}, y{domain,ticks,log,title}, bands[{from,to,cls,label,labelAt}], ref{v,label} */
   function lineChart(plot, cfg) {
     var W = plot.clientWidth;
-    var mL = 42, mR = cfg.ref && cfg.ref.side ? 46 : 12, mT = cfg.y.title ? 30 : 16, mB = 42;
+    var mL = 44, mR = cfg.ref && cfg.ref.side ? 54 : 18, mT = cfg.y.title ? 30 : 16, mB = 42;
     var H = (cfg.height || 230) + mB;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": cfg.label_ }, null);
     var x = (cfg.x.log ? logS : lin)(cfg.x.domain[0], cfg.x.domain[1], mL, W - mR);
