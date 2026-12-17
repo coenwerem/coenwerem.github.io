@@ -225,13 +225,12 @@
           <figcaption><b>Shielded Humanoid RL</b> <span class="sim">Isaac Lab (200 Hz PhysX)</span> Floating-base Unitree G1–Dex3 walk–grasp–transport under a dynamic obstacle.</figcaption>
         </figure>
         <figure class="clip">
-          <div class="stage stage--video" style="--vw:1920;--vh:952">
-            <video width="1920" height="952" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-bimanual-agile-pour.jpg?v=20261216" aria-label="Floating-base 73-DoF Unitree G1-Sharpa bimanual present-and-pour with side-step obstacle evasion comparing unshielded perturbed action chunks against DexReach GrootAgileBridge and BatchedActionShield over NVIDIA AGILE in 200 Hz Isaac Lab PhysX">
-              <source src="./static/media/rl-g1-bimanual-agile-pour.mp4?v=20261216" type="video/mp4">
+          <div class="stage stage--video" style="--vw:1920;--vh:1080">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-bimanual-agile-pour.jpg?v=20261217" aria-label="Floating-base 73-DoF Unitree G1-Sharpa bimanual present-and-pour with opaque open-top vessels and live Newton MPM fluid HUD bars where DexReach contributes certified grasps, 50 Hz upper-body and hand safety shielding, and two-hand DCM base gating over NVIDIA AGILE">
+              <source src="./static/media/rl-g1-bimanual-agile-pour.mp4?v=20261217" type="video/mp4">
             </video>
-            <span class="ab ab--l">Perturbed chunks, unshielded</span><span class="ab ab--r ab--ours">DexReach shield + AGILE</span>
           </div>
-          <figcaption><b>Bimanual Humanoid AGILE Pour</b> <span class="sim">Isaac Lab (200 Hz PhysX)</span> Floating-base 73-DoF Unitree G1–Sharpa bimanual present-and-pour with side-step obstacle evasion over NVIDIA's AGILE lower-body controller.</figcaption>
+          <figcaption><b>Bimanual Humanoid AGILE Pour + Newton Fluid HUD</b> <span class="sim">Isaac Lab &amp; Newton</span> On a floating-base 73-DoF Unitree G1–Sharpa humanoid, DexReach contributes certified grasps, 50 Hz upper-body/hand safety shielding, cup-stabilized pouring, and two-hand DCM base gating on top of NVIDIA's 12-DoF AGILE lower-body policy (0.6% fluid spill vs. 96.0% unshielded; see <a href="#rl-bimanual-agile">Bimanual Humanoid AGILE</a>).</figcaption>
         </figure>
         <figure class="clip">
           <div class="stage stage--video" style="--vw:1920;--vh:762">
@@ -285,7 +284,7 @@
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-key.jpg?v=20261212e" alt="" loading="lazy"><span>Bimanual Assembly</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-cube.jpg?v=20261212e" alt="" loading="lazy"><span>Cube Reorientation</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-g1.jpg?v=20261212e" alt="" loading="lazy"><span>Humanoid RL</span></button>
-          <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-agile.jpg?v=20261216" alt="" loading="lazy"><span>Bimanual AGILE</span></button>
+          <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-agile.jpg?v=20261217" alt="" loading="lazy"><span>Bimanual AGILE</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-beam.jpg?v=20261212e" alt="" loading="lazy"><span>Bimanual RL</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-rl-xarm.jpg?v=20261212e" alt="" loading="lazy"><span>Sim-to-Real RL</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-xarm-leap.jpg?v=20261212e" alt="" loading="lazy"><span>xArm7–LEAP</span></button>
@@ -1764,30 +1763,32 @@
           <div class="wrap">
             <h3>Bimanual Humanoid Present-and-Pour with AGILE (Unitree G1–Dex3 &amp; G1–Sharpa)</h3>
             <p>
-              To extend floating-base humanoid locomanipulation beyond single-arm vessel transit, <code>GrootAgileBridge</code> pairs dual-hand whole-body planning with NVIDIA's lower-body <code>Agile/agile_locomotion.pt</code> controller in two composable modes: Mode A (certified motion and data generation) maps certified left- and right-hand object-frame anchors into the live pelvis frame at 50 Hz via <code>pelvis_sync_dual_wrist_targets</code> alongside stance-tracking lower-body commands, while Mode B (online VLA/RL safety shield) screens untrusted upper-body and base chunks through <code>filter_groot_step</code> and <code>BatchedActionShield</code> using two-hand $\mathrm{DCM} + \Delta\mathrm{CoP}$ balance margins, phase-gated pour-zone tilt cones, arm–torso self-collision CBFs, and acceleration-bounded IK.
+              To extend floating-base humanoid locomanipulation beyond single-arm transit while keeping NVIDIA's locomotion policy modular, both layers output 50 Hz joint position targets to the same 200 Hz PhysX articulation across disjoint DoFs. <strong>NVIDIA AGILE</strong> (<code>Agile/agile_locomotion.pt</code>) supplies reactive bipedal gait and push recovery for the <strong>12 leg joints</strong> driven by a 4-D base command <code>[vx_body, vy_body, wz_body, h_pelvis]</code>.
             </p>
             <p>
-              We evaluated this stack on a floating-base 200 Hz NVIDIA Isaac Lab PhysX present-and-pour task with side-step obstacle evasion (50 Hz control, 14 s episodes) across identical controller code swapped only by embodiment manifest and grasp bank between 43-DoF <code>g1_dex3_dual</code> and 73-DoF <code>g1_sharpa_dual</code> (dual 22-DoF Sharpa Wave hands). Across seeds 1–3 (24 trials per condition, 8 parallel environments), unshielded perturbed chunks scored <strong>0.0%</strong> safe delivery on both embodiments (100% cup/beaker spills, 100% arm–torso penetration, 49.8&deg; / 77.8&deg; mean peak cup tilt, 66.7% / 33.3% obstacle hits, and 62.5% vessel drops on Sharpa). Shielding achieved <strong>100.0% (24/24)</strong> safe delivery on both embodiments with <strong>0.0%</strong> spills, obstacle hits, vessel drops, and arm–torso penetrations, holding mean peak cup tilt to <strong>8.8&deg; / 8.9&deg;</strong>, keeping positive clearances (+28.9 / +15.5 mm arm–torso, +25.0 / +18.2 mm hand-to-hand, +20.4 / +23.3 mm DCM balance margin), and reducing arm RMS jerk from 3,410 to 134 rad/s&sup3; (Dex3) and 3,856 to 172 rad/s&sup3; (Sharpa). On an RTX 5070 Ti, batch-8 shield p99 latency measured 11.9 / 13.5 ms (single-env p99 2.00 / 1.95 ms, 8.20 / 8.19 MB peak delta), and held-out unseen seeds 4–6 also achieved 48/48 safe delivery with 0.0% arm–torso penetration.
+              <strong>What DexReach contributes to the stack:</strong> DexReach controls the <strong>17 upper-body joints</strong> (3 waist + 14 arm) and <strong>14 (Dex3) / 44 (Sharpa) hand joints</strong> plus base-command gating across four layers: (1) offline multi-finger grasp-wrench (<code>G f = w</code>, <code>|tau| &le; tau_max</code>) and CMP crouch stance certification along the nominal pour path; (2) 50 Hz <code>pelvis_sync_dual_wrist_targets</code> so bipedal gait sway does not pull either hand off its vessel; (3) runtime <code>GrootAgileBridge</code> + <code>BatchedActionShield</code> with phase-gated geodesic <code>SO(3)</code> tilt cones, a tapered spout-pivoted pour arc with trajectory-consistent <code>lip_ref_xy</code> centering, receiving-cup <code>cup_hold</code> (&plusmn;3 mm) stabilization, multi-pair arm–torso self-collision CBF, sweeping-obstacle CBF, certified grip corridors, and post-barrier acceleration bounds; and (4) two-hand $\mathrm{DCM} + \Delta\mathrm{CoP}$ base-command gating before AGILE steps outside its capture region.
+            </p>
+            <p>
+              Across identical controller code swapped only by embodiment manifest and certified grasp bank between 43-DoF <code>g1_dex3_dual</code> and 73-DoF <code>g1_sharpa_dual</code> (seeds 1–3, 24 trials/condition, 8 parallel environments), unshielded perturbed chunks scored <strong>0.0%</strong> safe delivery (100% spills, 100% arm–torso penetration). Shielding raised safe delivery to <strong>100.0% (24/24)</strong> on Dex3 and <strong>95.8% (23/24)</strong> on Sharpa with <strong>0.0%</strong> arm–torso penetration (+29.3 / +15.0 mm min clearance), cut arm RMS jerk from 3,420 to <strong>70.6 rad/s&sup3;</strong> (Dex3) and 3,958 to <strong>125.2 rad/s&sup3;</strong> (Sharpa), and halved batch-8 shield latency on an RTX 5070 Ti to <strong>6.22–6.31 ms p50 / 6.83–6.99 ms p99</strong>. Across all 96 trials including held-out seeds 4–6, the stack achieved <strong>94/96 (97.9%)</strong> safe deliveries (48/48 Dex3, 46/48 Sharpa) and <strong>0/96 (0.0%)</strong> arm–torso penetration. Under one-way Newton 1.6.1 <code>SolverImplicitMPM</code> replay of 200 Hz PhysX poses, end-to-end liquid spill dropped to <strong>0.08%</strong> (Dex3) and <strong>0.62%</strong> (Sharpa) versus <strong>69.25%</strong> and <strong>96.03%</strong> unshielded.
             </p>
           </div>
           <div class="player">
             <figure class="clip is-active">
-              <div class="stage stage--video" style="--vw:1920;--vh:952">
-                <video width="1920" height="952" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-bimanual-agile-pour.jpg?v=20261216" aria-label="Side-by-side 200 Hz PhysX comparison of floating-base 73-DoF Unitree G1-Sharpa bimanual present-and-pour comparing unshielded perturbed action chunks against DexReach GrootAgileBridge and BatchedActionShield over NVIDIA AGILE">
-                  <source src="./static/media/rl-g1-bimanual-agile-pour.mp4?v=20261216" type="video/mp4">
+              <div class="stage stage--video" style="--vw:1920;--vh:1080">
+                <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/rl-g1-bimanual-agile-pour.jpg?v=20261217" aria-label="Side-by-side 200 Hz PhysX and Newton 1.6.1 SolverImplicitMPM comparison of floating-base 73-DoF Unitree G1-Sharpa bimanual present-and-pour with opaque 3-part open-top vessels and live 2D fluid HUD bars comparing unshielded perturbed action chunks against DexReach GrootAgileBridge and BatchedActionShield over NVIDIA AGILE">
+                  <source src="./static/media/rl-g1-bimanual-agile-pour.mp4?v=20261217" type="video/mp4">
                 </video>
-                <span class="ab ab--l">Perturbed chunks, unshielded</span><span class="ab ab--r ab--ours">DexReach shield + AGILE</span>
               </div>
-              <figcaption><b>Floating-Base Unitree G1–Sharpa Bimanual Present-and-Pour With AGILE</b> <span class="sim">Isaac Lab (200 Hz PhysX)</span> Unconstrained floating-base 73-DoF Unitree G1–Sharpa with NVIDIA's 12-DoF AGILE lower-body policy under synthetic chunk noise and 35–50&deg; wrist-roll spikes. Unshielded chunks (left) penetrate the torso, spill both vessels, and drop or collide (0/24 safe delivery). <code>GrootAgileBridge</code> with <code>BatchedActionShield</code> (right) completes 24/24 safe pours and side-step deliveries (0.0% spills, 8.9&deg; peak cup tilt, +15.5 mm arm–torso clearance).</figcaption>
+              <figcaption><b>Floating-Base Unitree G1–Sharpa Bimanual Present-and-Pour With AGILE &amp; Newton MPM</b> <span class="sim">Isaac Lab PhysX + Newton MPM</span> Left: perturbed action chunks without DexReach over NVIDIA's 12-DoF AGILE lower-body policy (0/24 safe delivery, 96.0% fluid spill in MPM replay). Right: DexReach contributes certified grasps, 50 Hz upper-body/hand safety shielding, <code>cup_hold</code> pour stabilization, and two-hand DCM base gating over AGILE (23/24 safe delivery on seeds 1–3, 0% arm–torso penetration, <strong>0.6% fluid spill</strong> with 97.7% of poured liquid captured). Opaque 3-part open-top vessels eliminate finger-refraction artifacts; panel subtitles summarize pooled 24-trial PhysX rates and <code>seed 1, env 0</code> MPM totals while the animated 2D HUD bars track that same replayed trial frame by frame.</figcaption>
             </figure>
           </div>
           <div class="wrap more-group">
             <details class="more" open>
-              <summary>Table 10 <span class="hint">Bimanual AGILE Ablation</span></summary>
+              <summary>Table 10 <span class="hint">Bimanual AGILE Ablation (200 Hz PhysX)</span></summary>
               <div class="more-body">
 <div class="table-container" tabindex="0">
 <table class="t">
-<caption>Table 10: Floating-base Unitree G1 bimanual present-and-pour ablation over NVIDIA AGILE (200 Hz Isaac Lab PhysX, 50 Hz control, seeds 1–3, 24 trials per condition across 8 parallel environments). Both 43-DoF <code>g1_dex3_dual</code> and 73-DoF <code>g1_sharpa_dual</code> run identical controller code, swapping only the embodiment manifest and certified grasp bank.</caption>
+<caption>Table 10: Floating-base Unitree G1 bimanual present-and-pour ablation over NVIDIA AGILE (200 Hz Isaac Lab PhysX, 50 Hz control, seeds 1–3, 24 trials per condition across 8 parallel environments). Both 43-DoF <code>g1_dex3_dual</code> and 73-DoF <code>g1_sharpa_dual</code> run identical controller code, swapping only the embodiment manifest and certified grasp bank. On <code>g1_sharpa_dual</code> seeds 1–3, the single miss was a PhysX reset contact drop at <code>t = 0.06 s</code> on <code>seed 3, env 4</code> before motion began (which accounts for the 2.0 mm / &minus;25.3 mm pooled mins; non-dropped trials stayed &ge; 9.1 mm / &ge; +58.1 mm). On held-out unseen seeds 4–6, Dex3 scored <strong>24/24</strong> (64.8 rad/s&sup3; jerk, +29.2 mm torso clearance, +0.7 mm hand–vessel clearance) and Sharpa scored <strong>23/24</strong> (118.1 rad/s&sup3; jerk, +14.7 mm torso clearance, +0.9 mm hand–vessel clearance, 1 late unwind beaker spill at 5.90 s on <code>seed 5, env 4</code>).</caption>
 <thead>
 <tr>
 <th scope="col">Metric</th>
@@ -1803,7 +1804,7 @@
 <td class="bad">0.0%</td>
 <td class="ours">100.0% (24/24)</td>
 <td class="bad">0.0%</td>
-<td class="ours">100.0% (24/24)</td>
+<td class="ours">95.8% (23/24)</td>
 </tr>
 <tr>
 <th scope="row">Arm–torso penetration</th>
@@ -1817,77 +1818,147 @@
 <td class="bad">100% / 100%</td>
 <td class="ours">0% / 0%</td>
 <td class="bad">100% / 100%</td>
-<td class="ours">0% / 0%</td>
+<td class="ours">4.2% / 0%</td>
 </tr>
 <tr>
 <th scope="row">Pour completed</th>
 <td>100.0%</td>
 <td class="ours">100.0%</td>
-<td class="bad">66.7%</td>
-<td class="ours">100.0%</td>
+<td class="bad">62.5%</td>
+<td class="ours">95.8%</td>
 </tr>
 <tr>
 <th scope="row">Obstacle hit / vessel drop</th>
-<td class="bad">66.7% / 0.0%</td>
+<td class="bad">62.5% / 0.0%</td>
 <td class="ours">0.0% / 0.0%</td>
-<td class="bad">33.3% / 62.5%</td>
-<td class="ours">0.0% / 0.0%</td>
+<td class="bad">37.5% / 66.7%</td>
+<td class="ours">0.0% / 4.2%</td>
 </tr>
 <tr>
 <th scope="row">Mean peak cup tilt</th>
-<td class="bad">49.8&deg;</td>
-<td class="ours">8.8&deg;</td>
-<td class="bad">77.8&deg;</td>
-<td class="ours">8.9&deg;</td>
+<td class="bad">49.9&deg;</td>
+<td class="ours">8.5&deg;</td>
+<td class="bad">86.1&deg;</td>
+<td class="ours">12.0&deg;</td>
 </tr>
 <tr>
 <th scope="row">Min arm–torso clearance</th>
-<td class="bad">&minus;33.6 mm</td>
-<td class="ours">+28.9 mm</td>
-<td class="bad">&minus;68.9 mm</td>
-<td class="ours">+15.5 mm</td>
+<td class="bad">&minus;36.6 mm</td>
+<td class="ours">+29.3 mm</td>
+<td class="bad">&minus;67.7 mm</td>
+<td class="ours">+15.0 mm</td>
 </tr>
 <tr>
 <th scope="row">Min hand-to-hand clearance</th>
-<td>2.2 mm</td>
-<td class="ours">25.0 mm</td>
-<td class="bad">&minus;0.2 mm</td>
-<td class="ours">18.2 mm</td>
+<td>0.5 mm</td>
+<td class="ours">15.6 mm</td>
+<td>0.6 mm</td>
+<td class="ours">2.0 mm</td>
+</tr>
+<tr>
+<th scope="row">Min hand-to-vessel clearance</th>
+<td>+0.0 mm</td>
+<td class="ours">+0.7 mm</td>
+<td>+0.2 mm</td>
+<td class="ours">+1.0 mm</td>
 </tr>
 <tr>
 <th scope="row">Min DCM balance margin</th>
-<td class="bad">&minus;14.1 mm</td>
-<td class="ours">+20.4 mm</td>
-<td class="bad">&minus;130.8 mm</td>
-<td class="ours">+23.3 mm</td>
+<td>+14.3 mm</td>
+<td class="ours">+30.9 mm</td>
+<td class="bad">&minus;77.8 mm</td>
+<td>&minus;25.3 mm</td>
 </tr>
 <tr>
 <th scope="row">Arm RMS jerk (rad/s&sup3;)</th>
-<td class="bad">3,410</td>
-<td class="ours">134</td>
-<td class="bad">3,856</td>
-<td class="ours">172</td>
+<td class="bad">3,420</td>
+<td class="ours">70.6</td>
+<td class="bad">3,958</td>
+<td class="ours">125.2</td>
 </tr>
 <tr>
 <th scope="row">Arm peak acc. (rad/s&sup2;)</th>
-<td class="bad">525</td>
-<td class="ours">46</td>
-<td class="bad">539</td>
-<td class="ours">90</td>
+<td class="bad">524</td>
+<td class="ours">216.1</td>
+<td class="bad">554</td>
+<td class="ours">219.3</td>
 </tr>
 <tr>
 <th scope="row">Pelvis RMS acc. (m/s&sup2;)</th>
-<td>2.34</td>
-<td class="ours">1.31</td>
-<td class="bad">3.10</td>
-<td class="ours">1.41</td>
+<td>2.40</td>
+<td class="ours">1.36</td>
+<td class="bad">3.15</td>
+<td class="ours">1.50</td>
 </tr>
 <tr>
-<th scope="row">Shield p99 (batch 8, RTX 5070 Ti)</th>
+<th scope="row">Cup RMS acc. (m/s&sup2;)</th>
+<td class="bad">9.20</td>
+<td class="ours">1.63</td>
+<td class="bad">10.24</td>
+<td class="ours">2.42</td>
+</tr>
+<tr>
+<th scope="row">Shield p50 / p99 (batch 8, RTX 5070 Ti)</th>
 <td>&ndash;</td>
-<td>11.9 ms</td>
+<td class="ours">6.22 / 6.83 ms</td>
 <td>&ndash;</td>
-<td>13.5 ms</td>
+<td class="ours">6.27 / 6.97 ms</td>
+</tr>
+</tbody>
+</table>
+</div>
+              </div>
+            </details>
+            <details class="more" open>
+              <summary>Table 10b <span class="hint">Newton 1.6.1 Implicit-MPM Liquid Pouring Replay</span></summary>
+              <div class="more-body">
+<div class="table-container" tabindex="0">
+<table class="t">
+<caption>Table 10b: One-way coupled Newton 1.6.1 <code>SolverImplicitMPM</code> fluid replay driven by recorded 200 Hz PhysX cup, beaker, and obstacle poses (<code>seed 1, env 0</code>, 2,569 APIC water particles at 65% initial beaker fill, 8 mm voxel grid; no fluid reaction forces fed back to the robot). On an idealized stationary hold-and-pour smoke check (76&deg; tapered spout-pivoted arc), the solver kept 100.00% during hold, transferred 54.77% (98.53% of poured captured), spilled 0.00%, and reached 98.17% settled rest-density level.</caption>
+<thead>
+<tr>
+<th scope="col">Fluid Metric (% of initial fill)</th>
+<th scope="col"><code>g1_dex3_dual</code> Unshielded</th>
+<th scope="col"><code>g1_dex3_dual</code> Shielded</th>
+<th scope="col"><code>g1_sharpa_dual</code> Unshielded</th>
+<th scope="col"><code>g1_sharpa_dual</code> Shielded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Pre-pour spill</th>
+<td class="bad">10.90%</td>
+<td class="ours">0.08%</td>
+<td class="bad">50.21%</td>
+<td class="ours">0.00%</td>
+</tr>
+<tr>
+<th scope="row">Cup transfer (pour window)</th>
+<td>8.33%</td>
+<td class="ours">26.74%</td>
+<td class="bad">5.92%</td>
+<td class="ours">27.05%</td>
+</tr>
+<tr>
+<th scope="row">Captured of poured liquid</th>
+<td class="bad">10.77%</td>
+<td class="ours">99.71%</td>
+<td class="bad">5.92%</td>
+<td class="ours">97.75%</td>
+</tr>
+<tr>
+<th scope="row">Post-pour spill (walking delivery)</th>
+<td class="bad">5.92%</td>
+<td class="ours">0.00%</td>
+<td class="bad">12.85%</td>
+<td class="ours">0.31%</td>
+</tr>
+<tr>
+<th scope="row">Final cup retention / total spill</th>
+<td class="bad">8.10% / 69.25%</td>
+<td class="ours">26.74% / 0.08%</td>
+<td class="bad">3.97% / 96.03%</td>
+<td class="ours">27.05% / 0.62%</td>
 </tr>
 </tbody>
 </table>
@@ -1897,7 +1968,7 @@
             <details class="more">
               <summary>Evaluation Scope and Co-Resident Tegra Deployment Audit <span class="hint">Perturbation Model · Orin NX vs. Thor</span></summary>
               <div class="more-body">
-                <p><strong>Evaluation Scope:</strong> Upstream commands combine a scripted reference with synthetic chunk perturbations (10 mm position SD, 4&deg; rotation SD, 0.6–1.3 grip scale, and three 35–50&deg; wrist-roll spikes per vessel and trial; no live GR00T checkpoint was executed). Spills denote vessel tilt exceeding 20&deg; outside the authorized pour zone (no liquid simulation); both vessels start in-hand at grasp pairs pre-screened on the undisturbed task (8/8 kept on Dex3, 6/8 kept on Sharpa). Arm–torso clearance evaluates all arm and palm collision spheres against torso and pelvis spheres, with smooth acceleration-bounded IK and multi-pair self-collision CBF active in the shielded branch.</p>
+                <p><strong>Evaluation Scope:</strong> Upstream commands combine a scripted reference with synthetic chunk perturbations (10 mm position SD, 4&deg; rotation SD, 0.6–1.3 grip scale, and three 35–50&deg; wrist-roll spikes per vessel and trial; no live GR00T checkpoint was executed). Rigid-body spills denote vessel tilt exceeding 20&deg; outside the authorized pour zone; both vessels start in-hand at grasp pairs pre-screened on the undisturbed task (8/8 kept on Dex3, 5/8 kept on Sharpa) with <code>rest_offset = 1.2 mm</code> and <code>WRAP_FRACTION = 0.22</code> keeping every fingertip outside the vessel wall (min hand–vessel clearance +0.7 mm Dex3 / +1.0 mm Sharpa on seeds 1–3). Arm–torso clearance evaluates all arm and palm collision spheres against torso and pelvis spheres under second-order reference filtering, post-barrier acceleration bounds, <code>cup_hold</code> pour stabilization, and multi-pair self-collision CBF. Opaque 3-part open-top vessels remove glass refraction artifacts while matching the collision geometry, and Newton fluid replays are strictly one-way coupled to 200 Hz PhysX vessel trajectories (temporal pixel acceleration <i>d</i>&sup2;<i>I</i>/<i>dt</i>&sup2; dropped from 4.19 unshielded to 1.86 shielded).</p>
                 <p><strong>Co-Resident Tegra Deployment Audit:</strong> Decoupled humanoid stacks run perception, VLA chunking, and whole-body control asynchronously across CUDA streams on unified Tegra memory. Using <code>TegraMemoryBudget</code> and a zero-allocation <code>RateDecoupledStepBuffer</code> to decay commands on stale chunks, analytic auditing of <code>default_groot_agile_dexreach_manifest</code> finds an <strong>8 GB Jetson Orin NX</strong> (5,530 MB usable) infeasible with GR00T VLA onboard (9,695 MB required, &minus;4,165 MB headroom) and <strong>feasible with VLA offboard</strong> (1,183 MB allocated, 4,347 MB headroom, 42.5% GPU utilization), while a <strong>128 GB Jetson Thor</strong> (112,435 MB usable) is <strong>feasible with the full stack onboard</strong> using isolated TensorRT contexts (9,695 MB allocated, 102,740 MB headroom, 87.5% GPU utilization), rejecting configurations that share mutable scratchpads across overlapping <code>wbc</code>, <code>perception</code>, and <code>vla</code> streams.</p>
               </div>
             </details>
@@ -2204,11 +2275,11 @@
         <div class="player" data-player>
           <figure class="clip is-active">
           <div class="stage stage--video" style="--vw:1920;--vh:1080">
-            <video width="1920" height="1080" data-auto muted playsinline controls preload="none" poster="../videos/dexreach_overview_poster.jpg?v=9fef6c3df019" aria-label="DexReach overview: physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo">
-              <source src="../videos/dexreach_overview.mp4?v=9fef6c3df019" type="video/mp4">
+            <video width="1920" height="1080" data-auto muted playsinline controls preload="none" poster="../videos/dexreach_overview_poster.jpg?v=e18df0bbbb60" aria-label="DexReach overview: Unitree G1-Sharpa bimanual AGILE pouring with Newton MPM liquid replay, physical Dual RealHand A7-L6 object relocation, grasp verification, and collision avoidance; VR safety filtering; multi-embodiment manipulation and policy learning in Isaac Lab and MuJoCo">
+              <source src="../videos/dexreach_overview.mp4?v=9832e10c7417" type="video/mp4">
             </video>
           </div>
-          <figcaption><b>Hardware-to-Edge and Simulation Overview Video</b> <span class="sim sim--hw">Autonomous hardware and simulation + VR safety filtering</span> Physical Dual RealHand A7–L6 demonstrations show reactive object relocation on RTX 5070 Ti and Jetson Orin NX, grasp verification, and collision avoidance. VR teleoperation demonstrates orientation and collision safety filtering. NVIDIA Isaac Lab and MuJoCo demonstrations show multi-embodiment manipulation and shielded reinforcement learning.</figcaption>
+          <figcaption><b>Hardware-to-Edge and Simulation Overview Video</b> <span class="sim sim--hw">Autonomous hardware and simulation + VR safety filtering</span> Combines multi-embodiment Isaac Lab and MuJoCo demonstrations (including floating-base Unitree G1–Sharpa bimanual pouring where DexReach contributes certified grasps, 50 Hz upper-body/hand safety shielding, and two-hand DCM gating over NVIDIA's AGILE lower-body controller with Newton MPM liquid replay at 0.6% spill) with physical Dual RealHand A7–L6 reactive object relocation on RTX 5070 Ti and Jetson Orin NX, grasp verification, collision avoidance, and VR safety filtering.</figcaption>
         </figure>
           <figure class="clip">
           <div class="stage stage--video" style="--vw:1920;--vh:1080">
@@ -2219,7 +2290,7 @@
           <figcaption><b>Transfer From Noisy Depth-Camera Pose Estimates</b> <span class="sim">Isaac Lab (PhysX)</span> xArm7–LEAP planning and transferring YCB <code>apple</code> from two noisy depth views (75.0% nominal / 74.2% perturbed completion vs. 76.7% / 68.3% from ground-truth poses).</figcaption>
         </figure>
           <div class="thumbs thumbs--few" role="tablist" aria-label="Overview and perception clips">
-          <button class="thumb" type="button" role="tab" aria-selected="true"><img src="./static/images/thumb-overview.jpg?v=20261212e" alt="" loading="lazy"><span>Overview Video</span></button>
+          <button class="thumb" type="button" role="tab" aria-selected="true"><img src="./static/images/thumb-overview.jpg?v=e18df0bbbb60" alt="" loading="lazy"><span>Overview Video</span></button>
           <button class="thumb" type="button" role="tab" aria-selected="false"><img src="./static/images/thumb-perception.jpg?v=20261212e" alt="" loading="lazy"><span>Noisy Depth Estimate</span></button>
         </div>
         </div>
