@@ -315,7 +315,7 @@
             </table>
           </div>
           <p class="gdf-footnote">
-            ${}^{\dagger}$The four incomplete trials terminate at unsatisfied mode guards rather than safety violations. Two remain in CLOSE after the hand fails to attain the three contacts required by the CLOSE-HOLD guard within the 700-step horizon. The other two reach HOLD but do not satisfy the LIFT guard. The QP remains feasible throughout these four trials.
+            ${}^{\dagger}$The four incomplete trials terminate at unsatisfied mode guards, not safety violations. Two remain in CLOSE after the hand fails to attain the three contacts required by the CLOSE-HOLD guard within the 700-step horizon. The other two reach HOLD but do not satisfy the LIFT guard. The QP remains feasible throughout these four trials.
           </p>
         </div>
       </section>
@@ -330,7 +330,7 @@
             <p>In the single changed box trial, the hand forms a three-finger contact set whose realized margin falls from $1.51\times10^{-3}$ at hold onset to $-0.32$, against a descriptor certified at $1.83\times10^{-3}$. The quality-neutral controller proceeds through the certificate loss and lifts the grasp, whereas the wrench-quality constraint makes the program infeasible 25 control steps after hold onset and the trial stops in HOLD.
             </p>
             <p>
-              A Drake physics validation compares whether the certified and uncertified held configurations sustain the applied load. We transfer each held configuration at entry into LIFT to a Drake simulation with a fixed wrist and implicit proportional-derivative finger actuation, then increase an upward force on the object to $1.5\,mg$ over one second. The certified grasp holds through the full force increase with at most $1.5~\mathrm{mm}$ of lateral drift, while the uncertified three-finger configuration drops the object under gravity alone. </p>
+              A Drake physics validation compares the load-bearing behavior of the certified and uncertified held configurations. We transfer each held configuration at entry into LIFT to a Drake simulation with a fixed wrist and implicit proportional-derivative finger actuation, then increase an upward force on the object to $1.5\,mg$ over one second. The certified grasp holds through the full force increase with at most $1.5~\mathrm{mm}$ of lateral drift, while the uncertified three-finger configuration drops the object under gravity alone. </p>
             <p>All 45 completed quality-constrained lifts end within $k_{\mathrm{wq}}=0.02$ of their hold-onset margins, and 44 satisfy the bound at every evaluated control step. One contact-set change violates the bound transiently and recovers to a $0.006$ deficit by the end of the lift. Median end-of-lift quality ratios are $0.932$ with the constraint and $0.936$ without it, so the constraint leaves the median essentially unchanged while acting on the large-degradation case.
             </p>
           </div>
@@ -417,7 +417,7 @@
               1.5 cm obstacle margin.
             </p>
             <p>
-              <strong>We instantiate the controller on a humanoid to test whether the platform-specific
+              <strong>We instantiate the controller on a humanoid to verify that the platform-specific
               structure comes from the rigid-body model alone.</strong> We combine the 29-degree-of-freedom
               Unitree G1 body with an 11-joint hand at the right wrist and fix the legs and left arm,
               leaving a 21-dimensional fixed-pelvis chain. With a $4 \times 4 \times 36$ cm obstacle on the

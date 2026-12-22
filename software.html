@@ -59,7 +59,7 @@
               <div class="col-md-8 col-7 sw-details">
                 <p class="sw-title"><a href="dexreach/">DexReach</a></p>
                 <p class="sw-subtitle">GPU-accelerated library for task-driven whole-body grasp synthesis, contact-aware motion generation, and online safety filtering across 12 embodiments, validated on physical Dual RealHand A7–L6 hardware (RTX 5070 Ti and 8 GB Jetson Orin NX) and Unitree G1 humanoid simulations.</p>
-                <p class="sw-meta"><strong>Stack:</strong> Python, C++, CUDA/Warp, NVIDIA cuRobo, Isaac Lab, Newton<span class="link-sep" aria-hidden="true">&bull;</span><strong>Results:</strong> 50 Hz shielding; 0.08–0.62% vs. 69.2–96.0% G1 pouring spill; 4.3 ms workstation / 36.0 ms Orin NX safety solve.</p>
+                <p class="sw-meta"><strong>Stack:</strong> Python, C++, CUDA/Warp, NVIDIA cuRobo, Isaac Lab, Newton<span class="link-sep" aria-hidden="true">&bull;</span><strong>Results:</strong> 50 Hz safety filtering; 0.08–0.62% vs. 69.2–96.0% G1 pouring spill; 4.3 ms workstation / 36.0 ms Orin NX safety solve.</p>
                 <div class="sw-links">
                   <a href="dexreach/"><i class="fas fa-globe" aria-hidden="true"></i> project page</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="https://arxiv.org/abs/2612.17331" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i> paper</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="blog/orin-nx-curobo-dexreach/"><i class="fas fa-microchip" aria-hidden="true"></i> Orin NX benchmarks</a><span class="link-sep" aria-hidden="true">&bull;</span><span><i class="fab fa-github" aria-hidden="true"></i> code coming soon</span>
                 </div>
@@ -96,7 +96,7 @@
               </div>
               <div class="col-md-8 col-7 sw-details">
                 <p class="sw-title"><a href="https://github.com/coenwerem/realhand_l6_ros2" target="_blank" rel="noopener"><span class="tt">realhand_l6_ros2</span></a></p>
-                <p class="sw-subtitle">ROS 2 Jazzy package suite implementing a C++ <span class="tt">ros2_control</span> SystemInterface, SocketCAN driver, tactile contact-gated control, URDF/SRDF robot descriptions, launch files, and MoveIt 2 configuration for the RealHand L6 dexterous hand.</p>
+                <p class="sw-subtitle">ROS 2 Jazzy package suite implementing a C++ <span class="tt">ros2_control</span> SystemInterface, SocketCAN driver, tactile contact detection with force-thresholded closing, URDF/SRDF robot descriptions, launch files, and MoveIt 2 configuration for the RealHand L6 dexterous hand.</p>
                 <p class="sw-meta"><strong>Stack:</strong> C++, ROS 2 Jazzy, <span class="tt">ros2_control</span>, SocketCAN, MoveIt 2<span class="link-sep" aria-hidden="true">&bull;</span><strong>Verification:</strong> Mock hardware, virtual CAN (vcan), <span class="tt">launch_testing</span>, gtest/pytest CI, and physical right-hand validation.</p>
                 <div class="sw-links">
                   <a href="https://github.com/coenwerem/realhand_l6_ros2" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> code</a>
@@ -129,7 +129,7 @@
             <div class="row align-items-start">
               <div class="col-md-4 col-5">
                 <div class="sw-video">
-                  <video class="zoomable" src="videos/robot_learning_home_demo.mp4?v=timing-and-assembly-20261113" poster="videos/robot_learning_home_demo_poster.jpg?v=timing-and-assembly-20261113" width="1280" height="720" autoplay loop muted playsinline aria-label="Expert–ACT comparisons for G1-L6 parcel insertion, upright placement, and keyed peg insertion, followed by A7-L6 bimanual assembly in Isaac Lab." controlslist="nodownload"></video>
+                  <video class="zoomable" src="videos/robot_learning_home_demo.mp4?v=timing-and-assembly-20261113" poster="videos/robot_learning_home_demo_poster.jpg?v=timing-and-assembly-20261113" width="1280" height="720" autoplay loop muted playsinline aria-label="Expert–ACT comparisons for G1-L6 parcel insertion, upright placement, and keyed peg insertion, alongside A7-L6 bimanual assembly in Isaac Lab." controlslist="nodownload"></video>
                 </div>
               </div>
               <div class="col-md-8 col-7 sw-details">

@@ -56,10 +56,10 @@
       <article class="blog-body">
 <!-- BODY:start -->
 <p>Deploying visuomotor policies onto embedded robotics hardware requires more than low isolated kernel latency. A compiled engine must preserve numerical accuracy across target GPU architectures and TensorRT major versions, stay within tight control-loop deadlines when camera decode and system traffic contend for unified memory, and sustain closed-loop manipulation reliability without carrying training-framework dependencies on the robot. Workstation eager execution establishes none of those operating margins on its own.</p>
-<p>This note summarizes a systems deployment evaluation for a 51.6M-parameter, dual-camera Action Chunking with Transformers (ACT) policy controlling a 26-DoF bimanual manipulator. Portable Open Neural Network Exchange (ONNX) graphs were compiled natively with TensorRT on both a desktop workstation (RTX 5070 Ti) and an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a>, audited against real held-out trajectories, profiled under controlled sensor-contention loads, and evaluated in closed loop against a 500 Hz <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a> PhysX simulation over ZeroMQ. This note focuses strictly on measured runtime behavior, compiler verification, and systems trade-offs rather than policy-training algorithms or control formulation.</p>
+<p>This note summarizes a systems deployment evaluation for a 51.6M-parameter, dual-camera Action Chunking with Transformers (ACT) policy controlling a 26-DoF bimanual manipulator. I compiled portable Open Neural Network Exchange (ONNX) graphs natively with TensorRT on a desktop workstation (RTX 5070 Ti) and an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a>, audited numerical parity on held-out trajectories, profiled latency under controlled sensor-contention loads, and ran closed-loop evaluations against a 500 Hz <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a> PhysX simulation over ZeroMQ. The discussion covers measured runtime behavior, compiler verification, and systems trade-offs, without detailing policy-training algorithms or control formulation.</p>
 
 <h2 id="deployment-overview">Deployment Overview and Test Platforms</h2>
-<p>Each target compiled its own TensorRT engine from the same portable FP32 ONNX artifact. Runtime serving ran as a lightweight TensorRT and ZeroMQ process on both x86_64 and ARM64 hosts, removing training-library dependencies from the embedded board. On the Jetson Orin NX, MAXN power mode and locked CPU, GPU, and memory clocks were active before latency collection to eliminate dynamic voltage and frequency scaling variance.</p>
+<p>On each target, I compiled a native TensorRT engine from the same portable FP32 ONNX graph. Policy inference ran inside a lightweight TensorRT and ZeroMQ server on both x86_64 and ARM64 hosts, removing training-framework dependencies from the embedded board. On the Jetson Orin NX, I enabled MAXN power mode and locked CPU, GPU, and memory clocks before latency measurement to eliminate dynamic voltage and frequency scaling variance.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -113,7 +113,7 @@
 <tr>
 <td align="left">Cross-generation precision audit</td>
 <td align="left">4.83&times;10<sup>&minus;3</sup> rad max (Orin FP16) vs. 0.765 rad (desktop FP16)</td>
-<td align="left">165 real frames (Orin); 154 real frames (workstation)</td>
+<td align="left">165 held-out trajectory frames (Orin); 154 held-out trajectory frames (workstation)</td>
 </tr>
 <tr>
 <td align="left">Closed-loop 500 Hz simulation</td>
@@ -129,8 +129,8 @@
 </table></div>
 
 <h2 id="compiler-verification">Cross-Generation Compiler Verification</h2>
-<p>Before trusting latency measurements or connecting an engine to a closed-loop controller, every compiled artifact was audited against reference outputs on multi-frame real held-out trajectories rather than single-frame synthetic tensors. The acceptance gate required maximum absolute joint-command divergence below 5&times;10<sup>&minus;3</sup> rad (0.29&deg;) across all 26 actuated degrees of freedom.</p>
-<p>That multi-frame audit caught a silent regression on the workstation toolchain. Under TensorRT 11.5 strong typing on the RTX 5070 Ti, an explicitly typed FP16 ONNX graph maintained tight ONNX-level parity (2.8&times;10<sup>&minus;4</sup> rad), yet the compiled TensorRT engines exhibited a 0.765–0.766 rad (43.8&deg;) step-0 output divergence on real trajectories at both optimization level 3 and optimization level 5. Both desktop FP16 engines were rejected. By contrast, compiling the portable FP32 ONNX graph on the Jetson Orin NX with TensorRT 10.3 FP16 passed the real-trajectory gate cleanly across 165 held-out frames with a maximum error of 4.83&times;10<sup>&minus;3</sup> rad (0.28&deg;)&mdash;158&times; tighter than the rejected desktop FP16 builds.</p>
+<p>Before trusting latency measurements or connecting an engine to a closed-loop controller, I audited every compiled artifact against reference outputs across multi-frame held-out trajectories instead of single-frame synthetic tensors. The acceptance criterion required maximum absolute joint-command divergence below 5&times;10<sup>&minus;3</sup> rad (0.29&deg;) across all 26 actuated degrees of freedom.</p>
+<p>Multi-frame verification revealed a silent regression on the workstation toolchain. Under TensorRT 11.5 strong typing on the RTX 5070 Ti, an explicitly typed FP16 ONNX graph maintained tight ONNX-level parity (2.8&times;10<sup>&minus;4</sup> rad), yet the compiled TensorRT engines exhibited a 0.765–0.766 rad (43.8&deg;) step-0 output divergence on held-out trajectories at both optimization level 3 and optimization level 5. I rejected both desktop FP16 engines. By contrast, compiling the portable FP32 ONNX graph on the Jetson Orin NX with TensorRT 10.3 FP16 satisfied the accuracy criterion across 165 held-out trajectory frames with a maximum error of 4.83&times;10<sup>&minus;3</sup> rad (0.28&deg;), which is 158&times; tighter than the rejected desktop FP16 builds.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -138,8 +138,8 @@
 <th align="right">Size</th>
 <th align="right">GPU med / p99</th>
 <th align="right">Live ZMQ med / p99</th>
-<th align="right">Real-frame error (mean / max)</th>
-<th align="left">Gate status</th>
+<th align="right">Held-out trajectory error (mean / max)</th>
+<th align="left">Validation status</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -193,11 +193,11 @@
 </tbody>
 </table></div>
 
-<p>The practical implication is straightforward: ONNX-level parity and synthetic random-input checks do not catch backend-specific TensorRT compilation regressions. Every engine artifact should pass multi-frame real-trajectory verification on its exact target GPU and runtime version before entering hardware or simulation control loops.</p>
+<p>The practical implication is straightforward: ONNX-level parity and synthetic random-input checks do not detect backend-specific TensorRT compilation regressions. Every engine artifact should pass multi-frame verification on held-out trajectories using its exact target GPU and runtime version before entering hardware or simulation control loops.</p>
 
 <h2 id="memory-contention">Unified-Memory Contention and Local vs. Remote Execution</h2>
-<p>Unlike a discrete desktop GPU with dedicated video memory, the Jetson Orin NX shares LPDDR5 memory across the CPU, GPU, and media engines. Real-world camera decode, image encoding, and concurrent memory traffic therefore compete directly with policy inference for external memory controller (EMC) bandwidth rather than streaming multiprocessor compute alone.</p>
-<p>To quantify that effect, both Orin NX engines were swept across four conditions (300 iterations per condition) while recording board telemetry with tegrastats: isolated GPU execution (C0), idle end-to-end preprocessing and inference (C1), concurrent dual-camera decode and JPEG processing (C2a), and dual-camera load combined with sustained shared LPDDR5 EMC traffic (C2b).</p>
+<p>Unlike a discrete desktop GPU with dedicated video memory, the Jetson Orin NX shares LPDDR5 memory across the CPU, GPU, and media engines. Camera decode, image encoding, and concurrent memory traffic therefore compete directly with policy inference for external memory controller (EMC) bandwidth, not streaming multiprocessor compute alone.</p>
+<p>To quantify this contention, I swept both Orin NX engines across four conditions (300 iterations per condition) while recording board telemetry with tegrastats: isolated GPU execution (C0), idle end-to-end preprocessing and inference (C1), concurrent dual-camera decode and JPEG processing (C2a), and dual-camera load combined with sustained shared LPDDR5 EMC traffic (C2b).</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -303,12 +303,12 @@
 </tbody>
 </table></div>
 
-<p>Under heavy memory contention (C2b), GPU utilization dropped sharply&mdash;from 63.9% to 33.3% for FP16 and from 76.9% to 56.4% for FP32&mdash;while 99th-percentile latency rose 5.8–7.3&times;. The engine was compute-idle and memory-starved, showing why isolated median benchmarks understate tail latency on unified-memory SoCs. Halving engine weight footprint from 133 MB to 67 MB via FP16 eased LPDDR5 pressure enough to cut dual-camera (C2a) p99 latency by 2.2&times; (19.09 to 8.54 ms), save 2.06 W at idle, and keep C2b p99 inside a 50 ms (20 Hz) deadline (48.55 vs. 56.33 ms; 99.7% vs. 96.7% on-time).</p>
+<p>Under heavy memory contention (C2b), GPU utilization dropped sharply, from 63.9% to 33.3% for FP16 and from 76.9% to 56.4% for FP32, while 99th-percentile latency rose 5.8–7.3&times;. Because the engine was compute-idle and memory-starved, isolated median benchmarks understate tail latency on unified-memory SoCs. Halving engine weight footprint from 133 MB to 67 MB via FP16 eased LPDDR5 pressure enough to reduce dual-camera (C2a) p99 latency by 2.2&times; (19.09 to 8.54 ms), save 2.06 W at idle, and keep C2b p99 inside a 50 ms (20 Hz) deadline (48.55 vs. 56.33 ms; 99.7% vs. 96.7% on-time).</p>
 <p>Local execution also outperformed remote offloading by a wide margin. Serving the 67 MB FP16 engine onboard (6.16–8.54 ms across C1–C2a) ran roughly 15&times; faster than offloading uncompressed 345 KB dual-RGB frames over a wide-area network link, which measured 91–94 ms median and 149–256 ms p99 round-trip latency.</p>
 
 <figure>
   <img src="static/img/edge_trt_contention_and_parity.png" alt="Two-panel bar chart showing Jetson Orin NX latency under sensor and LPDDR5 contention and cross-generation TensorRT precision error" loading="lazy">
-  <figcaption><strong>Edge Latency Under Memory Contention and Cross-Generation Precision Audit.</strong> (a) Orin NX median and 99th-percentile latencies from isolated execution (C0) through concurrent dual-camera decode and shared LPDDR5 EMC traffic (C2b), relative to a 50 ms (20 Hz) control budget. (b) Real-frame maximum and mean absolute divergence across TensorRT 10.3 (Orin NX) and TensorRT 11.5 (RTX 5070 Ti), showing the 0.765–0.766 rad regression on desktop FP16 builds against the 5&times;10<sup>&minus;3</sup> rad gate.</figcaption>
+  <figcaption><strong>Edge Latency Under Memory Contention and Cross-Generation Precision Audit.</strong> (a) Orin NX median and 99th-percentile latencies from isolated execution (C0) through concurrent dual-camera decode and shared LPDDR5 EMC traffic (C2b), relative to a 50 ms (20 Hz) control budget. (b) Held-out trajectory maximum and mean absolute divergence across TensorRT 10.3 (Orin NX) and TensorRT 11.5 (RTX 5070 Ti), showing the 0.765–0.766 rad regression on desktop FP16 builds against the 5&times;10<sup>&minus;3</sup> rad acceptance threshold.</figcaption>
 </figure>
 
 <h2 id="closed-loop-validation">Closed-Loop Edge-in-the-Loop Validation</h2>
@@ -363,13 +363,13 @@
 </figure>
 
 <figure class="blog-fig--video">
-  <video controls muted playsinline preload="metadata" poster="static/img/orin_nx_fp16_closed_loop_poster.jpg" aria-label="Dual-camera closed-loop bimanual insertion in 500 Hz Isaac Lab PhysX driven live by the 8 GB Jetson Orin NX TensorRT 10.3 FP16 engine"><source src="static/video/orin_nx_fp16_closed_loop.mp4" type="video/mp4"><a href="static/video/orin_nx_fp16_closed_loop.mp4">Watch the video.</a></video>
-  <figcaption><strong>Live Closed-Loop Execution Driven by Jetson Orin NX (FP16).</strong> Dual-camera rollout of 500 Hz Isaac Lab PhysX controlled over ZeroMQ by the 67 MB TensorRT 10.3 FP16 engine on the 8 GB Orin NX under concurrent dual-camera load (6.4–8.6 ms live server latency, 13.21 W mean board power, 0.000 rad hand-limit violations).</figcaption>
+  <video controls muted playsinline preload="metadata" poster="static/img/orin_nx_fp16_closed_loop_poster.jpg" aria-label="Dual-camera closed-loop bimanual insertion in 500 Hz Isaac Lab PhysX controlled over ZeroMQ by the 8 GB Jetson Orin NX TensorRT 10.3 FP16 engine"><source src="static/video/orin_nx_fp16_closed_loop.mp4" type="video/mp4"><a href="static/video/orin_nx_fp16_closed_loop.mp4">Watch the video.</a></video>
+  <figcaption><strong>Live Closed-Loop Execution on Jetson Orin NX (FP16).</strong> Dual-camera rollout of 500 Hz Isaac Lab PhysX controlled over ZeroMQ by the 67 MB TensorRT 10.3 FP16 engine on the 8 GB Orin NX under concurrent dual-camera load (6.4–8.6 ms live server latency, 13.21 W mean board power, 0.000 rad hand-limit violations).</figcaption>
 </figure>
 
 <figure class="blog-fig--video">
-  <video controls muted playsinline preload="metadata" poster="static/img/rtx5070_tf32_closed_loop_poster.jpg" aria-label="Dual-camera closed-loop bimanual insertion in 500 Hz Isaac Lab PhysX driven live by the RTX 5070 Ti TensorRT 11.5 TF32 engine"><source src="static/video/rtx5070_tf32_closed_loop.mp4" type="video/mp4"><a href="static/video/rtx5070_tf32_closed_loop.mp4">Watch the video.</a></video>
-  <figcaption><strong>Workstation Reference Driven by RTX 5070 Ti (TF32).</strong> Paired dual-camera rollout controlled by the 132 MB TensorRT 11.5 TF32 engine on the RTX 5070 Ti (1.6–2.1 ms live server latency, 0.953 ms GPU median, 0.000 rad hand-limit violations).</figcaption>
+  <video controls muted playsinline preload="metadata" poster="static/img/rtx5070_tf32_closed_loop_poster.jpg" aria-label="Dual-camera closed-loop bimanual insertion in 500 Hz Isaac Lab PhysX controlled over ZeroMQ by the RTX 5070 Ti TensorRT 11.5 TF32 engine"><source src="static/video/rtx5070_tf32_closed_loop.mp4" type="video/mp4"><a href="static/video/rtx5070_tf32_closed_loop.mp4">Watch the video.</a></video>
+  <figcaption><strong>Workstation Reference on RTX 5070 Ti (TF32).</strong> Paired dual-camera rollout controlled by the 132 MB TensorRT 11.5 TF32 engine on the RTX 5070 Ti (1.6–2.1 ms live server latency, 0.953 ms GPU median, 0.000 rad hand-limit violations).</figcaption>
 </figure>
 
 <h2 id="systems-takeaways">Systems-Level Deployment Takeaways</h2>

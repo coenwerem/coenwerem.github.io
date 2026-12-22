@@ -60,7 +60,7 @@
       <section class="gdf-section ps-intro" aria-label="Research Overview"><div class="gdf-wrap">
         <div class="gdf-prose">
           <p>We introduce ParcelStow, an Isaac Lab benchmark for comparing expert and learned-policy success rates under variation in execution timing. We analyze task-stage failures in parcel insertion, upright placement, and keyed peg insertion.</p>
-          <p>The timing intervention changes the time available for selected manipulation phases: we divide their durations by a scalar speedup factor <var>r</var>. At <var>r</var> = 2, we halve those durations while keeping acquisition and settling durations fixed.</p>
+          <p>The timing variation changes the time available for selected manipulation phases: we divide their durations by a scalar speedup factor <var>r</var>. At <var>r</var> = 2, we halve those durations while keeping acquisition and settling durations fixed.</p>
         </div>
         <h2 class="gdf-h2" id="g1-l6-parcelstow">ParcelStow with the G1-L6 Humanoid</h2>
         <div class="gdf-prose">
@@ -79,7 +79,7 @@
 
       <section class="gdf-section gdf-section--alt" id="results"><div class="gdf-wrap">
         <h2 class="gdf-h2">Expert–ACT Comparisons</h2>
-        <div class="gdf-prose"><p>These evaluations use fixed state-based policies in Isaac Lab simulation. ACT matched or exceeded expert nominal task success on all three tasks. At the higher speedup factors in the table, the expert succeeded more often. For parcel insertion, this difference appears within the demonstrated speed range; for upright placement and keyed peg insertion, it appears beyond that range.</p></div>
+        <div class="gdf-prose"><p>These evaluations use fixed state-based policies in Isaac Lab simulation. ACT matched or exceeded expert nominal task success on all three tasks. At the higher speedup factors in the table, the expert succeeded more often. For parcel insertion, this difference appears within the demonstrated speed range; for upright placement and keyed peg insertion, it appears beyond the demonstrated speed range.</p></div>
 <figure class="control-diagram" aria-labelledby="parcelstow-evaluation-diagram"><div class="control-flow"><div class="control-block"><h3>Controlled Timing Variation</h3><p>Vary selected task-phase durations.</p></div>
 <div class="control-block control-block--controller"><h3>Expert–ACT Evaluation</h3><p>Evaluate both policies on parcel insertion, upright placement, and keyed peg insertion.</p></div>
 <div class="control-block"><h3>Robustness Comparison</h3><p>Compare task-success counts and expert-minus-ACT differences across speedup factors.</p></div></div><figcaption id="parcelstow-evaluation-diagram">Task speedup changes the time available for execution. Video playback speed changes only how the recorded execution is viewed.</figcaption></figure>
