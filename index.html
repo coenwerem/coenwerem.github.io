@@ -33,7 +33,7 @@
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="stylesheet.css?v=20261222-polish">
+  <link rel="stylesheet" href="stylesheet.css?v=20261222-justify">
 </head>
 
 <body>
@@ -95,7 +95,7 @@
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Engineering Note</p>
             <h3 class="editorial-title"><a href="blog/orin-nx-tensorrt-act-deployment/">Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX</a></h3>
-            <p class="editorial-summary">Deploying visuomotor policies on embedded robotics hardware requires preserving numerical accuracy across compiler toolchains and meeting control-loop latency budgets under shared-memory contention. I compiled a 26-DoF bimanual ACT policy from ONNX with TensorRT on an RTX 5070 Ti and an 8 GB Jetson Orin NX, audited numerical parity on held-out trajectories, and evaluated closed-loop execution against 500 Hz Isaac Lab PhysX over ZeroMQ. Multi-frame verification revealed a 0.765 rad desktop FP16 regression, while the 67 MB Orin NX FP16 engine stayed within 4.83&times;10<sup>&minus;3</sup> rad across 165 held-out trajectory frames and completed 4/4 closed-loop insertions under concurrent dual-camera load at 6.4–8.6 ms live server latency and 13.21 W mean board power.</p>
+            <p class="editorial-summary">Deploying visuomotor policies on edge hardware requires compiler parity and bounded latency under memory contention. I compiled a bimanual ACT policy with TensorRT across an RTX 5070 Ti and an 8 GB Jetson Orin NX, identifying a 0.765 rad desktop FP16 regression and completing 4/4 closed-loop Isaac Lab insertions onboard (4.83&times;10<sup>&minus;3</sup> rad max error, 6.4–8.6 ms, 13.21 W).</p>
             <p class="editorial-links"><a href="blog/orin-nx-tensorrt-act-deployment/">Engineering Note</a></p>
           </div>
         </article>
