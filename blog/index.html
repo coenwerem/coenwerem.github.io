@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Notes | Clinton Enwerem</title>
-  <meta name="description" content="Technical walkthroughs and notes on GPU robotics software, grasp planning, and embedded deployment.">
+  <meta name="description" content="Engineering notes on GPU robotics software, TensorRT edge policy deployment, grasp planning, and embedded systems profiling.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/">
+  <meta property="og:title" content="Engineering Notes | Clinton Enwerem">
+  <meta property="og:description" content="Technical walkthroughs and benchmark reports on GPU robotics software, TensorRT edge policy deployment, grasp planning, and embedded execution.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clintonenwerem.com/blog/">
+  <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../images/favicon/favicon-32x32.png">
   <style>
     html { background-color: #f8f8f8; }
@@ -14,9 +20,9 @@
   <script>(function(){var t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark-mode":"light-mode");document.documentElement.classList.add(t);})();</script>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="../stylesheet.css?v=bold-size-inherit-20261031">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261222-polish">
   <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20260913b">
-  <link rel="stylesheet" href="./static/css/blog.css?v=20261204-sidebar">
+  <link rel="stylesheet" href="./static/css/blog.css?v=20261222-cards">
 </head>
 <body class="blog-page">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -24,15 +30,23 @@
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero">
       <h1 class="gdf-title">Engineering Notes</h1>
-      <h2 class="gdf-subtitle">Technical walkthroughs on GPU robotics software, grasp planning, and embedded deployment</h2>
+      <h2 class="gdf-subtitle">Systems evaluations on GPU robotics software, TensorRT policy deployment, grasp planning, and embedded execution</h2>
     </header>
     <main id="main">
       <section class="blog-list" aria-label="Posts">
         <article class="blog-card">
-          <a href="orin-nx-curobo-dexreach/?v=20261209-task-aware"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="A7-L6 robot, test object, ZED camera and Jetson Orin NX in the workcell" loading="lazy"></a>
+          <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab driven by a Jetson Orin NX TensorRT engine" loading="lazy"></a>
+          <div>
+            <p class="blog-meta"><time datetime="2026-12-21">December 21, 2026</time></p>
+            <h2><a href="orin-nx-tensorrt-act-deployment/">Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX</a></h2>
+            <p>Cross-generation TensorRT precision verification (TRT 10.3 on <span class="tt">sm_87</span> vs. TRT 11.5 on <span class="tt">sm_120</span>), LPDDR5 memory-contention profiling under dual-camera load, and 4/4 closed-loop 500 Hz Isaac Lab validation over ZeroMQ with RTX 5070 Ti comparisons.</p>
+          </div>
+        </article>
+        <article class="blog-card">
+          <a href="orin-nx-curobo-dexreach/"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="A7-L6 robot, test object, ZED camera and Jetson Orin NX in the workcell" loading="lazy"></a>
           <div>
             <p class="blog-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
-            <h2><a href="orin-nx-curobo-dexreach/?v=20261209-task-aware">Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX</a></h2>
+            <h2><a href="orin-nx-curobo-dexreach/">Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX</a></h2>
             <p>Target-specific CUDA artifact export and native ARM64 execution on an 8 GB Jetson Orin NX, with cuRobo benchmarks, DexReach grasp-planning memory profiles, and CPU/GPU safety filtering during physical manipulation.</p>
           </div>
         </article>
@@ -43,6 +57,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../";</script>
-  <script src="../scripts.js?v=video-controls-20261103"></script>
+  <script src="../scripts.js?v=20261221-senior"></script>
 </body>
 </html>

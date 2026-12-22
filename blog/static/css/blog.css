@@ -310,9 +310,11 @@
 }
 .blog-list { max-width: var(--site-content-width); margin: 0 auto; padding: 0.5rem var(--site-gutter) 2.5rem; }
 .blog-card { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--border-color); }
-.blog-card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.blog-card > a { display: block; }
+.blog-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; background: var(--bg-card-img); }
 .blog-card h2 { font-size: 1.3rem; font-weight: 700; margin: 0 0 0.35rem; }
-.blog-card h2 a { color: var(--text-color); }
+.blog-card h2 a { color: var(--theme-primary); }
+.blog-card h2 a:hover { text-decoration: underline; }
 .blog-card p { color: var(--text-color); line-height: 1.55; margin: 0 0 0.4rem; text-align: justify; }
 .blog-card .blog-meta { margin: 0 0 0.4rem; }
 @media (max-width: 768px) {

@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clinton Enwerem | Academic CV</title>
+    <title>Clinton Enwerem | CV &amp; Résumé</title>
+    <meta name="description" content="Résumé and curriculum vitae of Clinton Enwerem, Ph.D. — robotics research and software engineering.">
+    <link rel="canonical" href="https://clintonenwerem.com/cv.html">
+    <meta property="og:title" content="Clinton Enwerem | CV &amp; Résumé">
+    <meta property="og:description" content="Downloadable industry résumé and full CV covering dexterous manipulation, GPU planning, TensorRT edge deployment, and publications.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://clintonenwerem.com/cv.html">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@1.0.0/fonts.css"> -->
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="stylesheet.css?v=20260913-controls">
+    <link rel="stylesheet" href="stylesheet.css?v=20261222-cvfix">
     <style>
       html { background-color: #f8f8f8; }
       html.dark-mode { background-color: #22272e; }
@@ -41,7 +48,7 @@
                     <tr style="padding:0px">
                       <td style="padding:2.5% 0;width:100%;vertical-align:middle">
                         <p style="text-align:center;margin-top: 3em;">
-                          <name style="font-weight: 500;">Academic CV</name>
+                          <name style="font-weight: 500;">CV &amp; Résumé</name>
                         </p>
                         <p class="headhr"></p>
                       </td>
@@ -66,8 +73,8 @@
               </nav>
             </div>
             <div class="cv-download-links">
-              <a href="data/cv/Clinton_Enwerem_CV.pdf?v=20261216-tsef" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download CV</a>
-              <a href="data/resume/Clinton_Enwerem_Resume.pdf?v=20261124-defense" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Résumé</a>
+              <a class="cv-download-primary" href="data/resume/Clinton_Enwerem_Resume.pdf?v=20261124-defense" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Résumé</a>
+              <a href="data/cv/Clinton_Enwerem_CV.pdf?v=20261216-tsef" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Full CV</a>
             </div>
           </section>
           <div class="cv-content">
@@ -113,7 +120,7 @@
             <span class="cv-entry"> <span style="font-weight: bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, “FIRMGrasp: A Friction-Informed Risk Margin for Robust Grasp Synthesis,” arXiv preprint, 2026. <a href="https://arxiv.org/abs/2607.25049">arXiv link</a></span>
         </li><li>
             <span class="cv-year">2026</span>
-            <span class="cv-entry"> <span style="font-weight: bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, “EquiDexFlow: Contact-Grounded SE(3)-Equivariant Dexterous Grasp Generative Flows,” arXiv preprint, 2026. <a href="http://arxiv.org/abs/2606.12728">arXiv link</a></span>
+            <span class="cv-entry"> <span style="font-weight: bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, “EquiDexFlow: Contact-Grounded SE(3)-Equivariant Dexterous Grasp Generative Flows,” arXiv preprint, 2026. <a href="https://arxiv.org/abs/2606.12728">arXiv link</a></span>
         </li></ul>
 <h4 class="subsubsection-heading">In Conference Proceedings</h4><ul>
 <li>
@@ -200,7 +207,7 @@
 <ul>
 <li>
             <span class="cv-year">Robotics</span>
-            <span class="cv-entry">ROS/ROS2, ros2_control, MoveIt 2, MoveIt Servo, VR teleoperation, DimOS, MuJoCo, Drake, Gazebo, Isaac Sim, Isaac Lab, Pinocchio, RViz, URDF/SRDF/MJCF, SocketCAN.</span>
+            <span class="cv-entry">cuRobo, ROS/ROS2, ros2_control, MoveIt 2, MoveIt Servo, VR teleoperation, DimOS, MuJoCo, Drake, Gazebo, Isaac Sim, Isaac Lab, Newton, Pinocchio, RViz, URDF/SRDF/MJCF, SocketCAN.</span>
         </li><li>
             <span class="cv-year">Motion Planning</span>
             <span class="cv-entry">RRT*, Informed RRT*, Sampling-Based Planning, FCL Collision Checking, OMPL.</span>
@@ -214,6 +221,9 @@
             <span class="cv-year">ML</span>
             <span class="cv-entry">PyTorch, TensorFlow.</span>
         </li><li>
+            <span class="cv-year">Edge AI &amp; Inference</span>
+            <span class="cv-entry">TensorRT (10.3/11.5), ONNX/ONNX Runtime, ZeroMQ, Jetson Orin NX (ARM64).</span>
+        </li><li>
             <span class="cv-year">Perception &amp; State Estimation</span>
             <span class="cv-entry">FoundationPose, BundleSDF, SAM 2, SAM 3D, PCL, OpenCV.</span>
         </li><li>
@@ -221,7 +231,7 @@
             <span class="cv-entry">mock hardware, virtual CAN, launch_testing, gtest/pytest, CI.</span>
         </li><li>
             <span class="cv-year">GPU Computing</span>
-            <span class="cv-entry">MuJoCo Warp, JAX.</span>
+            <span class="cv-entry">CUDA, Warp, MuJoCo Warp, cuRobo, JAX.</span>
         </li><li>
             <span class="cv-year">Programming</span>
             <span class="cv-entry">Python, C++, MATLAB, Bash, LaTeX.</span>
@@ -289,16 +299,6 @@
 <li class="cv-role-content">Completed graduate-level coursework and projects in robotics, control theory, ML, and IoT.</li></ul>
 <!-- PORTFOLIO-CV:training-certificate:end -->
 
-<h4 class="subsubsection-heading">Open Courseware</h4><ul>
-<li>
-            <span class="cv-year-season">Fall 2025</span><span class="cv-entry-season"> Robot Learning (USC).</span>
-        </li><li>
-            <span class="cv-year-season">Summer 2025</span><span class="cv-entry-season"> Planning &amp; Learning in Robotics (UCSD), Principles of Robot Autonomy I &amp; II (Stanford).</span>
-        </li><li>
-            <span class="cv-year-season">Summer 2023</span><span class="cv-entry-season"> Bayesian Statistics (UCSD, Coursera).</span>
-        </li><li>
-            <span class="cv-year-season">Summer 2022</span><span class="cv-entry-season"> Autonomous Navigation for Flying Robots (TUM, edX).</span>
-        </li></ul>
 <h3 class="subsection-heading">Professional Service, Outreach, &amp; Mentoring</h3><!-- PORTFOLIO-CV:service:start -->
 <ul>
 <li>
@@ -316,7 +316,7 @@
 <h3 class="subsection-heading">Miscellany</h3><ul>
 <li>
             <span class="cv-year">Languages</span>
-            <span class="cv-entry">English (Fluent; TOEFL iBT: 110/120), Japanese (Conversational).</span>
+            <span class="cv-entry">English, Japanese (Conversational).</span>
         </li></ul>
 
           </div>
@@ -328,6 +328,6 @@
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <script src="scripts.js?v=20260913-email-link"></script>
+    <script src="scripts.js?v=20261221-senior"></script>
 </body>
 </html>

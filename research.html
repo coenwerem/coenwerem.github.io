@@ -5,6 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clinton Enwerem | Research</title>
+  <meta name="description" content="Peer-reviewed publications, preprints, and demonstrations in dexterous grasping, contact-rich manipulation, safe control, and robot learning.">
+  <link rel="canonical" href="https://clintonenwerem.com/research.html">
+  <meta property="og:title" content="Clinton Enwerem | Research">
+  <meta property="og:description" content="Publications at IROS, CDC, ECC, and IEEE L-CSS plus recent work on GPU-accelerated grasp and motion generation and contact-rich manipulation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clintonenwerem.com/research.html">
+  <meta property="og:image" content="https://clintonenwerem.com/dexreach/static/media/dexreach-matched-panel-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico" type="image/x-icon">
   <style>
     html { background-color: #f8f8f8; }
@@ -28,7 +36,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Your custom CSS -->
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261205-graspit-theme">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261222-polish">
 </head>
 
 <body>
@@ -269,18 +277,16 @@
                             <span class="research-theme-chevron" aria-hidden="true"></span>
                           </summary>
                           <div class="research-theme-cards research-theme-cards--learning">
-<div class="sw-entry research-demo-card" id="research-adroit-dapg" data-demo-picker data-demo-target="relocation">
+<div class="sw-entry research-demo-card" id="research-adroit-dapg" data-demo-picker data-demo-target="assembly">
 <span class="research-demo-anchor" id="research-a7-rlpd" data-demo-target="assembly" aria-hidden="true"></span>
-<span class="research-demo-anchor" id="research-adroit-pen" data-demo-target="pen" aria-hidden="true"></span>
-<div class="sw-video" style="background-image:url('reinforcement-learning/static/adroit-dapg-poster.jpg?v=charcoal-20261028');"><video class="zoomable" src="reinforcement-learning/static/adroit-dapg-comparison.mp4?v=charcoal-20261028" poster="reinforcement-learning/static/adroit-dapg-poster.jpg?v=charcoal-20261028" data-playback-rate="1.5" loop muted playsinline preload="none" controlslist="nodownload" aria-label="Relocation · DAPG"></video></div>
+<div class="sw-video" style="background-image:url('reinforcement-learning/static/a7-rlpd-poster.jpg?v=edited-20261028');"><video class="zoomable" src="reinforcement-learning/static/a7-rlpd-assembly.mp4?v=edited-20261028" poster="reinforcement-learning/static/a7-rlpd-poster.jpg?v=edited-20261028" data-playback-rate="1.5" loop muted playsinline preload="none" controlslist="nodownload" aria-label="Bimanual Assembly · Residual RL"></video></div>
 <p class="sw-title">Reinforcement Learning</p>
 <div class="research-demo-controls"><label class="sr-only" for="research-adroit-dapg-choice">Choose a reinforcement learning demonstration</label><select class="research-demo-select" id="research-adroit-dapg-choice">
-<option value="relocation" data-demo-source="reinforcement-learning/static/adroit-dapg-comparison.mp4?v=charcoal-20261028" data-demo-poster="reinforcement-learning/static/adroit-dapg-poster.jpg?v=charcoal-20261028" data-demo-description="I reproduced DAPG relocation results in MuJoCo / Adroit: 95/100 successful episodes with deterministic action selection and 98/100 with stochastic actions, compared with 0/100 for behavior cloning in both modes." data-demo-href="reinforcement-learning/#adroit-dapg" data-demo-link-label="Study and Results" data-playback-rate="1.5">Relocation · DAPG</option>
-<option value="assembly" data-demo-source="reinforcement-learning/static/a7-rlpd-assembly.mp4?v=edited-20261028" data-demo-poster="reinforcement-learning/static/a7-rlpd-poster.jpg?v=edited-20261028" data-demo-description="I integrated RLPD with feedback control for assembly using the A7-L6 bimanual robot manipulator. The initial and updated policies each completed 12/12 evaluations across three friction conditions." data-demo-href="reinforcement-learning/#a7-rlpd" data-demo-link-label="Study and Demonstration" data-playback-rate="1.5">Bimanual Assembly · Residual RL</option>
-<option value="pen" data-demo-source="reinforcement-learning/static/adroit-pen.mp4?v=pen-075x-20261104" data-demo-poster="reinforcement-learning/static/adroit-pen.jpg?v=pen-075x-20261104" data-demo-description="We evaluate a pretrained Demonstration-Augmented Policy Gradient (DAPG) policy for in-hand pen reorientation." data-demo-href="" data-demo-link-label="Study and Demonstration" data-playback-rate="1.5">Pen Reorientation · Pretrained DAPG</option>
+<option value="assembly" data-demo-source="reinforcement-learning/static/a7-rlpd-assembly.mp4?v=edited-20261028" data-demo-poster="reinforcement-learning/static/a7-rlpd-poster.jpg?v=edited-20261028" data-demo-description="I integrated RLPD with feedback control for assembly using the A7–L6 bimanual manipulator. The initial and updated policies each completed 12/12 evaluations across three friction conditions." data-demo-href="reinforcement-learning/#a7-rlpd" data-demo-link-label="Study and Demonstration" data-playback-rate="1.5">Bimanual Assembly · Residual RL</option>
+<option value="relocation" data-demo-source="reinforcement-learning/static/adroit-dapg-comparison.mp4?v=charcoal-20261028" data-demo-poster="reinforcement-learning/static/adroit-dapg-poster.jpg?v=charcoal-20261028" data-demo-description="MuJoCo / Adroit relocation benchmark: 95/100 successful episodes with deterministic DAPG action selection and 98/100 stochastic, compared with 0/100 for behavior cloning." data-demo-href="reinforcement-learning/#adroit-dapg" data-demo-link-label="Study and Results" data-playback-rate="1.5">Relocation · DAPG Benchmark</option>
 </select></div>
-<div class="sw-subtitle"><p class="research-demo-description">I reproduced DAPG relocation results in MuJoCo / Adroit: 95/100 successful episodes with deterministic action selection and 98/100 with stochastic actions, compared with 0/100 for behavior cloning in both modes.</p></div>
-<div class="sw-links"><a href="reinforcement-learning/#adroit-dapg"><i class="fas fa-globe" aria-hidden="true"></i><span>Study and Results</span></a></div></div>
+<div class="sw-subtitle"><p class="research-demo-description">I integrated RLPD with feedback control for assembly using the A7–L6 bimanual manipulator. The initial and updated policies each completed 12/12 evaluations across three friction conditions.</p></div>
+<div class="sw-links"><a href="reinforcement-learning/#a7-rlpd"><i class="fas fa-globe" aria-hidden="true"></i><span>Study and Demonstration</span></a></div></div>
 
 <div class="sw-entry research-demo-card" id="research-imitation-learning" data-demo-picker data-demo-target="comparisons">
 <span class="research-demo-anchor" id="research-diffusion-assembly" data-demo-target="diffusion" aria-hidden="true"></span>
@@ -298,8 +304,7 @@
 <div class="sw-entry research-demo-card" id="openvla-manipulation-monitoring">
 <div class="sw-video" style="background-image:url('videos/openvla_bimanual_recovery.jpg?v=footer-clean-20261031');"><video class="zoomable" src="videos/openvla_bimanual_recovery.mp4?v=footer-clean-20261031" poster="videos/openvla_bimanual_recovery.jpg?v=footer-clean-20261031" data-playback-rate="1.5" loop muted playsinline preload="none" controlslist="nodownload" aria-label="OpenVLA-7B monitoring and recovery"></video></div>
 <p class="sw-title">Foundation Policies · OpenVLA-7B</p>
-<div class="sw-subtitle"><p class="research-demo-description">Supervised fine-tuning (SFT) of VLAs for monitoring task progress and triggering recovery from visuo-tactile feedback.</p></div>
-<div class="sw-links" hidden><a href=""><i class="fas fa-globe" aria-hidden="true"></i><span>Study and Demonstration</span></a></div></div>
+<div class="sw-subtitle"><p class="research-demo-description">Supervised fine-tuning (SFT) of VLAs for monitoring task progress and triggering recovery from visuo-tactile feedback.</p></div></div>
 
 <div class="sw-entry research-demo-card" id="safe-teleoperation">
 <div class="sw-video" style="background-image:url('videos/safe_teleoperation_tasks_poster.jpg?v=bimanual-crop-20261112');"><video class="zoomable" src="videos/safe_teleoperation_tasks.mp4?v=bimanual-crop-20261112" poster="videos/safe_teleoperation_tasks_poster.jpg?v=bimanual-crop-20261112" data-playback-rate="1" loop muted playsinline preload="none" controlslist="nodownload" aria-label="Hardware teleoperation: single-arm workspace safety and two bimanual tasks, constrained object relocation and key–housing insertion"></video></div>
@@ -311,6 +316,251 @@
 
                         <span class="sub-heading">Publications</span>
                         <p class="headhr"></p>
+
+                        <!-- PEER-REVIEWED:auto-generated:start -->
+                        <heading><span class="peer-reviewed">Peer-Reviewed</span></heading>
+                        <div class="publication-entry">
+                          <span class="project-section">2026</span>
+                          <p class="headhr"></p>
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">CDC</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;Risk-Constrained Belief-Space Optimization for Safe Control under Latent Uncertainty,&rdquo; <span style="font-style:oblique;">To appear in the Proceedings of the 65th IEEE Conference on Decision and Control (CDC), 2026.</span>
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enweremriskconstrainedbeliefspaceoptimization2026a" aria-expanded="false" aria-controls="bib-enweremriskconstrainedbeliefspaceoptimization2026a">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2604.03868" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2604.03868.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <a href="belief-cvar-mppi/" target="_blank" class="btn btn-link">project page</a>
+                            <div class="collapse" id="bib-enweremriskconstrainedbeliefspaceoptimization2026a">
+                              <div class="card card-body">
+                                <pre><code>@misc{enweremRiskConstrainedBeliefSpaceOptimization2026a,
+  title      = {{Risk-Constrained Belief-Space Optimization for Safe Control under Latent Uncertainty}},
+  author     = {Enwerem, Clinton and Baras, John S. and Belta, Calin},
+  year       = {2026},
+  month      = dec,
+  eprint     = {2604.03868},
+  eprinttype = {arxiv},
+  url        = {https://arxiv.org/abs/2604.03868},
+  doi        = {10.48550/arXiv.2604.03868},
+  note       = {\textit{To appear in the Proceedings of the 65th IEEE Conference on Decision and Control (CDC).} {\href{https://arxiv.org/abs/2604.03868}{\extlink{arXiv Link}}}},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">IROS</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span>, Shreya Kalyanaraman, John S. Baras, and Calin Belta, &ldquo;Variational Neural Belief Parameterizations for Robust Dexterous Grasping under Multimodal Uncertainty,&rdquo; In the Proceedings of the 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 3117–3124, 2026.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enweremvariationalneuralparameterizations2026a" aria-expanded="false" aria-controls="bib-enweremvariationalneuralparameterizations2026a">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2604.25897" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2604.25897.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <a href="vnb-grasp/" target="_blank" class="btn btn-link">project page</a>
+                            <div class="collapse" id="bib-enweremvariationalneuralparameterizations2026a">
+                              <div class="card card-body">
+                                <pre><code>@inproceedings{enweremVariationalNeuralParameterizations2026a,
+  title      = {{Variational Neural Belief Parameterizations for Robust Dexterous Grasping under Multimodal Uncertainty}},
+  author     = {Enwerem, Clinton and Kalyanaraman, Shreya and Baras, John S. and Belta, Calin},
+  booktitle  = {2026 {IEEE/RSJ} {International} {Conference} on {Intelligent} {Robots} and {Systems} ({IROS})},
+  pages      = {3117--3124},
+  address    = {Pittsburgh, PA, USA},
+  eventdate  = {2026-09-27/2026-10-01},
+  month      = sep,
+  year       = {2026},
+  eprint     = {2604.25897},
+  eprinttype = {arxiv},
+  url        = {https://arxiv.org/abs/2604.25897},
+  doi        = {10.48550/arXiv.2604.25897},
+  note       = {{\href{https://arxiv.org/abs/2604.25897}{\extlink{arXiv Link}}}},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <span class="project-section">2025</span>
+                          <p class="headhr"></p>
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">CDC</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span>, Aniruddh G. Puranic, John S. Baras, and Calin Belta, &ldquo;Safety-Aware Reinforcement Learning for Control via Risk-Sensitive Action-Value Iteration and Quantile Regression,&rdquo; In the Proceedings of the 2025 IEEE 64th Conference on Decision and Control (CDC), pp. 4890–4895, 2025.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enwerem2025safety" aria-expanded="false" aria-controls="bib-enwerem2025safety">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2506.06954" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2506.06954.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <div class="collapse" id="bib-enwerem2025safety">
+                              <div class="card card-body">
+                                <pre><code>@inproceedings{enwerem2025safety,
+  title     = {{Safety-Aware Reinforcement Learning for Control via Risk-Sensitive Action-Value Iteration and Quantile Regression}},
+  author    = {Enwerem, Clinton and Puranic, Aniruddh G. and Baras, John S. and Belta, Calin},
+  booktitle = {2025 {IEEE} 64th Conference on Decision and Control (CDC)},
+  pages     = {4890--4895},
+  year      = {2025},
+  month     = dec,
+  doi       = {10.1109/CDC57313.2025.11312575},
+  note      = {{\href{https://arxiv.org/abs/2506.06954}{\extlink{arXiv Link}}}},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <span class="project-section">2024</span>
+                          <p class="headhr"></p>
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">CDC</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span>, Erfaun Noorani, John S. Baras, and Brian M. Sadler, &ldquo;Robust Stochastic Shortest-Path Planning via Risk-Sensitive Incremental Sampling,&rdquo; In the Proceedings of the 2024 IEEE 63rd Conference on Decision and Control (CDC), pp. 1087–1094, 2024.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enwerem2024robust" aria-expanded="false" aria-controls="bib-enwerem2024robust">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2408.08668" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2408.08668.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <div class="collapse" id="bib-enwerem2024robust">
+                              <div class="card card-body">
+                                <pre><code>@inproceedings{enwerem2024robust,
+  title     = {{Robust Stochastic Shortest-Path Planning via Risk-Sensitive Incremental Sampling}},
+  author    = {Enwerem, Clinton and Noorani, Erfaun and Baras, John S. and Sadler, Brian M.},
+  booktitle = {2024 {IEEE} 63rd Conference on Decision and Control (CDC)},
+  pages     = {1087--1094},
+  year      = {2024},
+  month     = dec,
+  doi       = {10.1109/CDC56724.2024.10886577},
+  note      = {{\href{https://arxiv.org/abs/2408.08668}{\extlink{arXiv Link}}}},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">ECC</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Safe Collective Control under Noisy Inputs and Competing Constraints via Non-Smooth Barrier Functions,&rdquo; In the Proceedings of the 2024 European Control Conference (ECC), pp. 3762–3768, 2024.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enwerem2024safe" aria-expanded="false" aria-controls="bib-enwerem2024safe">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2311.03284" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2311.03284.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <div class="collapse" id="bib-enwerem2024safe">
+                              <div class="card card-body">
+                                <pre><code>@inproceedings{enwerem2024safe,
+  title     = {{Safe Collective Control under Noisy Inputs and Competing Constraints via Non-Smooth Barrier Functions}},
+  author    = {Enwerem, Clinton and Baras, John S.},
+  booktitle = {2024 {European} Control Conference (ECC)},
+  pages     = {3762--3768},
+  year      = {2024},
+  month     = jun,
+  eprint    = {2311.03284},
+  eprinttype = {arxiv},
+  doi       = {10.23919/ECC64448.2024.10591027},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">LCSS</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Formation Tracking for a Class of Uncertain Multiagent Systems: A Distributed Kalman Filtering Approach,&rdquo; IEEE Control Systems Letters, Volume 8, 2024.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enweremformationtrackingdistributedkalmanfiltering2023" aria-expanded="false" aria-controls="bib-enweremformationtrackingdistributedkalmanfiltering2023">
+                              bibtex
+                            </button>
+                            <a href="https://ieeexplore.ieee.org/document/10433084" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/enweremFormationTrackingDistributedKalmanFiltering2023.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <div class="collapse" id="bib-enweremformationtrackingdistributedkalmanfiltering2023">
+                              <div class="card card-body">
+                                <pre><code>@article{enweremFormationTrackingDistributedKalmanFiltering2023,
+  title = {{Formation Tracking for a Class of Uncertain Multiagent Systems: A Distributed Kalman Filtering Approach}},
+  author = {Enwerem, Clinton and Baras, John S.},
+  year = {2024},
+  journal = {IEEE Control Systems Letters},
+  volume=8,
+  abstract = {Current approaches to estimating the states of agents in multiagent formation tracking relies heavily on either filtering local observations from sensors fitted on each agent, or observations from external sensors in an inertial frame of reference. Such approaches are largely unreliable, centralized, and not practical for real-life settings. Accordingly, we propose a formation tracking scheme that relies on distributed Kalman filtering (DKF) to obtain agents' states. Our approach exploits the underlying shared network to reconstruct the state of each agent by pooling relative state measurements from its neighbors in the network. A weighted consensus-like control law, defined in terms of the computed relative state estimates, is consequently applied to achieve formation maintenance, and a trajectory-error-minimizing controller is designed for the tracking component. Finally, to validate our proposed technique, we present results from numerical simulations and real multi-robot experiments.},
+  langid = {english},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+
+                        <div class="publication-entry">
+                          <span class="project-section">2023</span>
+                          <p class="headhr"></p>
+                        <div class="publication-entry">
+                          <div class="pub-main-row">
+                            <span class="venue-badge">CoDIT</span>
+                            <div class="pub-content">
+                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Consensus-Based Leader-Follower Formation Tracking for Control-Affine Nonlinear Multiagent Systems,&rdquo; In the Proceedings of the 9th International Conference on Control, Decision and Information Technologies (CoDIT), 2023.
+                            </div>
+                          </div>
+                          <div class="pub-links-row">
+                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                              data-target="#bib-enweremconsensusbasedformationtracking2023" aria-expanded="false" aria-controls="bib-enweremconsensusbasedformationtracking2023">
+                              bibtex
+                            </button>
+                            <a href="https://arxiv.org/pdf/2309.09156" target="_blank" class="btn btn-link">paper</a>
+                            <a href="data/papers/2309.09156.pdf" target="_blank" class="btn btn-link">pdf</a>
+                            <div class="collapse" id="bib-enweremconsensusbasedformationtracking2023">
+                              <div class="card card-body">
+                                <pre><code>@inproceedings{enweremConsensusBasedFormationTracking2023,
+  title     = {{Consensus-Based Leader-Follower Formation Tracking for Control-Affine Nonlinear Multiagent Systems}},
+  author    = {Enwerem, Clinton and Baras, John S.},
+  booktitle = {9th International Conference on Control, Decision and Information Technologies (CoDIT)},
+  year      = {2023},
+  month     = jul,
+  eprint    = {2309.09156},
+  eprinttype = {arxiv},
+  doi       = {10.1109/CoDIT58514.2023.10284199},
+}</code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+<!-- PEER-REVIEWED:auto-generated:end -->
+
                         <heading><span class="submitted-in-review">Preprints (Submitted/Under Review)</span></heading>
                         <div class="publication-entry">
                         <span class="project-section">2026</span>
@@ -427,7 +677,7 @@
                         </div>
                         <div class="publication-entry">
                           <div class="pub-main-row">
-                            <span class="venue-badge">arXiV</span>
+                            <span class="venue-badge">arXiv</span>
                             <div class="pub-content">
                               <span style="font-weight:bold;">Clinton Enwerem</span>, Saleh Kemal, John S. Baras, and Calin Belta, &ldquo;Belief-Informed Hybrid Control with Almost-Sure Target-Set Convergence,&rdquo; arXiv preprint, 2026. <a href="https://arxiv.org/abs/2610.07674" target="_blank">arXiv link</a>
                             </div>
@@ -458,7 +708,7 @@
                         </div>
                         <div class="publication-entry">
                           <div class="pub-main-row">
-                            <span class="venue-badge">arXiV</span>
+                            <span class="venue-badge">arXiv</span>
                             <div class="pub-content">
                               <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;Does Imitation Learning Preserve Temporal Robustness in Dexterous Manipulation? An Expert-Learner Comparison Across Task Execution Speeds,&rdquo; arXiv preprint, 2026. <a href="https://arxiv.org/abs/2609.01453" target="_blank">arXiv link</a>
                             </div>
@@ -491,7 +741,7 @@ keywords = {Computer Science - Robotics},
                         </div>
                         <div class="publication-entry">
                           <div class="pub-main-row">
-                            <span class="venue-badge">arXiV</span>
+                            <span class="venue-badge">arXiv</span>
                             <div class="pub-content">
                               <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;Grasp Execution Without a Planner: Configuration-Space Grasp Distance Fields with Certified Safety &amp; Guaranteed Quality,&rdquo; arXiv preprint, 2026. <a href="https://arxiv.org/abs/2608.00600" target="_blank">arXiv link</a>
                             </div>
@@ -524,7 +774,7 @@ keywords = {Computer Science - Robotics, Electrical Engineering and Systems Scie
                         </div>
                         <div class="publication-entry">
                           <div class="pub-main-row">
-                            <span class="venue-badge">arXiV</span>
+                            <span class="venue-badge">arXiv</span>
                             <div class="pub-content">
                               <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;FIRMGrasp: A Friction-Informed Risk Margin for Robust Grasp Synthesis,&rdquo; arXiv preprint, 2026. <a href="https://arxiv.org/abs/2607.25049" target="_blank">arXiv link</a>
                             </div>
@@ -556,9 +806,9 @@ keywords = {Computer Science - Robotics, Computer Science - Machine Learning},
                         </div>
                         <div class="publication-entry">
                           <div class="pub-main-row">
-                            <span class="venue-badge">arXiV</span>
+                            <span class="venue-badge">arXiv</span>
                             <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;EquiDexFlow: Contact-Grounded SE(3)-Equivariant Dexterous Grasp Generative Flows,&rdquo; arXiv preprint, 2026. <a href="http://arxiv.org/abs/2606.12728">arXiv link</a>
+                              <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;EquiDexFlow: Contact-Grounded SE(3)-Equivariant Dexterous Grasp Generative Flows,&rdquo; arXiv preprint, 2026. <a href="https://arxiv.org/abs/2606.12728">arXiv link</a>
                             </div>
                           </div>
                           <div class="pub-links-row">
@@ -566,7 +816,7 @@ keywords = {Computer Science - Robotics, Computer Science - Machine Learning},
                               data-target="#bib-arXiV-equidexflow-2026" aria-expanded="false" aria-controls="bib-arXiV-equidexflow-2026">
                               bibtex
                             </button>
-                            <a href="http://arxiv.org/pdf/2606.12728" class="btn btn-link">preprint</a>
+                            <a href="https://arxiv.org/pdf/2606.12728" class="btn btn-link">preprint</a>
                             <a href="data/papers/2606.12728.pdf" target="_blank" class="btn btn-link">pdf</a>
                             <a href="https://clintonenwerem.com/equidexflow/" target="_blank" class="btn btn-link">project page</a>
                             <div class="collapse" id="bib-arXiV-equidexflow-2026">
@@ -579,7 +829,7 @@ eprint = {2606.12728 [cs.RO]},
 eprinttype = {arXiv},
 eprintclass = {cs.RO},
 doi = {10.48550/arXiv.2606.12728},
-url = {http://arxiv.org/abs/2606.12728},
+url = {https://arxiv.org/abs/2606.12728},
 pubstate = {prepublished},
 keywords = {Computer Science - Robotics, Computer Science - Machine Learning},
 }</code></pre>
@@ -588,250 +838,6 @@ keywords = {Computer Science - Robotics, Computer Science - Machine Learning},
                           </div>
                         </div>
                       </div>
-
-                        <!-- PEER-REVIEWED:auto-generated:start -->
-                        <heading><span class="peer-reviewed">Peer-Reviewed</span></heading>
-                        <div class="publication-entry">
-                          <span class="project-section">2026</span>
-                          <p class="headhr"></p>
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">CDC</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span>, John S. Baras, and Calin Belta, &ldquo;Risk-Constrained Belief-Space Optimization for Safe Control under Latent Uncertainty,&rdquo; <span style="font-style:oblique;">To appear in the Proceedings of the 65th IEEE Conference on Decision and Control (CDC), 2026.</span>
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enweremriskconstrainedbeliefspaceoptimization2026a" aria-expanded="false" aria-controls="bib-enweremriskconstrainedbeliefspaceoptimization2026a">
-                              bibtex
-                            </button>
-                            <a href="https://arxiv.org/pdf/2604.03868" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2604.03868.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <a href="belief-cvar-mppi/" target="_blank" class="btn btn-link">project page</a>
-                            <div class="collapse" id="bib-enweremriskconstrainedbeliefspaceoptimization2026a">
-                              <div class="card card-body">
-                                <pre><code>@misc{enweremRiskConstrainedBeliefSpaceOptimization2026a,
-  title      = {{Risk-Constrained Belief-Space Optimization for Safe Control under Latent Uncertainty}},
-  author     = {Enwerem, Clinton and Baras, John S. and Belta, Calin},
-  year       = {2026},
-  month      = dec,
-  eprint     = {2604.03868},
-  eprinttype = {arxiv},
-  url        = {http://arxiv.org/abs/2604.03868},
-  doi        = {10.48550/arXiv.2604.03868},
-  note       = {\textit{To appear in the Proceedings of the 65th IEEE Conference on Decision and Control (CDC).} {\href{http://arxiv.org/abs/2604.03868}{\extlink{arXiV Link}}}},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">IROS</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span>, Shreya Kalyanaraman, John S. Baras, and Calin Belta, &ldquo;Variational Neural Belief Parameterizations for Robust Dexterous Grasping under Multimodal Uncertainty,&rdquo; In the Proceedings of the 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 3117–3124, 2026.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enweremvariationalneuralparameterizations2026a" aria-expanded="false" aria-controls="bib-enweremvariationalneuralparameterizations2026a">
-                              bibtex
-                            </button>
-                            <a href="https://arxiv.org/pdf/2604.25897" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2604.25897.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <a href="vnb-grasp/" target="_blank" class="btn btn-link">project page</a>
-                            <div class="collapse" id="bib-enweremvariationalneuralparameterizations2026a">
-                              <div class="card card-body">
-                                <pre><code>@inproceedings{enweremVariationalNeuralParameterizations2026a,
-  title      = {{Variational Neural Belief Parameterizations for Robust Dexterous Grasping under Multimodal Uncertainty}},
-  author     = {Enwerem, Clinton and Kalyanaraman, Shreya and Baras, John S. and Belta, Calin},
-  booktitle  = {2026 {IEEE/RSJ} {International} {Conference} on {Intelligent} {Robots} and {Systems} ({IROS})},
-  pages      = {3117--3124},
-  address    = {Pittsburgh, PA, USA},
-  eventdate  = {2026-09-27/2026-10-01},
-  month      = sep,
-  year       = {2026},
-  eprint     = {2604.25897},
-  eprinttype = {arxiv},
-  url        = {http://arxiv.org/abs/2604.25897},
-  doi        = {10.48550/arXiv.2604.25897},
-  note       = {{\href{http://arxiv.org/abs/2604.25897}{\extlink{arXiV Link}}}},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <span class="project-section">2025</span>
-                          <p class="headhr"></p>
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">CDC</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span>, Aniruddh G. Puranic, John S. Baras, and Calin Belta, &ldquo;Safety-Aware Reinforcement Learning for Control via Risk-Sensitive Action-Value Iteration and Quantile Regression,&rdquo; In the Proceedings of the 2025 IEEE 64th Conference on Decision and Control (CDC), pp. 4890–4895, 2025.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enwerem2025safety" aria-expanded="false" aria-controls="bib-enwerem2025safety">
-                              bibtex
-                            </button>
-                            <a href="http://arxiv.org/pdf/2506.06954" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2506.06954.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <div class="collapse" id="bib-enwerem2025safety">
-                              <div class="card card-body">
-                                <pre><code>@inproceedings{enwerem2025safety,
-  title     = {{Safety-Aware Reinforcement Learning for Control via Risk-Sensitive Action-Value Iteration and Quantile Regression}},
-  author    = {Enwerem, Clinton and Puranic, Aniruddh G. and Baras, John S. and Belta, Calin},
-  booktitle = {2025 {IEEE} 64th Conference on Decision and Control (CDC)},
-  pages     = {4890--4895},
-  year      = {2025},
-  month     = dec,
-  doi       = {10.1109/CDC57313.2025.11312575},
-  note      = {{\href{http://arxiv.org/abs/2506.06954}{\extlink{arXiV Link}}}},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <span class="project-section">2024</span>
-                          <p class="headhr"></p>
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">CDC</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span>, Erfaun Noorani, John S. Baras, and Brian M. Sadler, &ldquo;Robust Stochastic Shortest-Path Planning via Risk-Sensitive Incremental Sampling,&rdquo; In the Proceedings of the 2024 IEEE 63rd Conference on Decision and Control (CDC), pp. 1087–1094, 2024.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enwerem2024robust" aria-expanded="false" aria-controls="bib-enwerem2024robust">
-                              bibtex
-                            </button>
-                            <a href="http://arxiv.org/pdf/2408.08668" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2408.08668.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <div class="collapse" id="bib-enwerem2024robust">
-                              <div class="card card-body">
-                                <pre><code>@inproceedings{enwerem2024robust,
-  title     = {{Robust Stochastic Shortest-Path Planning via Risk-Sensitive Incremental Sampling}},
-  author    = {Enwerem, Clinton and Noorani, Erfaun and Baras, John S. and Sadler, Brian M.},
-  booktitle = {2024 {IEEE} 63rd Conference on Decision and Control (CDC)},
-  pages     = {1087--1094},
-  year      = {2024},
-  month     = dec,
-  doi       = {10.1109/CDC56724.2024.10886577},
-  note      = {{\href{http://arxiv.org/abs/2408.08668}{\extlink{arXiV Link}}}},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">ECC</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Safe Collective Control under Noisy Inputs and Competing Constraints via Non-Smooth Barrier Functions,&rdquo; In the Proceedings of the 2024 European Control Conference (ECC), pp. 3762–3768, 2024.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enwerem2024safe" aria-expanded="false" aria-controls="bib-enwerem2024safe">
-                              bibtex
-                            </button>
-                            <a href="https://arxiv.org/pdf/2311.03284" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2311.03284.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <div class="collapse" id="bib-enwerem2024safe">
-                              <div class="card card-body">
-                                <pre><code>@inproceedings{enwerem2024safe,
-  title     = {{Safe Collective Control under Noisy Inputs and Competing Constraints via Non-Smooth Barrier Functions}},
-  author    = {Enwerem, Clinton and Baras, John S.},
-  booktitle = {2024 {European} Control Conference (ECC)},
-  pages     = {3762--3768},
-  year      = {2024},
-  month     = jun,
-  eprint    = {2311.03284},
-  eprinttype = {arxiv},
-  doi       = {10.23919/ECC64448.2024.10591027},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">LCSS</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Formation Tracking for a Class of Uncertain Multiagent Systems: A Distributed Kalman Filtering Approach,&rdquo; IEEE Control Systems Letters, Volume 8, 2024.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enweremformationtrackingdistributedkalmanfiltering2023" aria-expanded="false" aria-controls="bib-enweremformationtrackingdistributedkalmanfiltering2023">
-                              bibtex
-                            </button>
-                            <a href="https://ieeexplore.ieee.org/document/10433084" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/enweremFormationTrackingDistributedKalmanFiltering2023.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <div class="collapse" id="bib-enweremformationtrackingdistributedkalmanfiltering2023">
-                              <div class="card card-body">
-                                <pre><code>@article{enweremFormationTrackingDistributedKalmanFiltering2023,
-  title = {{Formation Tracking for a Class of Uncertain Multiagent Systems: A Distributed Kalman Filtering Approach}},
-  author = {Enwerem, Clinton and Baras, John S.},
-  year = {2024},
-  journal = {IEEE Control Systems Letters},
-  volume=8,
-  abstract = {Current approaches to estimating the states of agents in multiagent formation tracking relies heavily on either filtering local observations from sensors fitted on each agent, or observations from external sensors in an inertial frame of reference. Such approaches are largely unreliable, centralized, and not practical for real-life settings. Accordingly, we propose a formation tracking scheme that relies on distributed Kalman filtering (DKF) to obtain agents' states. Our approach exploits the underlying shared network to reconstruct the state of each agent by pooling relative state measurements from its neighbors in the network. A weighted consensus-like control law, defined in terms of the computed relative state estimates, is consequently applied to achieve formation maintenance, and a trajectory-error-minimizing controller is designed for the tracking component. Finally, to validate our proposed technique, we present results from numerical simulations and real multi-robot experiments.},
-  langid = {english},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        </div>
-
-                        <div class="publication-entry">
-                          <span class="project-section">2023</span>
-                          <p class="headhr"></p>
-                        <div class="publication-entry">
-                          <div class="pub-main-row">
-                            <span class="venue-badge">CoDIT</span>
-                            <div class="pub-content">
-                              <span style="font-weight:bold;">Clinton Enwerem</span> and John S. Baras, &ldquo;Consensus-Based Leader-Follower Formation Tracking for Control-Affine Nonlinear Multiagent Systems,&rdquo; In the Proceedings of the 9th International Conference on Control, Decision and Information Technologies (CoDIT), 2023.
-                            </div>
-                          </div>
-                          <div class="pub-links-row">
-                            <button class="btn btn-link" type="button" data-toggle="collapse"
-                              data-target="#bib-enweremconsensusbasedformationtracking2023" aria-expanded="false" aria-controls="bib-enweremconsensusbasedformationtracking2023">
-                              bibtex
-                            </button>
-                            <a href="https://arxiv.org/pdf/2309.09156" target="_blank" class="btn btn-link">paper</a>
-                            <a href="data/papers/2309.09156.pdf" target="_blank" class="btn btn-link">pdf</a>
-                            <div class="collapse" id="bib-enweremconsensusbasedformationtracking2023">
-                              <div class="card card-body">
-                                <pre><code>@inproceedings{enweremConsensusBasedFormationTracking2023,
-  title     = {{Consensus-Based Leader-Follower Formation Tracking for Control-Affine Nonlinear Multiagent Systems}},
-  author    = {Enwerem, Clinton and Baras, John S.},
-  booktitle = {9th International Conference on Control, Decision and Information Technologies (CoDIT)},
-  year      = {2023},
-  month     = jul,
-  eprint    = {2309.09156},
-  eprinttype = {arxiv},
-  doi       = {10.1109/CoDIT58514.2023.10284199},
-}</code></pre>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        </div>
-<!-- PEER-REVIEWED:auto-generated:end -->
 
                         <p style="text-align:right;margin-top:1rem;"><a href="research_archive.html">Earlier work (undergrad &amp; early Ph.D.) &rarr;</a></p>
 
@@ -855,7 +861,7 @@ keywords = {Computer Science - Robotics, Computer Science - Machine Learning},
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
     <!-- Your custom JavaScript -->
-    <script src="scripts.js?v=20261205-graspit-theme"></script>
+    <script src="scripts.js?v=20261221-senior"></script>
     <script src="coming-soon.js?v=20261004" defer></script>
     <script src="research-themes.js?v=grouped-demos-20261104" defer></script>
 

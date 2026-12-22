@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261204-notes')
+  fetch(pathToRoot + 'navbar.html?v=20261221-senior')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
           if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
           else link.removeAttribute('aria-current');
         });
-        more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage) || inBlog);
+        more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage));
       }
       updateNavCurrent();
       window.addEventListener('hashchange', updateNavCurrent);
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathToRoot = siteRoot();
 
   // Fetch and load the footer HTML
-  fetch(pathToRoot + 'footer.html')
+  fetch(pathToRoot + 'footer.html?v=20261221-senior')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
