@@ -21,6 +21,8 @@
     html { background-color: #ffffff; }
     html.dark-mode { background-color: #1c2128; }
     @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+    body { visibility: hidden; }
+    .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
   </style>
   <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
@@ -29,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../../stylesheet.css?v=20261223-v8">
   <link rel="stylesheet" href="../../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../static/css/blog.css?v=20261223-v7">
+  <link rel="stylesheet" href="../static/css/blog.css?v=20261223-v8">
 </head>
 <body class="blog-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -90,8 +92,9 @@
       <aside class="blog-sidebar" aria-label="Table of contents">
 <!-- TOC:start -->
 <nav class="blog-toc" aria-label="Contents">
-  <div class="blog-toc-title">On this page</div>
+  <div class="blog-toc-title">On This Page</div>
   <ol>
+    <li><a href="#overview">Overview</a></li>
     <li><a href="#setup-build-and-reproduction">Setup, Build, and Reproduction</a>
       <ol class="blog-toc-sub">
         <li><a href="#hardware-probe-and-native-build">Hardware Probe and Native Build</a></li>
@@ -128,6 +131,7 @@
       </aside>
       <article class="blog-body">
 <!-- BODY:start -->
+<h2 id="overview">Overview</h2>
 <p>GPU-accelerated motion planners and contact-constrained safety filters for high-degree-of-freedom (DoF) manipulators are normally developed on discrete workstation GPUs. Moving these workloads onto a power- and memory-constrained onboard module introduces three systems constraints: compiled CUDA artifacts must match the embedded GPU's streaming-multiprocessor count and shared-memory ceiling, batched kinematics and optimization buffers must fit within a few gigabytes of unified memory alongside perception, and online contact-wrench linear programs face severely limited embedded FP64 throughput. Workstation benchmarks establish none of these operating limits.</p>
 <p>This study evaluates NVIDIA <a href="https://github.com/NVlabs/curobo">cuRobo</a> and <a href="https://clintonenwerem.com/dexreach/">DexReach</a> (<a href="https://arxiv.org/abs/2612.17331">arXiv:2612.17331</a>) on an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a> in comparison with an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/">RTX 5070 Ti</a> workstation reference. For cuRobo, the evaluation covers native ARM64 C++ motion generation and batched inverse kinematics (IK) using target-exported CUDA bundles. For DexReach, it covers onboard RGB-D surface reconstruction, posture-coupled whole-body grasp and transfer synthesis, hybrid CPU/GPU task-wrench LP dispatch, and closed-loop safety filtering on a physical 26-DoF dual-arm manipulator.</p>
 <h2 id="setup-build-and-reproduction">Setup, Build, and Reproduction</h2>
@@ -683,6 +687,6 @@
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../../";</script>
   <script src="../../scripts.js?v=20261223-sticky"></script>
-  <script src="../static/js/toc.js?v=20261204-ergo" defer></script>
+  <script src="../static/js/toc.js?v=20261223-v8" defer></script>
 </body>
 </html>

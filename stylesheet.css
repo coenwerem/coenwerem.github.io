@@ -4468,9 +4468,9 @@ body.caron-layout .activity-related {
 body.caron-layout .activity-page { padding-bottom: 2rem; }
 
 /* Engineering Notes list uses the editorial type scale */
-body.caron-layout .blog-card { grid-template-columns: 224px minmax(0, 1fr); gap: 1.35rem; padding: 1.15rem 0; }
-body.caron-layout .blog-card h2 { font-size: 1.12rem; font-weight: 600; line-height: 1.32; }
-body.caron-layout .blog-card h2 a { color: var(--text-color); }
+body.caron-layout .blog-card { grid-template-columns: 204px minmax(0, 1fr); gap: 1.25rem; padding: 1.15rem 0; }
+body.caron-layout .blog-card h2 { font-size: 0.985rem; font-weight: 600; line-height: 1.32; }
+body.caron-layout .blog-card h2 a { color: var(--text-color); font-size: inherit; }
 body.caron-layout .blog-card h2 a:hover { color: var(--theme-primary); text-decoration: none; }
 body.caron-layout .blog-card p { font-size: 0.94rem; line-height: 1.5; }
 body.caron-layout .blog-card .blog-meta { font-size: 0.82rem; margin: 0 0 0.2rem; }
@@ -4488,12 +4488,15 @@ body.caron-layout .cv-web-page .caron-page-title { margin-bottom: 0.55rem; }
   body.caron-layout #research .research-page-body { padding-top: 1.5rem; }
 }
 
+@media (max-width: 700px) {
+  body.caron-layout .blog-card { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+}
+
 @media (max-width: 600px) {
   body.caron-layout .caron-page-title { font-size: 2rem; }
   body.caron-layout .sw-entry .row { flex-direction: column; gap: 0.75rem; }
   body.caron-layout .sw-entry .col-md-4,
   body.caron-layout .sw-entry .col-md-8 { flex: 0 0 auto; max-width: 100%; }
-  body.caron-layout .blog-card { grid-template-columns: minmax(0, 1fr); }
   body.caron-layout .review-panel { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 }
 

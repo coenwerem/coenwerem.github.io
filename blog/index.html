@@ -17,6 +17,8 @@
     html { background-color: #ffffff; }
     html.dark-mode { background-color: #1c2128; }
     @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+    body { visibility: hidden; }
+    .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
   </style>
   <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
@@ -24,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v8">
   <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-v7">
+  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-v8">
 </head>
 <body class="blog-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -82,6 +84,9 @@
     </header>
     <main id="main">
       <section class="blog-list" aria-label="Posts">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Notes</h2>
+        </div>
         <article class="blog-card">
           <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab controlled by an embedded TensorRT engine" loading="lazy"></a>
           <div>
