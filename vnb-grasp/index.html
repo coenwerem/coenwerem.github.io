@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-nav">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-nav">
-  <link rel="stylesheet" href="../belief-cvar-mppi/static/css/index.css?v=20261223-nav">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-nav">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-std">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-std">
+  <link rel="stylesheet" href="../belief-cvar-mppi/static/css/index.css?v=20261223-std">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-std">
 
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-nav">
-  <script defer src="../project-navigation.js?v=20261223-nav"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-std">
+  <script defer src="../project-navigation.js?v=20261223-std"></script>
 </head>
 <body class="vnb-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -69,7 +69,7 @@
           </article>
           <article class="mb-4">
             <h3 class="gdf-h3 text-left">MuJoCo Grasp Robustness Benchmark</h3>
-            <p>The MuJoCo benchmark evaluates friction sensitivity across nominal, adversarial, wide, and bimodal regimes. Post-grasp lateral impulses, torque impulses, and sudden friction drops evaluate grasp survival under subsequent perturbations. The benchmark therefore records both grasp success and perturbation survival.</p>
+            <p>The MuJoCo benchmark covers friction sensitivity across nominal, adversarial, wide, and bimodal regimes, applying post-grasp lateral impulses, torque impulses, and sudden friction drops to record both initial grasp success and perturbation survival.</p>
             <a class="d-inline-flex align-items-center py-2" href="https://github.com/coenwerem/vnb-grasp/blob/main/config/iros26_experiments.yaml">Explore the Benchmark Configuration</a>
           </article>
         </div>
@@ -106,7 +106,7 @@
           </table>
         </div>
         <div class="gdf-prose"><p>VNB-MPC achieved higher robust success than particle-filter MPC in all three friction regimes and required 6.8&ndash;8.5 s per episode, compared with 32.6&ndash;49.6 s. The Gaussian MPC variants were faster; under bimodal friction, they achieved 42% robust success, compared with 38% for VNB-MPC.</p></div>
-        <div class="gdf-prose"><p><strong>Hardware under Pose Uncertainty.</strong> Across three objects and four pose offsets (12 trials per method), both VNB and Gaussian MPC achieved 100% grasp-and-lift success. VNB required a median of 6 steps and 11.5 s, compared with 7 steps and 14.2 s for Gaussian MPC (Table IV). This small trial set supports an execution and convergence comparison.</p></div>
+        <div class="gdf-prose"><p><strong>Hardware under Pose Uncertainty.</strong> Across three objects and four pose offsets (12 trials per controller), we record 12/12 grasp-and-lift completions for both VNB-MPC and Gaussian MPC, with median convergence in 6 steps (11.5 s) under VNB-MPC versus 7 steps (14.2 s) under Gaussian MPC (Table IV).</p></div>
         <a class="d-inline-flex align-items-center py-2" href="https://arxiv.org/abs/2604.25897">Read the Evaluation in the Paper</a>
       </div></section>
       <section class="gdf-section gdf-section--alt" id="resources"><div class="gdf-wrap">
@@ -139,6 +139,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../";</script>
-  <script src="../scripts.js?v=20261223-nav"></script>
+  <script src="../scripts.js?v=20261223-std"></script>
 </body>
 </html>

@@ -50,8 +50,13 @@ pre, code, kbd, samp, .tt {
 :root {
   --site-content-width: 860px;
   --site-gutter: 24px;
+  --caron-rail-width: 156px;
+  --caron-rail-gap: 44px;
+  --caron-toc-gap: 28px;
+  --caron-toc-width: 188px;
   --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "PT Sans Narrow", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-display);
   --font-mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 .site-content {
@@ -3654,7 +3659,7 @@ code, .tt {
     flex: none;
   }
   .dark-mode .caron-mobile-brand img {
-    filter: drop-shadow(0 0 1px rgba(230, 237, 243, 0.42));
+    filter: none;
   }
   .caron-mobile-actions {
     display: inline-flex;
@@ -3744,6 +3749,13 @@ code, .tt {
     border: 0;
     box-shadow: none;
   }
+  body.caron-layout .home-bio-section,
+  body.caron-layout .gdf-hero,
+  body.caron-layout .edf-hero,
+  body.caron-layout .caron-page-head,
+  body.caron-layout .robots-intro {
+    padding-top: 1.5rem !important;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -3760,9 +3772,9 @@ code, .tt {
   }
   body.caron-layout #navbar-placeholder .navbar {
     position: absolute;
-    top: 1.85rem;
-    left: 20px;
-    width: 156px;
+    top: 2.25rem;
+    left: 24px;
+    width: var(--caron-rail-width, 156px);
     padding: 0;
     margin: 0;
     border: 0;
@@ -3797,7 +3809,7 @@ code, .tt {
   }
   body.caron-layout.dark-mode .caron-nav-logo img,
   .dark-mode body.caron-layout .caron-nav-logo img {
-    filter: drop-shadow(0 0 1px rgba(230, 237, 243, 0.42)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
   }
   body.caron-layout .navbar-toggler {
     display: none !important;
@@ -3902,29 +3914,33 @@ code, .tt {
   body.caron-layout .theme-toggle-label {
     display: inline;
   }
-  /* Keep left rail completely clear of main content on 1024px-1279px laptops */
+  /* Invariant 44px horizontal margin between 156px left rail (24..180) and main column (224) on 1024px-1319px */
   body.caron-layout .site-content,
   body.caron-layout .blog-list,
   body.caron-layout .gdf-hero,
   body.caron-layout .edf-hero,
   body.caron-layout [data-project-navigation] > .gdf-section,
   body.caron-layout [data-project-navigation] > .edf-section {
-    margin-left: 196px;
+    margin-left: 224px;
     margin-right: 24px;
     width: auto;
     max-width: var(--site-content-width);
     padding-left: 0;
     padding-right: 0;
   }
+  body.caron-layout .gdf-hero,
+  body.caron-layout .edf-hero {
+    padding-top: 2.25rem;
+  }
   body.caron-layout .gdf-hero.caron-page-head {
     text-align: left;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1320px) {
   body.caron-layout #navbar-placeholder .navbar {
-    left: max(18px, calc(50% - 430px - 184px));
-    width: 156px;
+    left: calc(50% - 430px - var(--caron-rail-gap, 44px) - var(--caron-rail-width, 156px));
+    width: var(--caron-rail-width, 156px);
   }
   body.caron-layout .site-content,
   body.caron-layout .blog-list,
@@ -3933,7 +3949,7 @@ code, .tt {
   body.caron-layout [data-project-navigation] > .gdf-section,
   body.caron-layout [data-project-navigation] > .edf-section {
     margin-inline: auto;
-    width: calc(100% - 2 * var(--site-gutter));
+    width: var(--site-content-width);
     max-width: var(--site-content-width);
   }
 }

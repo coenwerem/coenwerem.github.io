@@ -62,7 +62,7 @@
   /* ---------- Load shared sitewide navbar (../navbar.html) ---------- */
   var navHolder = $("#navbar-placeholder");
   if (navHolder) {
-    fetch("../navbar.html?v=20261223-nav")
+    fetch("../navbar.html?v=20261223-std")
       .then(function (r) { return r.text(); })
       .then(function (html) {
         var tmp = doc.createElement("div");

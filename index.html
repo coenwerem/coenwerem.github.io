@@ -5,16 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clinton Enwerem | Robotics Research &amp; Software Engineering</title>
-  <meta name="description" content="Robotics researcher and software engineer (Ph.D., ECE, University of Maryland) working on dexterous grasping, bimanual manipulation, motion planning, risk-aware feedback control, robot learning, and onboard robotics software.">
+  <meta name="description" content="Robotics researcher and software engineer (Ph.D., ECE, University of Maryland) focused on contact-rich dexterous manipulation, GPU-accelerated motion planning and safety filtering, and real-time edge-native Physical AI deployment.">
   <link rel="canonical" href="https://clintonenwerem.com/">
   <meta property="og:title" content="Clinton Enwerem | Robotics Research &amp; Software Engineering">
-  <meta property="og:description" content="Dexterous manipulation, motion planning, risk-aware feedback control, robot learning, and onboard robotics software.">
+  <meta property="og:description" content="Dexterous manipulation, GPU-accelerated motion planning and safety filtering, physics simulation, and edge-native Physical AI deployment.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/">
   <meta property="og:image" content="https://clintonenwerem.com/dexreach/static/media/dexreach-matched-panel-v2.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Clinton Enwerem | Robotics Research &amp; Software Engineering">
-  <meta name="twitter:description" content="Dexterous manipulation, motion planning, risk-aware feedback control, robot learning, and onboard robotics software.">
+  <meta name="twitter:description" content="Dexterous manipulation, GPU-accelerated motion planning and safety filtering, physics simulation, and edge-native Physical AI deployment.">
   <meta name="twitter:image" content="https://clintonenwerem.com/dexreach/static/media/dexreach-matched-panel-v2.jpg">
   <link rel="icon" href="images/favicon.ico" type="image/x-icon">
   <style>
@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stylesheet.css?v=20261223-nav">
+  <link rel="stylesheet" href="stylesheet.css?v=20261223-std">
 </head>
 
 <body class="caron-layout">
@@ -49,7 +49,7 @@
       <header class="caron-hcard">
         <img class="caron-portrait u-photo" alt="Clinton Enwerem profile photo" src="images/CE-web-square.png">
         <h1 class="caron-name">Clinton Enwerem</h1>
-        <p class="caron-meta">Robotics Research &amp; Software | Dexterous Manipulation, Control, and Robot Learning</p>
+        <p class="caron-meta">Robotics Research Engineer | Dexterous Manipulation &amp; Edge-Native Physical AI</p>
         <p class="caron-meta">Ph.D., Electrical and Computer Engineering, University of Maryland</p>
         <p class="caron-meta">United States</p>
         <p class="caron-links" aria-label="Primary links">
@@ -83,12 +83,12 @@
       <div class="editorial-feed">
         <article class="editorial-entry" id="dexreach-home-demo">
           <div class="editorial-media">
-            <video class="zoomable" src="dexreach/static/media/dexreach-reel.mp4?v=20261223-reel" poster="dexreach/static/media/dexreach-reel.jpg?v=20261223-reel" autoplay loop muted playsinline preload="metadata" aria-label="DexReach reel: Unitree G1 humanoid grasping and bimanual MPM pouring, UR10e-Shadow constrained motion, Dual Franka-Ability bimanual transport, Kinova-Allegro cube reorientation, and Dual RealHand A7-L6 simulation and physical hardware execution" controlslist="nodownload"></video>
+            <video class="zoomable" src="dexreach/static/media/dexreach-reel.mp4?v=20261223-reel2" poster="dexreach/static/media/dexreach-reel.jpg?v=20261223-reel2" autoplay loop muted playsinline preload="metadata" aria-label="DexReach reel: Unitree G1 humanoid grasping and bimanual MPM pouring, UR10e-Shadow constrained motion, Dual Franka-Ability bimanual transport, Kinova-Allegro cube reorientation, and Dual RealHand A7-L6 simulation and physical hardware execution" controlslist="nodownload"></video>
           </div>
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>GPU Systems</p>
             <h3 class="editorial-title"><a href="dexreach/">DexReach: Whole-Body Grasp, Motion Generation, and Online Safety Filtering</a></h3>
-            <p class="editorial-summary">Whole-body manipulation requires grasps that remain wrench-feasible at the reached arm-hand posture and motion commands that respect contact and tilt limits online. DexReach couples GPU-accelerated grasp certification, collision-free motion generation, and 50 Hz control-barrier safety filtering across 12 embodiments, validated on physical dual-arm hardware and reducing simulated humanoid pouring spill from 69.2–96.0% to 0.08–0.62%.</p>
+            <p class="editorial-summary">Whole-body manipulation requires grasps that remain wrench-feasible at the reached arm-hand posture and motion commands that respect contact and tilt limits online. DexReach couples GPU-accelerated grasp certification, collision-free motion generation, and 50 Hz control-barrier safety filtering across 12 embodiments; across physical dual-arm hardware trials and simulated humanoid locomanipulation, we record obstacle-evading upright transport onboard and a reduction in pouring liquid spill from 69.2–96.0% to 0.08–0.62%.</p>
             <p class="editorial-links"><a href="dexreach/">Project Page</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="https://arxiv.org/abs/2612.17331" target="_blank" rel="noopener">Paper</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="blog/orin-nx-curobo-dexreach/">Embedded Note</a></p>
           </div>
         </article>
@@ -100,7 +100,7 @@
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Engineering Note</p>
             <h3 class="editorial-title"><a href="blog/orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h3>
-            <p class="editorial-summary">Visuomotor policies validated in eager PyTorch on discrete desktop GPUs can diverge under FP16 compilation or miss control deadlines when camera traffic contends for shared memory on embedded SoCs. Using a 26-DoF bimanual ACT policy on an 8 GB Jetson Orin NX as a test case, this evaluation audits cross-version TensorRT numerical parity, profiles tail latency under dual-camera memory contention, and completes 4/4 closed-loop 500 Hz Isaac Lab insertions onboard at 13.2 W.</p>
+            <p class="editorial-summary">Visuomotor policies validated in eager PyTorch on discrete desktop GPUs can diverge under FP16 compilation or miss control deadlines when camera traffic contends for shared memory on embedded SoCs. This evaluation covers cross-version TensorRT compilation and shared-memory latency profiling for a 26-DoF bimanual ACT policy across an RTX 5070 Ti and an 8 GB Jetson Orin NX; under concurrent dual-camera load on the embedded module, we record 4/4 completed closed-loop 500 Hz Isaac Lab insertions at 13.2 W.</p>
             <p class="editorial-links"><a href="blog/orin-nx-tensorrt-act-deployment/">Engineering Note</a></p>
           </div>
         </article>
@@ -148,7 +148,7 @@
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Engineering Note</p>
             <h3 class="editorial-title"><a href="blog/orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h3>
-            <p class="editorial-summary">Running GPU motion planners and contact-constrained safety filters onboard a robot requires target-matched CUDA kernels and solver dispatch tailored to limited unified memory and FP64 throughput. Evaluated on an 8 GB Jetson Orin NX, native ARM64 cuRobo matched desktop solve rates (2,583/2,590 queries within 3.3 GB RAM), and hybrid CPU/GPU wrench-LP dispatch cut safety-filtering latency by 2.8&times; during physical dual-arm cup relocation around moving obstacles.</p>
+            <p class="editorial-summary">Running GPU motion planners and contact-constrained safety filters onboard a robot requires target-matched CUDA kernels and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for DexReach on an 8 GB Jetson Orin NX; against a workstation reference, we record matched motion-planning solve rates (2,583/2,590 queries within 3.3 GB RAM), a 2.8&times; attached-payload filtering speedup on xArm7–LEAP, and closed-loop physical dual-arm cup relocation around moving obstacles.</p>
             <p class="editorial-links"><a href="blog/orin-nx-curobo-dexreach/">Engineering Note</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="dexreach/">DexReach</a></p>
           </div>
         </article>
@@ -263,7 +263,7 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script src="scripts.js?v=20261223-nav"></script>
+<script src="scripts.js?v=20261223-std"></script>
 <script src="coming-soon.js?v=20261004" defer></script>
 
 </body>

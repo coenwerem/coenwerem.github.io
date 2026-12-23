@@ -268,7 +268,7 @@
   padding-left: 1.35rem;
   font-size: 0.8rem;
 }
-@media (max-width: 1279.98px) {
+@media (max-width: 1319.98px) {
   body.caron-layout.blog-page .blog-layout,
   .blog-page .blog-layout {
     max-width: var(--site-content-width);
@@ -299,9 +299,9 @@
     padding-left: 1.25rem;
   }
 }
-@media (min-width: 1024px) and (max-width: 1279.98px) {
+@media (min-width: 1024px) and (max-width: 1319.98px) {
   body.caron-layout.blog-page .blog-layout {
-    margin-left: 196px;
+    margin-left: 224px;
     margin-right: 24px;
     width: auto;
     max-width: var(--site-content-width);
@@ -309,14 +309,14 @@
     padding-right: 0;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1320px) {
   body.caron-layout.blog-page .blog-layout {
-    margin-left: max(196px, calc(50% - 430px));
-    margin-right: 18px;
+    margin-left: calc(50% - 430px);
+    margin-right: 14px;
     width: auto;
-    max-width: calc(var(--site-content-width) + 224px);
+    max-width: calc(var(--site-content-width) + 216px);
     padding: 0.5rem 0 2.5rem;
-    grid-template-columns: minmax(0, var(--site-content-width)) 196px;
+    grid-template-columns: minmax(0, var(--site-content-width)) 188px;
     gap: 28px;
   }
 }

@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261223-nav')
+  fetch(pathToRoot + 'navbar.html?v=20261223-std')
     .then(response => response.text())
     .then(data => {
       const placeholder = document.getElementById('navbar-placeholder');

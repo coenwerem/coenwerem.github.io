@@ -63,10 +63,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-nav">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-std">
 
   <!-- Project page layout -->
-  <link rel="stylesheet" href="./static/css/gdf.css?v=20261223-nav">
+  <link rel="stylesheet" href="./static/css/gdf.css?v=20261223-std">
   <link rel="stylesheet" href="./static/css/gdf-replay.css?v=20260913a">
 
   <link rel="stylesheet" href="./static/css/control-diagrams.css?v=20261022">
@@ -81,8 +81,8 @@
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-nav">
-  <script defer src="../project-navigation.js?v=20261223-nav"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-std">
+  <script defer src="../project-navigation.js?v=20261223-std"></script>
 </head>
 
 <body class="caron-layout">
@@ -331,17 +331,17 @@
           <div class="gdf-prose">
             <p>
               Our wrench-quality constraint prevents the controller from lifting after the realized closure certificate degrades beyond its hold-relative bound. We repeat the descriptor-set evaluation with this constraint active and every other parameter fixed. Because the constraint activates only at entry into HOLD and the controller is deterministic, the quality-neutral and quality-constrained configurations reach HOLD identically on every record. The quality-constrained controller completes 45 lifts, one fewer than the quality-neutral configuration. </p>
-            <p>In the single changed box trial, the hand forms a three-finger contact set whose realized margin falls from $1.51\times10^{-3}$ at hold onset to $-0.32$, against a descriptor certified at $1.83\times10^{-3}$. The quality-neutral controller proceeds through the certificate loss and lifts the grasp, whereas the wrench-quality constraint makes the program infeasible 25 control steps after hold onset and the trial stops in HOLD.
+            <p>In the single changed box trial, the hand forms a three-finger contact set whose realized margin falls from $1.51\times10^{-3}$ at hold onset to $-0.32$, against a descriptor certified at $1.83\times10^{-3}$. The quality-neutral controller proceeds through the certificate loss into LIFT, whereas the wrench-quality constraint makes the program infeasible 25 control steps after hold onset and the trial stops in HOLD.
             </p>
             <p>
               A Drake physics validation compares the load-bearing behavior of the certified and uncertified held configurations. We transfer each held configuration at entry into LIFT to a Drake simulation with a fixed wrist and implicit proportional-derivative finger actuation, then increase an upward force on the object to $1.5\,mg$ over one second. The certified grasp holds through the full force increase with at most $1.5~\mathrm{mm}$ of lateral drift, while the uncertified three-finger configuration drops the object under gravity alone. </p>
-            <p>All 45 completed quality-constrained lifts end within $k_{\mathrm{wq}}=0.02$ of their hold-onset margins, and 44 satisfy the bound at every evaluated control step. One contact-set change violates the bound transiently and recovers to a $0.006$ deficit by the end of the lift. Median end-of-lift quality ratios are $0.932$ with the constraint and $0.936$ without it, so the constraint leaves the median essentially unchanged while acting on the large-degradation case.
+            <p>All 45 completed quality-constrained lifts end within $k_{\mathrm{wq}}=0.02$ of their hold-onset margins, and 44 satisfy the bound at every evaluated control step. In one trial, a contact-set change causes a transient bound violation before the margin recovers to a $0.006$ deficit by the end of the lift. Median end-of-lift quality ratios are $0.932$ with the constraint and $0.936$ without it, so the constraint leaves the median essentially unchanged while acting on the large-degradation case.
             </p>
           </div>
           <figure class="gdf-quality-video">
             <video src="./static/videos/quality_safety.mp4" poster="./static/videos/quality_safety_poster.jpg" muted playsinline loop controls preload="metadata" aria-label="Three outcomes, barrier violation, certificate failure, and task success" controlslist="nodownload"></video>
             <figcaption class="gdf-figcap">
-              <strong>Representative Outcomes.</strong> The nominal command without safety filtering drives the wrist into an obstacle. The quality-neutral QP lifts a grasp after its closure certificate fails, and the object slips under gravity. Our filtered closed loop completes the reach-grasp-lift task with every active CBF positive.
+              <strong>Representative Outcomes.</strong> The nominal command without safety filtering drives the wrist into an obstacle. Under the quality-neutral QP, the arm lifts after the closure certificate fails, and the object slips under gravity. Our filtered closed loop completes the reach-grasp-lift task with every active CBF positive.
             </figcaption>
           </figure>
         </div>
@@ -475,7 +475,7 @@
   <!-- Site scripts, navbar and footer fetch, theme toggle, lightbox.
        SITE_ROOT tells them this page sits one directory below the site root. -->
   <script>window.SITE_ROOT = '../';</script>
-  <script src="../scripts.js?v=20261223-nav"></script>
+  <script src="../scripts.js?v=20261223-std"></script>
 
   <!-- Interactive playback engine, recorded run logs played back on a canvas -->
   <script defer src="./static/js/replay.js?v=prose-20261029"></script>

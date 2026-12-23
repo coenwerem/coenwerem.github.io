@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-nav">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-std">
 
   <!-- Project page layout -->
   <link rel="stylesheet" href="./static/css/equidexflow.css?v=20260913b">
@@ -64,8 +64,8 @@
     window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] } };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-nav">
-  <script defer src="../project-navigation.js?v=20261223-nav"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-std">
+  <script defer src="../project-navigation.js?v=20261223-std"></script>
 </head>
 
 <body class="caron-layout">
@@ -121,8 +121,8 @@
             </div>
           </div>
           <p class="edf-teaser-cap edf-teaser-cap--claim">
-            The input is an object point cloud. Under a 120&deg; object rotation, a non-equivariant baseline retains the original grasp, leaving invalid contacts that may place the hand’s links in a deeply penetrating configuration,
-            while <span class="equidexflow-plain">EquiDexFlow</span> co-rotates the grasp and preserves contacts and, by extension, force closure.
+            The input is an object point cloud. Under a 120&deg; object rotation, a non-equivariant baseline retains the unrotated hand pose, causing link–object penetration or lost surface contacts,
+            whereas <span class="equidexflow-plain">EquiDexFlow</span> co-rotates the grasp with the object and preserves contact geometry and force closure.
             </p>
           <p class="edf-teaser-cap edf-teaser-cap--claim"><span class="edf-hl">To our knowledge, <span class="equidexflow-plain">EquiDexFlow</span> is the first learned robotic dexterous grasp generator to jointly generate articulated hand configuration, fingertip contacts, contact normals, and friction-constrained contact forces within an end-to-end SE(3)-equivariant architecture.</span>
           </p>
@@ -635,8 +635,7 @@
             </div>
             <div class="edf-col--txt">
               <p class="edf-note" style="margin-top: 0;">
-                We execute equivariant grasps on a physical <a href="https://leaphand.com/" target="_blank" rel="noopener noreferrer">LEAP Hand</a> mounted on a 6-DoF <a href="https://www.frtech.fr/FR/5.html" target="_blank" rel="noopener noreferrer">ZArm</a>. All six hardware test objects
-                complete open-loop pick-and-hold trials, with every asymmetric object succeeding at both 0&deg; and 120&deg;.
+                We execute equivariant grasps on a physical <a href="https://leaphand.com/" target="_blank" rel="noopener noreferrer">LEAP Hand</a> mounted on a 6-DoF <a href="https://www.frtech.fr/FR/5.html" target="_blank" rel="noopener noreferrer">ZArm</a>. On the physical system, we record completed open-loop pick-and-hold trials across all six hardware test objects, including both 0&deg; and 120&deg; orientations for every asymmetric object.
                 </p>
               <p class="edf-note">A <a href="https://www.stereolabs.com/store/products/zed-2i" target="_blank" rel="noopener noreferrer"><b>ZED&nbsp;2i</b></a> stereo camera (right) supplies a <b>single-shot object-pose advisory</b> before each
                 grasp: the wrist target is recomputed from the perceived object pose, so execution is perception-informed. The video excerpts below are cropped to the arm and object, so the camera
@@ -761,7 +760,7 @@
   <!-- Site scripts, navbar and footer fetch, theme toggle, lightbox.
        SITE_ROOT tells them this page sits one directory below the site root. -->
   <script>window.SITE_ROOT = '../';</script>
-  <script src="../scripts.js?v=20261223-nav"></script>
+  <script src="../scripts.js?v=20261223-std"></script>
 
   <!-- Equivariance gallery tabs -->
   <script defer src="./static/js/equidexflow.js?v=20260802b"></script>

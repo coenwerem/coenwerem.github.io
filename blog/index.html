@@ -24,9 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-nav">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-nav">
-  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-nav">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-std">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-std">
+  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-std">
 </head>
 <body class="blog-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -43,7 +43,7 @@
           <div>
             <p class="blog-meta"><time datetime="2026-12-21">December 21, 2026</time></p>
             <h2><a href="orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h2>
-            <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs face two failure modes on unified-memory embedded SoCs: backend-specific FP16 compilation divergence and tail-latency spikes when camera decode contends with inference for shared memory bandwidth. Using a 26-DoF bimanual ACT policy on an 8 GB Jetson Orin NX as a test case, this note audits cross-version TensorRT numerical accuracy, profiles latency under concurrent dual-camera and memory load, and validates closed-loop 500 Hz simulation execution.</p>
+            <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs face two failure modes on unified-memory embedded SoCs: backend-specific FP16 compilation divergence and tail-latency spikes when camera decode contends with inference for shared memory bandwidth. This note covers cross-version TensorRT numerical verification, shared-memory contention profiling under dual-camera load, and closed-loop 500 Hz simulation testing for a 26-DoF bimanual ACT policy; on an 8 GB Jetson Orin NX, we record 4.83&times;10<sup>&minus;3</sup> rad maximum FP16 trajectory error (against a 0.765 rad desktop FP16 divergence), 8.54 ms 99th-percentile dual-camera latency, and 4/4 completed insertions at 13.2 W.</p>
           </div>
         </article>
         <article class="blog-card">
@@ -51,7 +51,7 @@
           <div>
             <p class="blog-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
             <h2><a href="orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h2>
-            <p>Running GPU motion planners and contact-constrained safety filters onboard a robot requires ahead-of-time CUDA artifacts matched to the target architecture and solver dispatch tailored to limited unified memory and FP64 throughput. Evaluated on an 8 GB Jetson Orin NX against a desktop GPU reference, native ARM64 cuRobo matched workstation solve rates within 3.3 GB RAM, and hybrid CPU/GPU wrench-LP dispatch cut safety-filtering latency by 2.8&times; during physical dual-arm manipulation.</p>
+            <p>Running GPU motion planners and contact-constrained safety filters onboard a robot requires ahead-of-time CUDA artifacts matched to the target architecture and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for DexReach on an 8 GB Jetson Orin NX; against a workstation GPU reference, we record matched motion-planning solve rates within 3.3 GB RAM, a 2.8&times; reduction in attached-payload filtering latency, and closed-loop physical 26-DoF dual-arm manipulation around moving obstacles.</p>
           </div>
         </article>
       </section>
@@ -61,6 +61,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../";</script>
-  <script src="../scripts.js?v=20261223-nav"></script>
+  <script src="../scripts.js?v=20261223-std"></script>
 </body>
 </html>
