@@ -302,12 +302,13 @@ document.addEventListener('DOMContentLoaded', function() {
       const isArchive = currentPage === 'research_archive.html';
       navLinks.forEach(link => {
         const url = new URL(link.href);
-        const targetPage = url.pathname.split('/').pop() || 'index.html';
-        const isBlogLink = /(?:^|\/)blog\/?$/.test(url.pathname);
+        const isBlogLink = /(?:^|\/)blog(?:\/(?:index\.html)?)?$/.test(url.pathname);
+        const targetPage = isBlogLink ? null : (url.pathname.split('/').pop() || 'index.html');
         const isResearchLink = targetPage === 'research.html';
-        const samePage = (currentPage && targetPage === currentPage)
-          || (inBlog && isBlogLink)
-          || ((inResearchSubpage || isArchive) && isResearchLink);
+        const samePage = isBlogLink
+          ? inBlog
+          : Boolean((!inBlog && currentPage && targetPage === currentPage)
+            || ((inResearchSubpage || isArchive) && isResearchLink));
         const active = samePage && (!url.hash || url.hash === window.location.hash);
         link.parentElement.classList.toggle('active', Boolean(active));
         if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
