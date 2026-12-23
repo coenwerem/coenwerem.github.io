@@ -111,6 +111,8 @@ function updateThemeToggle() {
   button.setAttribute('aria-pressed', String(isDark));
   button.setAttribute('aria-label', label);
   button.title = label;
+  const textEl = button.querySelector('.theme-toggle-label');
+  if (textEl) textEl.textContent = isDark ? 'Light mode' : 'Dark mode';
 }
 
 // Function to toggle between light and dark modes
@@ -223,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261223-layout')
+  fetch(pathToRoot + 'navbar.html?v=20261223-caron')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
