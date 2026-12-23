@@ -23,15 +23,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../belief-cvar-mppi/static/css/index.css?v=20261223-v3">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v4">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-v6">
+  <link rel="stylesheet" href="../belief-cvar-mppi/static/css/index.css?v=20261223-v6">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v6">
 
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="vnb-page caron-layout">
+<body class="vnb-page caron-layout project-page">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
@@ -93,7 +93,10 @@
       </div>
     </header>
     <main data-project-navigation id="main">
-      <section class="gdf-section" aria-label="Scientific Demonstration"><div class="gdf-wrap">
+      <section class="gdf-section" id="overview" aria-label="Scientific Demonstration"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Overview</h2>
+        </div>
         <figure class="gdf-overview">
           <video controls muted playsinline preload="metadata" poster="./static/images/demo-poster.jpg" aria-label="VNB-Grasp scientific demonstration" controlslist="nodownload">
             <source src="./static/videos/scientific-demo.mp4" type="video/mp4">
@@ -103,8 +106,10 @@
         </figure>
         <div class="gdf-prose mt-3"><p>Risk-sensitive dexterous grasp planning must account for uncertainty in object pose and latent contact parameters. VNB-Grasp represents this uncertainty with a differentiable Gaussian-mixture belief, enabling pathwise gradients of a smooth Conditional Value-at-Risk (CVaR) surrogate for grasp planning.</p></div>
       </div></section>
-      <section class="gdf-section gdf-section--alt" id="components"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Reusable Components</h2>
+      <section class="gdf-section" id="components"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Reusable Components</h2>
+        </div>
         <div class="gdf-prose">
           <article class="mb-4">
             <h3 class="gdf-h3 text-left">Differentiable Belief Representation</h3>
@@ -119,7 +124,9 @@
         </div>
       </div></section>
       <section class="gdf-section" id="results"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Simulation and Hardware Results</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Results">Simulation and Hardware Results</h2>
+        </div>
         <div class="gdf-prose"><p>Robust success requires nominal success and survival of at least 50% of the perturbation tests. The simulation results report means over objects, risk levels, and seeds in <strong>three friction regimes</strong>: nominal, wide, and bimodal, as reported in Table III. The released benchmark additionally includes the adversarial regime.</p></div>
         <h3 class="gdf-h3">Robust Grasp Success</h3>
         <div class="table-container gdf-table-wrap" role="region" aria-label="Robust Grasp Success by friction regime" tabindex="0">
@@ -153,8 +160,10 @@
         <div class="gdf-prose"><p><strong>Hardware under Pose Uncertainty.</strong> Across three objects and four pose offsets (12 trials per controller), we record 12/12 grasp-and-lift completions for both VNB-MPC and Gaussian MPC, with median convergence in 6 steps (11.5 s) under VNB-MPC compared with 7 steps (14.2 s) under Gaussian MPC (Table IV).</p></div>
         <a class="d-inline-flex align-items-center py-2" href="https://arxiv.org/abs/2604.25897">Read the Evaluation in the Paper</a>
       </div></section>
-      <section class="gdf-section gdf-section--alt" id="resources"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Code, Simulation Assets, and Grasp Dataset</h2>
+      <section class="gdf-section" id="resources"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Code &amp; Dataset">Code, Simulation Assets, and Grasp Dataset</h2>
+        </div>
         <div class="gdf-prose">
           <article class="mb-4"><h3 class="gdf-h3 text-left">Code and Reproduction</h3><p>Belief models, grasp-quality metrics, experiment runners, and instructions for reproducing the simulation tables.</p><a class="d-inline-flex align-items-center py-2" href="https://github.com/coenwerem/vnb-grasp/blob/main/REPRODUCE.md">Reproduction Guide</a></article>
           <article class="mb-4"><h3 class="gdf-h3 text-left">Simulation Assets</h3><p>MuJoCo scenes and meshes for the ZArm 622 arm and RealHand L6 hand, with control and pregrasp-planning utilities.</p><a class="d-inline-flex align-items-center py-2" href="https://github.com/coenwerem/vnb-grasp/tree/main/arenas">Scenes</a><a class="d-inline-flex align-items-center py-2 ml-3" href="https://github.com/coenwerem/vnb-grasp/tree/main/assets">Meshes and Textures</a></article>
@@ -162,7 +171,9 @@
         </div>
       </div></section>
       <section class="gdf-section" id="BibTeX"><div class="gdf-wrap">
-        <h2 class="gdf-h2">BibTeX</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">BibTeX</h2>
+        </div>
         <pre><code>@inproceedings{enweremVariationalNeuralBeliefParameterizations2026a,
   author = {Enwerem, Clinton and Kalyanaraman, Shreya
             and Baras, John S. and Belta, Calin},

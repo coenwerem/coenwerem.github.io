@@ -63,10 +63,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-v5">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-v7">
 
   <!-- Project page layout -->
-  <link rel="stylesheet" href="./static/css/gdf.css?v=20261223-sticky">
+  <link rel="stylesheet" href="./static/css/gdf.css?v=20261223-v6">
   <link rel="stylesheet" href="./static/css/gdf-replay.css?v=20260913a">
 
   <link rel="stylesheet" href="./static/css/control-diagrams.css?v=20261022">
@@ -81,11 +81,11 @@
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
 
-<body class="caron-layout">
+<body class="caron-layout project-page">
   <!-- Navbar placeholder -->
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
@@ -165,9 +165,12 @@
         </div>
       </header>
 
-      <!-- Videos -->
+      <!-- Videos & Key Results -->
       <section class="gdf-section" id="videos">
         <div class="gdf-wrap">
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="overview">Overview</h2>
+          </div>
           <div class="gdf-scope" id="reactive-grasp-execution">
           <figure class="gdf-overview">
             <div class="gdf-overview-labels" aria-hidden="true">
@@ -217,12 +220,6 @@
             </div>
           </details>
           </div>
-        </div>
-      </section>
-
-      <!-- Key results callout -->
-      <section class="gdf-section gdf-section--alt">
-        <div class="gdf-wrap">
           <div class="key-results">
             <div class="key-result">
               <div class="kr-value">46 / 50</div>
@@ -245,9 +242,11 @@
       </section>
 
       <!-- Abstract -->
-      <section class="gdf-section">
+      <section class="gdf-section" id="abstract">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Abstract</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Abstract</h2>
+          </div>
           <div class="gdf-prose">
             <p>
               Mainstream plan-then-track approaches to multifingered grasp execution entail selecting a
@@ -269,9 +268,11 @@
       </section>
 
       <!-- Method -->
-      <section class="gdf-section gdf-section--alt">
+      <section class="gdf-section" id="method">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Grasp Distance Fields in Configuration Space</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="Configuration-Space GDFs">Grasp Distance Fields in Configuration Space</h2>
+          </div>
           <div class="gdf-prose"><p>GDF jointly selects and executes grasps by evaluating a field over the robot’s configuration space. Its negative gradient supplies a nominal velocity, which the quadratic program filters through the active safety constraints. The same feedback construction supports the fixed-base, humanoid, and bimanual execution settings shown above, including static and dynamic obstacles without a precomputed trajectory.</p></div>
           <div class="gdf-prose">
             <p>
@@ -333,9 +334,11 @@
         </div>
       </section>
 
-      <section class="gdf-section">
+      <section class="gdf-section" id="descriptor-evaluation">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Certified Grasp Descriptor Evaluation</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="Descriptor Evaluation">Certified Grasp Descriptor Evaluation</h2>
+          </div>
           <div class="gdf-prose">
             <p>
               Our controller completes the full reach-grasp-lift sequence on 46 of the 50 objects${}^{\dagger}$, each behind a rectangular obstacle placed next to its approach path. The test set contains four geometric primitives, 17 YCB household objects, and 29 adversarial EGAD meshes. </p>
@@ -371,7 +374,9 @@
       <!-- Quality-constrained execution -->
       <section class="gdf-section" id="quality">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Quality-Constrained Evaluation</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="Quality-Constrained Grasping">Quality-Constrained Evaluation</h2>
+          </div>
           <div class="gdf-prose">
             <p>
               Our wrench-quality constraint prevents the controller from lifting after the realized closure certificate degrades beyond its hold-relative bound. We repeat the descriptor-set evaluation with this constraint active and every other parameter fixed. Because the constraint activates only at entry into HOLD and the controller is deterministic, the quality-neutral and quality-constrained configurations reach HOLD identically on every record. The quality-constrained controller completes 45 lifts, one fewer than the quality-neutral configuration. </p>
@@ -392,9 +397,11 @@
       </section>
 
       <!-- Interactive playback -->
-      <section class="gdf-section gdf-section--alt" id="replay">
+      <section class="gdf-section" id="replay">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Interactive Playback</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Interactive Playback</h2>
+          </div>
           <div class="gdf-prose">
             <p>
               The playback presents recorded execution data from three representative reach-avoid-stay trials: static-obstacle and moving-obstacle trials with a fixed-base arm–hand system, and a static-obstacle trial with the Unitree G1. Tabs select the recorded trial, and playback controls set the timeline position. The readouts report time, active mode, Grasp Distance Field value $d_G$, minimum barrier value, and contact count through REACH, CLOSE, HOLD, and LIFT.
@@ -441,9 +448,11 @@
 
 
       <!-- Findings -->
-      <section class="gdf-section gdf-section--alt">
+      <section class="gdf-section" id="reference-trials">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">Reference-Trial Results</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Reference-Trial Results</h2>
+          </div>
           <div class="gdf-prose">
             <p>
               <strong>In a reference trial, we place a sphere from the descriptor set behind a pair of
@@ -489,7 +498,9 @@
       <!-- BibTeX -->
       <section class="gdf-section" id="BibTeX">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2">BibTeX</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">BibTeX</h2>
+          </div>
           <pre><code>@online{enweremGraspDistanceFields2026,
   title     = {Grasp Execution Without a Planner: Configuration-Space Grasp Distance Fields with Certified Safety \& Guaranteed Quality},
   author    = {Enwerem, Clinton and Baras, John S. and Belta, Calin},

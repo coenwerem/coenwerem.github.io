@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v4">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-v6">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v6">
 
   <!-- MathJax for inline math. Version 4 brings inline line breaking,
        which lets justified paragraphs wrap long formulas at operators
@@ -44,11 +44,11 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
-  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-v6">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="project-sections-page caron-layout">
+<body class="project-sections-page caron-layout project-page">
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
     <div class="caron-nav-logo">
@@ -111,10 +111,10 @@
     <main data-project-navigation>
       <!-- Videos -->
       <section class="gdf-section" id="demos">
-        
         <div class="gdf-wrap">
-         
-        <h2 class="gdf-h2" id="vision-guided-dexterous-stowing">Vision-Guided Dexterous Stowing under Uncertainty</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="vision-guided-dexterous-stowing" data-toc-label="Overview">Vision-Guided Dexterous Stowing under Uncertainty</h2>
+          </div>
         <div class="gdf-prose"><p>Transporting a grasped object into an occupied receptacle requires accounting for uncertainty in the receptacle’s pose and geometry. Belief-space Model Predictive Path Integral (MPPI) control evaluates candidate motions under this uncertainty, and Conditional Value-at-Risk (CVaR) accounts for adverse outcomes. In the paired trials, the low-risk-aversion execution collided with a stowed object and failed insertion; the high-risk-aversion execution avoided exterior contact and completed placement.</p></div>
         <div class="cvar-demo-compare" aria-label="Side-by-side comparison of low- and high-risk-aversion insertion trials">
           
@@ -131,12 +131,6 @@
             <figcaption><strong>High Risk Aversion, $\beta_s = 0.95$.</strong> The robot avoids collision with the receptacle exterior and successfully places the object on the shelf.</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-      
-      <!-- Key results callout -->
-      <section class="gdf-section gdf-section--alt">
-      <div class="gdf-wrap">
         <div class="key-results">
             <div class="key-result"><div class="kr-value">82%</div><div class="kr-label">Task Success<br>CVaR-MPPI, $\beta_s = 0.95$</div></div>
             <div class="key-result"><div class="kr-value">0%</div><div class="kr-label">Exterior-Contact Rate<br>CVaR-MPPI, $\beta_s = 0.95$</div></div>
@@ -144,17 +138,21 @@
             <div class="key-result"><div class="kr-value">50%</div><div class="kr-label">Task Success<br>CCMPPI Baseline</div></div>
         </div>
       </div>
-      </section>
+    </section>
 
       <!-- Abstract -->
       <section class="gdf-section" id="abstract"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Abstract</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Abstract</h2>
+        </div>
         <div class="gdf-prose"><p>Many safety-critical control systems operate under latent uncertainty that sensors cannot resolve at decision time. Such uncertainty, arising from unknown physical properties, disturbances, or unobserved geometry, affects dynamics, task feasibility, and safety margins. Standard methods optimize expected performance and offer limited protection from rare but severe outcomes, while robust formulations treat uncertainty conservatively without exploiting its probabilistic structure. We consider systems with measured state and an unknown, time-invariant parameter represented by a belief distribution.</p><p>We propose a risk-sensitive belief-space Model Predictive Path Integral (MPPI) controller that plans under this belief, regularizes performance using Conditional Value-at-Risk (CVaR), and imposes a CVaR constraint on a trajectory safety margin over the horizon. For the exact risk-constrained formulation underlying this controller, we establish three properties: (1) the CVaR constraint implies a probabilistic safety guarantee, (2) the controller recovers the risk-neutral optimum as the objective risk weight tends to zero, and (3) a union-bound argument extends the per-horizon guarantee to cumulative safety over repeated solves. </p><p>In contact-rich MuJoCo simulations of vision-guided dexterous stowing, where a manipulator inserts a grasped object into an occupied slot with pose uncertainty exceeding prescribed lateral clearance requirements, our method achieves $82\%$ success with zero contact violations at high risk aversion, compared with $55\%$ and $50\%$ for a risk-neutral configuration and a chance-constrained baseline, both of which incur nonzero exterior contact forces.</p></div>
       </div></section>
 
       <!-- Method -->
-      <section class="gdf-section gdf-section--alt"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Belief-Space Risk-Constrained Control</h2>
+      <section class="gdf-section" id="method"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Risk-Constrained Control">Belief-Space Risk-Constrained Control</h2>
+        </div>
         <div class="gdf-prose"><p>CVaR-MPPI represents uncertainty in time-invariant contact-model parameters with a particle-based belief distribution. At each receding-horizon solve, it evaluates sampled control sequences across belief particles to predict trajectory cost and safety margin. A CVaR penalty accounts for adverse-tail trajectory costs, while a separate CVaR constraint regulates trajectory safety.</p><p>Our controller guarantees probabilistic safety by constraining the adverse tail of the trajectory safety margin. It applies the first control, obtains the next observation, and updates the parameter belief before replanning. The objective risk weight controls the performance penalty; the safety confidence specifies the probabilistic safety requirement.</p></div>
 <figure class="control-diagram" aria-labelledby="belief-control-diagram"><div class="control-flow control-flow--four"><div class="control-block"><h3>Particle Belief</h3><p>Uncertain, time-invariant parameters, including receptacle pose and geometry.</p></div>
 <div class="control-block"><h3>Sampled Rollouts</h3><p>Candidate control sequences evaluated across belief particles for trajectory cost and safety margin.</p></div>
@@ -163,8 +161,10 @@
       </div></section>
 
       <!-- Guarantees -->
-      <section class="gdf-section"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Theoretical Guarantees</h2>
+      <section class="gdf-section" id="guarantees"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Theoretical Guarantees</h2>
+        </div>
         <div class="cvar-claims">
           <article><span>1</span><p><strong>CVaR Safety Implication</strong> A nonnegative trajectory safety margin represents safety over the predicted horizon. Its negation is the loss constrained by CVaR, so negative margins contribute adverse safety outcomes. If $\operatorname{CVaR}_{\beta_s}(-M_H) \le 0$, then $\Pr(M_H \ge 0) \ge \beta_s$.</p></article>
           <article><span>2</span><p><strong>Risk-Neutral Limit</strong> The objective risk weight scales the CVaR penalty on trajectory cost. Under the paper’s compactness and continuity assumptions, every cluster point of the optimizer minimizes expected trajectory cost as $\lambda_r \downarrow 0$.</p></article>
@@ -173,8 +173,10 @@
       </div></section>
 
       <!-- Results -->
-      <section class="gdf-section gdf-section--alt" id="Results"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Simulation Results</h2>
+      <section class="gdf-section" id="Results"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Simulation Results</h2>
+        </div>
         <h3 class="gdf-h3">Risk Confidence and Task Success</h3>
         <div class="gdf-prose cvar-results-prose"><p>Increasing the safety confidence level from $\beta_s = 0.50$ to $0.95$ raised task success from $55\%$ to $82\%$ and reduced the exterior-contact rate from $27\%$ to $0\%$. </p><p>CVaR-MPPI at $\beta_s = 0.90$ and CCMPPI both produced zero exterior contact, but CVaR-MPPI achieved $73\%$ success compared with $50\%$ for CCMPPI. Because CCMPPI uses a point estimate and omits both CVaR terms, this comparison evaluates the complete controllers, not either CVaR component in isolation.</p></div>
 
@@ -189,7 +191,9 @@
 
       <!-- BibTeX -->
       <section class="gdf-section" id="BibTeX"><div class="gdf-wrap">
-        <h2 class="gdf-h2">BibTeX</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">BibTeX</h2>
+        </div>
         <pre><code>@misc{enwerem2026riskconstrained,
   title         = {Risk-Constrained Belief-Space Optimization for Safe Control under Latent Uncertainty},
   author        = {Enwerem, Clinton and Baras, John S. and Belta, Calin},

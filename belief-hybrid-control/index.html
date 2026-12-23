@@ -12,18 +12,25 @@
   <meta property="og:url" content="https://clintonenwerem.com/belief-hybrid-control/">
   <meta property="og:image" content="https://clintonenwerem.com/videos/belief_hybrid_assembly_poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <style>
+    html { background-color: #ffffff; }
+    html.dark-mode { background-color: #1c2128; }
+    @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+    body { visibility: hidden; }
+    .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
+  </style>
   <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v4">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v6">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="hybrid-project caron-layout">
+<body class="hybrid-project caron-layout project-page">
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
     <div class="caron-nav-logo">
@@ -89,7 +96,9 @@
     <main data-project-navigation>
       <section class="gdf-section demo-section" id="demo" aria-labelledby="demo-title">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2" id="demo-title">Bimanual Assembly Demonstration</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="demo-title" data-toc-label="Assembly Demonstration">Bimanual Assembly Demonstration</h2>
+          </div>
           <figure class="demo-figure">
             <video controls muted playsinline preload="none" width="1920" height="1080" poster="../videos/belief_hybrid_assembly_poster.jpg?v=playback-2p25x-20261004" aria-label="Belief-informed control and reference tracking, with overview and insertion views" controlslist="nodownload">
               <source src="../videos/belief_hybrid_assembly.mp4?v=playback-2p25x-20261004" type="video/mp4">
@@ -100,9 +109,11 @@
         </div>
       </section>
 
-      <section class="gdf-section gdf-section--alt" id="method" aria-labelledby="method-title">
+      <section class="gdf-section" id="method" aria-labelledby="method-title">
         <div class="gdf-wrap">
-          <h2 class="gdf-h2" id="method-title">Belief-Space Receding-Horizon Action Selection</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="method-title" data-toc-label="Receding-Horizon Selection">Belief-Space Receding-Horizon Action Selection</h2>
+          </div>
           <div class="gdf-prose">
             <p>We consider a hybrid system with continuous flows, discrete mode transitions, and an unknown parameter that remains fixed during an execution. A candidate feedback action consists of a feedback law and a stopping rule, so action selection determines both the feedback applied and when its outcome is observed. We maintain a probability distribution over the unknown parameter and update this belief from the observed action outcome.</p>
           </div>
@@ -122,8 +133,10 @@
 
       <section class="gdf-section" id="results" aria-labelledby="planar-title">
         <div class="gdf-wrap">
-          <p class="section-label">Numerical Example 1</p>
-          <h2 class="gdf-h2" id="planar-title">Learning an Unknown Control Direction</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="planar-title" data-toc-label="Unknown Control Direction">Learning an Unknown Control Direction</h2>
+            <span class="editorial-head-links">Numerical Example 1</span>
+          </div>
           <div class="gdf-prose"><p class="planar-explanation">In a two-dimensional regulation problem, the unknown input sign determines which feedback gain contracts the state toward the origin. Two-step selection first applies a test input to identify this sign, then applies the corresponding contracting feedback. We verified recursive feasibility along both resulting trajectories; the state norm fell below 0.01 within 11 decisions for either sign. A one-step selector instead applied zero input and left no admissible action at the next decision.</p></div>
           <figure class="planar-scenario" id="planar-scenario">
             <a href="./static/images/planar-scenario.png" aria-label="Enlarge the planar control trajectories"><img src="./static/images/planar-scenario.png" alt="Planar trajectories from the initial state (1, 0) toward the origin: a test input distinguishes the two unknown control directions before contracting feedback follows" loading="lazy" width="1615" height="1534"></a>
@@ -145,10 +158,12 @@
         </div>
       </section>
 
-      <section class="gdf-section gdf-section--alt" aria-labelledby="assembly-title">
+      <section class="gdf-section" id="bimanual-assembly-selection" aria-labelledby="assembly-title">
         <div class="gdf-wrap">
-          <p class="section-label">Numerical Example 2</p>
-          <h2 class="gdf-h2" id="assembly-title">Feedback Selection in Bimanual Assembly</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" id="assembly-title" data-toc-label="Bimanual Assembly">Feedback Selection in Bimanual Assembly</h2>
+            <span class="editorial-head-links">Numerical Example 2</span>
+          </div>
           <div class="gdf-prose">
             <p>The assembly example instantiates one-step feedback selection on a RealHand A7 Black bimanual robot with two L6 hands in Drake. Physical finger contacts support acquisition and transport of two free-body parts. After insertion, the selector chooses clearance feedback for hand withdrawal while preserving the assembled part pose.</p>
           </div>
@@ -178,7 +193,9 @@
       </section>
 
       <section class="gdf-section" id="citation" aria-labelledby="citation-title"><div class="gdf-wrap">
-        <h2 class="gdf-h2" id="citation-title">BibTeX</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" id="citation-title">BibTeX</h2>
+        </div>
         <pre><code>@misc{enwerem2026beliefinformedhybrid,
   title = {Belief-Informed Hybrid Control with Almost-Sure Target-Set Convergence},
   author = {Enwerem, Clinton and Kemal, Saleh and Baras, John S. and Belta, Calin},

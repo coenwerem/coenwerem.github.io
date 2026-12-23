@@ -24,6 +24,8 @@
     html { background-color: #ffffff; }
     html.dark-mode { background-color: #1c2128; }
     @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+    body { visibility: hidden; }
+    .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
   </style>
   <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
@@ -32,15 +34,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v4">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-v6">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-v6">
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
-  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-v6">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="parcelstow-page caron-layout">
+<body class="parcelstow-page caron-layout project-page">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
@@ -94,23 +96,28 @@
       <p class="gdf-authors"><span class="text-nowrap">Clinton Enwerem</span>, <span class="text-nowrap">John S. Baras</span>, and <span class="text-nowrap">Calin Belta</span></p>
       <p class="gdf-affil">University of Maryland, College Park</p>
       <div class="gdf-btns">
-        <a class="gdf-btn" href="#g1-l6-parcelstow">G1-L6 Comparisons</a>
-        <a class="gdf-btn" href="#a7-l6-bimanual-assembly">Expert–ACT Assembly</a>
-        <a class="gdf-btn" href="#a7-l6-diffusion-assembly">Diffusion Assembly</a>
-        <a class="gdf-btn" href="#a7-l6-box-loading">Box Loading</a>
         <a class="gdf-btn" href="https://arxiv.org/abs/2609.01453"><i class="ai ai-arxiv" aria-hidden="true"></i><span>Paper</span></a>
         <a class="gdf-btn" href="https://github.com/coenwerem/parcelstow"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
         <a class="gdf-btn" href="https://huggingface.co/datasets/cenwerem/parcelstow"><i class="fas fa-database" aria-hidden="true"></i><span>Data &amp; Checkpoints</span></a>
         <a class="gdf-btn" href="#results"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Results</span></a>
+        <a class="gdf-btn" href="#citation"><span>BibTeX</span></a>
       </div>
     </header>
     <main data-project-navigation id="main">
-      <section class="gdf-section ps-intro" aria-label="Research Overview"><div class="gdf-wrap">
+      <section class="gdf-section ps-intro" id="overview" aria-label="Research Overview"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Overview</h2>
+        </div>
         <div class="gdf-prose">
           <p>We introduce ParcelStow, an Isaac Lab benchmark for comparing expert and learned-policy success rates under variation in execution timing. We analyze task-stage failures in parcel insertion, upright placement, and keyed peg insertion.</p>
           <p>The timing variation changes the time available for selected manipulation phases: we divide their durations by a scalar speedup factor <var>r</var>. At <var>r</var> = 2, we halve those durations while keeping acquisition and settling durations fixed.</p>
         </div>
-        <h2 class="gdf-h2" id="g1-l6-parcelstow">ParcelStow with the G1-L6 Humanoid</h2>
+      </div></section>
+
+      <section class="gdf-section" id="g1-l6-parcelstow"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="G1-L6 Benchmark">ParcelStow with the G1-L6 Humanoid</h2>
+        </div>
         <div class="gdf-prose">
           <p>The fixed-base Unitree G1 humanoid, equipped with a RealHand L6 right hand, acquires and reorients a parcel for insertion into a receptacle, places an elongated object upright within a target region, and inserts a keyed peg into a pocket. We compare scripted experts with policies trained using Action Chunking with Transformers (ACT), Diffusion Policy, and DAgger.</p>
           <p>Learned policies in this benchmark use 147-dimensional state observations and share a 16-dimensional joint-position action interface with the scripted experts at 50 Hz.</p>
@@ -125,8 +132,10 @@
         </figure>
       </div></section>
 
-      <section class="gdf-section gdf-section--alt" id="results"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Expert–ACT Comparisons</h2>
+      <section class="gdf-section" id="results"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">Expert–ACT Comparisons</h2>
+        </div>
         <div class="gdf-prose"><p>These evaluations use fixed state-based policies in Isaac Lab simulation. ACT matched or exceeded expert nominal task success on all three tasks. At the higher speedup factors in the table, the expert succeeded more often. For parcel insertion, this difference appears within the demonstrated speed range; for upright placement and keyed peg insertion, it appears beyond the demonstrated speed range.</p></div>
 <figure class="control-diagram" aria-labelledby="parcelstow-evaluation-diagram"><div class="control-flow"><div class="control-block"><h3>Controlled Timing Variation</h3><p>Vary selected task-phase durations.</p></div>
 <div class="control-block control-block--controller"><h3>Expert–ACT Evaluation</h3><p>Evaluate both policies on parcel insertion, upright placement, and keyed peg insertion.</p></div>
@@ -151,8 +160,10 @@
         </div>
       </div></section>
 
-      <section class="gdf-section gdf-section--alt" aria-labelledby="a7-l6-bimanual-assembly"><div class="gdf-wrap">
-        <h2 class="gdf-h2" id="a7-l6-bimanual-assembly">Bimanual Assembly through Imitation Learning</h2>
+      <section class="gdf-section" id="a7-l6-bimanual-assembly"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Expert–ACT Assembly">Bimanual Assembly through Imitation Learning</h2>
+        </div>
         <div class="gdf-prose">
           <p>The A7-L6 bimanual robot manipulator coordinates housing stabilization with part acquisition, alignment, and insertion in Isaac Lab. The comparison pairs an expert controller with ACT and feedback control.</p>
           <p>Both trials succeeded: assembly took 54.74 s under expert control and 58.80 s under ACT. During the ACT-controlled execution, the robot’s right arm exhibited brief jerks at the transfer-to-alignment and alignment-to-insertion transitions; these transitions were smooth under expert control in this recording.</p>
@@ -163,8 +174,10 @@
         </figure>
       </div></section>
 
-      <section class="gdf-section" aria-labelledby="a7-l6-diffusion-assembly"><div class="gdf-wrap">
-        <h2 class="gdf-h2" id="a7-l6-diffusion-assembly">Key–Housing Assembly with a Diffusion Policy</h2>
+      <section class="gdf-section" id="a7-l6-diffusion-assembly"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Diffusion Assembly">Key–Housing Assembly with a Diffusion Policy</h2>
+        </div>
         <div class="gdf-prose">
           <p>The A7-L6 bimanual robot manipulator aligns and inserts the key into the housing using a learned diffusion policy. The three synchronized views show a simulated Isaac Sim trial in which the robot completed assembly under the learned policy at 37.43 s without teacher or repair commands.</p>
         </div>
@@ -174,8 +187,10 @@
         </figure>
       </div></section>
 
-      <section class="gdf-section gdf-section--alt" id="a7-l6-box-loading" aria-labelledby="a7-l6-constrained-object-relocation"><div class="gdf-wrap">
-        <h2 class="gdf-h2" id="a7-l6-constrained-object-relocation">Bimanual Box Loading through Behavior Cloning</h2>
+      <section class="gdf-section" id="a7-l6-box-loading" aria-labelledby="a7-l6-constrained-object-relocation"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" id="a7-l6-constrained-object-relocation" data-toc-label="Behavior-Cloning Box Loading">Bimanual Box Loading through Behavior Cloning</h2>
+        </div>
         <div class="gdf-prose">
           <p>In this Isaac Sim demonstration, the A7-L6 bimanual robot manipulator coordinates box stabilization with insert grasping, transfer, placement, and release. A policy trained by behavior cloning commands both arms and hands using simulated state observations and elapsed task time.</p>
         </div>
@@ -186,7 +201,9 @@
       </div></section>
 
       <section class="gdf-section" id="resources"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Benchmark Data and Reproduction</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" data-toc-label="Data &amp; Reproduction">Benchmark Data and Reproduction</h2>
+        </div>
         <div class="gdf-prose">
           <p>The G1-L6 benchmark includes 937 successful expert demonstrations and 970,565 control steps across the three tasks.</p>
           <p>The released evaluation data contain 23,200 episodes across 136 test conditions. Success counts and paired bootstrap confidence intervals can be reproduced on a CPU without running the simulator using the following command:</p>
@@ -210,8 +227,10 @@ python3 scripts/reproduce_manuscript.py --bootstrap \
         </div>
       </div></section>
 
-      <section class="gdf-section gdf-section--alt" id="citation"><div class="gdf-wrap">
-        <h2 class="gdf-h2">Citation</h2>
+      <section class="gdf-section" id="citation"><div class="gdf-wrap">
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title">BibTeX</h2>
+        </div>
         <pre><code>@misc{enwerem2026parcelstow,
   title = {Does Imitation Learning Preserve Temporal Robustness in
            Dexterous Manipulation? An Expert-Learner Comparison

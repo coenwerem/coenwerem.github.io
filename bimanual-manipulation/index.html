@@ -9,21 +9,28 @@
   <meta property="og:title" content="Contact-Rich Bimanual Manipulation">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://clintonenwerem.com/videos/bimanual-manipulation/demonstration.jpg?v=bounded-arms-20261025">
+  <style>
+    html { background-color: #ffffff; }
+    html.dark-mode { background-color: #1c2128; }
+    @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+    body { visibility: hidden; }
+    .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
+  </style>
   <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-  <link rel="stylesheet" href="style.css?v=20261223-sticky">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-v6">
+  <link rel="stylesheet" href="style.css?v=20261223-v7">
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
-  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-v6">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="project-sections-page caron-layout">
+<body class="project-sections-page caron-layout project-page">
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
     <div class="caron-nav-logo">
@@ -75,11 +82,13 @@
         <p class="project-status">Research in Progress</p>
         <h1 class="gdf-title">Contact-Rich Bimanual Manipulation</h1>
         <p class="project-authors"><a href="../">Clinton Enwerem</a>, John S. Baras, and Calin Belta</p>
-        <p>Institute for Systems Research, University of Maryland, College Park</p>
+        <p class="gdf-affil">Institute for Systems Research, University of Maryland, College Park</p>
         <nav class="gdf-btns" aria-label="Project sections"><a class="gdf-btn" href="#overview">Overview</a><a class="gdf-btn" href="#tasks">Task Demonstrations</a></nav>
       </header>
       <section class="gdf-section" id="overview" aria-labelledby="overview-title"><div class="gdf-wrap">
-        <h2 class="gdf-h2" id="overview-title">Coordinated Manipulation through Sustained Contact</h2>
+        <div class="editorial-section-head caron-band">
+          <h2 class="caron-band-title" id="overview-title" data-toc-label="Overview">Coordinated Manipulation through Sustained Contact</h2>
+        </div>
         <p class="project-prose">Dexterous bimanual manipulation requires coordinated motion and sustained contact during object handling. We study articulated door opening, part insertion, and constrained object relocation using the A7-L6 bimanual robot manipulator in MuJoCo.</p>
         <p class="project-prose">The three tasks impose distinct mechanical constraints. Door opening requires motion about the door’s hinge; insertion requires simultaneous part–housing alignment and housing support; constrained relocation requires clearing a passive flap before transferring the object.</p>
         <figure>
@@ -87,12 +96,14 @@
           <figcaption>The robot opens an articulated door, inserts a part into a supported housing, and relocates an object while keeping a passive flap clear of its path. Excerpts play at the original execution speed.</figcaption>
         </figure>
       </div></section>
-<section class="gdf-section gdf-section--alt" aria-labelledby="tasks-title" id="tasks"><div class="gdf-wrap">
-<h2 class="gdf-h2" id="tasks-title">Contact-Rich Bimanual Tasks</h2>
+<section class="gdf-section" aria-labelledby="tasks-title" id="tasks"><div class="gdf-wrap">
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title" id="tasks-title" data-toc-label="Bimanual Tasks">Contact-Rich Bimanual Tasks</h2>
+</div>
 <p class="project-prose">The A7-L6 bimanual robot manipulator executes the following tasks in MuJoCo. The insertion and object-relocation recordings combine the workspace view with simulated torso and external camera views. Videos play at the original execution speed.</p>
 <div class="task-grid">
 <figure>
-<h3>Articulated Door Opening</h3>
+<h3 id="articulated-door-opening" data-toc>Articulated Door Opening</h3>
 <div class="task-media">
 <video aria-label="Full MuJoCo rollout of hinged-door opening and holding at the target opening" autoplay="" class="zoomable" controls="" height="1080" loop="" muted="" playsinline="" poster="../videos/bimanual-manipulation/door-full.jpg" preload="metadata" src="../videos/bimanual-manipulation/door-full.mp4" width="1920" controlslist="nodownload"></video>
 <a aria-label="Expand Articulated Door Opening" class="zoom-cue task-expand" data-video-lightbox="" href="../videos/bimanual-manipulation/door-full.mp4" title="Click to enlarge"><i aria-hidden="true" class="fas fa-expand"></i></a>
@@ -100,7 +111,7 @@
 <figcaption>The robot establishes contact with the door panel, opens the door about its hinge, and maintains the target opening.</figcaption>
 </figure>
 <figure>
-<h3>Bimanual Key–Housing Insertion</h3>
+<h3 id="bimanual-key-housing-insertion" data-toc>Bimanual Key–Housing Insertion</h3>
 <div class="task-media">
 <video aria-label="Multi-view MuJoCo rollout of key insertion into a supported housing" autoplay="" class="zoomable" controls="" height="1080" loop="" muted="" playsinline="" poster="../videos/bimanual-manipulation/insertion-full.jpg?v=multiview-20261025" preload="metadata" src="../videos/bimanual-manipulation/insertion-full.mp4?v=multiview-20261025" width="1920" controlslist="nodownload"></video>
 <a aria-label="Expand Bimanual Key–Housing Insertion" class="zoom-cue task-expand" data-video-lightbox="" href="../videos/bimanual-manipulation/insertion-full.mp4?v=multiview-20261025" title="Click to enlarge"><i aria-hidden="true" class="fas fa-expand"></i></a>
@@ -108,7 +119,7 @@
 <figcaption>The robot acquires the part and aligns it with the movable housing. Bimanual coordination maintains housing support and part–housing alignment throughout insertion; the robot completes insertion before releasing the part.</figcaption>
 </figure>
 <figure>
-<h3>Constrained Object Relocation</h3>
+<h3 id="constrained-object-relocation" data-toc>Constrained Object Relocation</h3>
 <div class="task-media">
 <video aria-label="Multi-view MuJoCo rollout of object placement into a target box with a passive flap" autoplay="" class="zoomable" controls="" height="1080" loop="" muted="" playsinline="" poster="../videos/bimanual-manipulation/relocation-full.jpg?v=bounded-arms-20261025" preload="metadata" src="../videos/bimanual-manipulation/relocation-full.mp4?v=bounded-arms-20261025" width="1920" controlslist="nodownload"></video>
 <a aria-label="Expand Constrained Object Relocation" class="zoom-cue task-expand" data-video-lightbox="" href="../videos/bimanual-manipulation/relocation-full.mp4?v=bounded-arms-20261025" title="Click to enlarge"><i aria-hidden="true" class="fas fa-expand"></i></a>

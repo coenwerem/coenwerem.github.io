@@ -2835,7 +2835,7 @@ font-size: 12px;
 /* Keep the demo taxonomy close to the research introduction. */
 #research .research-page-body { padding: 1rem 0; }
 #research .research-page-title { text-align: center; margin: 1rem 0; }
-#research .research-intro { margin: 0 0 .65rem; line-height: 1.4; text-align: left; }
+#research .research-intro { margin: 0 0 .65rem; line-height: 1.55; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .research-overview { margin-bottom: 1.25rem; }
 .research-overview > summary { width: fit-content; cursor: pointer; font-weight: 600; }
 .research-overview > summary:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 4px; }
@@ -3365,8 +3365,8 @@ body:has(.robot-demo-dialog[open]) { overflow: hidden; }
 .activity-panel { min-width: 0; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); }
 .activity-icon { display: block; font-size: 1.75rem; color: var(--theme-primary); margin-bottom: 1.25rem; }
 .activity-panel h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.75rem; }
-.activity-panel p { margin: 0; line-height: 1.5; text-align: justify; }
-.interest-grid .activity-panel p { text-align: left; }
+.activity-panel p { margin: 0; line-height: 1.5; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.interest-grid .activity-panel p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .review-panel h2 { color: var(--theme-primary); }
 .review-panel ul { margin: 0; padding-left: 1.25rem; }
 .review-panel li { line-height: 1.5; margin-bottom: 0.25rem; }
@@ -3636,7 +3636,7 @@ pre code {
   text-transform: lowercase;
 }
 .sw-subtitle { line-height: 1.45; margin-bottom: 0.45rem; }
-.sw-meta { margin: 0.35rem 0 0.55rem; font-size: 0.86rem; line-height: 1.48; color: var(--text-secondary); text-align: left; }
+.sw-meta { margin: 0.35rem 0 0.55rem; font-size: 0.86rem; line-height: 1.48; color: var(--text-secondary); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .sw-meta strong { color: var(--text-color); }
 .sw-links { display: flex; flex-wrap: wrap; align-items: center; row-gap: 0.25rem; }
 .sw-links a { margin-right: 0; white-space: nowrap; }
@@ -3645,7 +3645,7 @@ pre code {
 
 .robot-caption { padding: 0.75rem 0.75rem; }
 .robot-caption h2 { min-height: 0; margin: 0 0 0.35rem; }
-.robot-stack { margin: 0 0 0.75rem; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); text-align: left; }
+.robot-stack { margin: 0 0 0.75rem; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .robot-stack a { color: var(--theme-primary); font-weight: 600; }
 
 .cv-download-links a.cv-download-primary { background: transparent; border: 0; color: var(--theme-primary); font-weight: 400; }
@@ -3750,8 +3750,11 @@ pre code {
     color: var(--text-primary);
   }
   #navbar-placeholder .navbar-toggler-icon {
+    display: inline-block;
     width: 24px;
     height: 24px;
+    vertical-align: middle;
+    background: no-repeat center/100% 100% url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(36,41,46,0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   }
   .dark-mode #navbar-placeholder .navbar-toggler-icon {
     filter: invert(1) brightness(1.6);
@@ -4114,7 +4117,9 @@ body.caron-layout .home-bio-copy .bd-text {
   font-size: 0.94rem;
   line-height: 1.55;
   color: var(--text-secondary);
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .caron-availability strong {
   color: var(--text-color);
@@ -4177,7 +4182,9 @@ body.caron-layout .home-news-date {
 body.caron-layout .home-news-item > p {
   font-size: 0.96rem;
   line-height: 1.52;
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* Harmonize Research page headings with Caron editorial style */
@@ -4235,9 +4242,6 @@ body.caron-layout #research .research-page-body {
   .caron-name {
     font-size: 2rem;
   }
-  body.caron-layout .home-bio-copy .bd-text {
-    text-align: left;
-  }
 }
 
 /* ==========================================================================
@@ -4259,15 +4263,22 @@ body.caron-layout .caron-page-title {
   color: var(--text-color);
   text-align: left;
 }
-body.caron-layout .caron-page-subtitle,
-body.caron-layout .caron-page-lede {
-  margin: 0 0 1.1rem;
+body.caron-layout .caron-page-subtitle {
+  margin: -0.2rem 0 1.1rem;
   font-size: 0.99rem;
   line-height: 1.6;
   color: var(--text-secondary);
   text-align: left;
 }
-body.caron-layout .caron-page-subtitle { margin-top: -0.2rem; }
+body.caron-layout .caron-page-lede {
+  margin: 0 0 1.1rem;
+  font-size: 0.99rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
 body.caron-layout .caron-back {
   margin: 0 0 0.6rem;
   font-size: 0.92rem;
@@ -4303,7 +4314,9 @@ body.caron-layout .caron-page-subtitle + .headhr {
 body.caron-layout .caron-page-head .bd-text,
 body.caron-layout .robots-intro .bd-text,
 body.caron-layout td > .caron-page-title ~ .bd-text:first-of-type {
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* Bands: identical spacing whether they sit in tables, details, or divs */
@@ -4335,21 +4348,20 @@ body.caron-layout .project-section {
 }
 body.caron-layout .project-section + .headhr { display: none; }
 
-/* Body copy: justified paragraphs hyphenate instead of opening rivers;
-   narrow columns and lists stay ragged-right */
+/* Body copy: justified paragraphs hyphenate instead of opening rivers */
 body.caron-layout .bd-text,
 body.caron-layout .pub-content,
-body.caron-layout .editorial-summary {
-  hyphens: auto;
-  -webkit-hyphens: auto;
-}
+body.caron-layout .editorial-summary,
 body.caron-layout .misc-content,
-body.caron-layout .misc-content ul,
+body.caron-layout .misc-content p,
 body.caron-layout .misc-content li,
 body.caron-layout .sw-subtitle,
 body.caron-layout .blog-card p,
-body.caron-layout .activity-panel p {
-  text-align: left;
+body.caron-layout .activity-panel p,
+body.caron-layout .review-panel li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* Teaching: badge + entry rows share one left edge, bullets indent once */

@@ -318,8 +318,8 @@
 .method-card p {
   font-size: 0.9rem;
   color: var(--text-secondary);
-  text-align: left;
-  hyphens: none;
+  text-align: justify;
+  hyphens: auto;
   margin: 0;
 }
 
@@ -339,8 +339,8 @@
 .edf-idea p {
   font-size: 0.95rem;
   color: var(--text-secondary);
-  text-align: left;
-  hyphens: none;
+  text-align: justify;
+  hyphens: auto;
   line-height: 1.55;
   margin: 0;
 }

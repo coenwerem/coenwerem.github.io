@@ -1,10 +1,7 @@
 /* ParcelStow uses the site's shared project-page typography and themes. */
 .parcelstow-page .gdf-btn { min-height: 0; min-width: 0; }
-.parcelstow-page .gdf-prose p { text-align: left; }
 .parcelstow-page .gdf-authors { overflow-wrap: break-word; }
-.parcelstow-page .ps-intro { padding-top: 1rem; }
-.parcelstow-page #g1-l6-parcelstow { margin-top: 2rem; }
-.parcelstow-page .ps-demo { margin: 1.75rem 0 0; }
+.parcelstow-page .ps-demo { margin: 1.25rem 0 0; }
 .parcelstow-page .ps-demo video { max-width: 100%; height: auto; background: #171a1d; }
 .parcelstow-page .ps-demo figcaption { margin-top: .85rem; line-height: 1.5; color: var(--text-secondary); }
 .parcelstow-page .ps-results-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0; }

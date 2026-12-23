@@ -1,6 +1,6 @@
 .wrench-project { color: var(--text-color); }
 .wrench-project .project-status { color: var(--text-secondary); font-weight: 700; }
-.wrench-project h3 { font-size: 1.2rem; margin: 0 0 .75rem; text-align: center; }
+.wrench-project h3 { font-size: 1.04rem; font-weight: 600; margin: 0 0 .6rem; text-align: left; }
 .wrench-project .project-prose, .wrench-project figcaption { text-align: justify; text-align-last: start; line-height: 1.65; overflow-wrap: break-word; }
 .wrench-project .project-prose { margin-bottom: 1.25rem; }
 .wrench-project figure { min-width: 0; margin: 0; }
@@ -9,7 +9,7 @@
 .wrench-project .task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: .75rem 1.25rem; }
 .wrench-project .task-grid figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-bottom: 1rem; }
 .wrench-project .task-grid h3 { margin: 0; align-self: end; }
-.wrench-project .task-grid figcaption { margin: 0; text-align: left; line-height: 1.5; }
+.wrench-project .task-grid figcaption { margin: 0; text-align: justify; hyphens: auto; line-height: 1.5; }
 .wrench-project .task-media { position: relative; align-self: start; }
 .wrench-project .task-expand { pointer-events: auto; bottom: 6px; right: 6px; }
 .wrench-project .task-expand:hover { opacity: 1; color: #fff; }

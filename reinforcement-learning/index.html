@@ -6,21 +6,28 @@
 <meta name="description" content="Demonstration-guided dexterous manipulation, residual reinforcement learning for bimanual assembly, and PPO reward evaluation.">
 <link rel="canonical" href="https://clintonenwerem.com/reinforcement-learning/">
 <link rel="icon" href="../images/favicon.ico">
+<style>
+  html { background-color: #ffffff; }
+  html.dark-mode { background-color: #1c2128; }
+  @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #1c2128; } }
+  body { visibility: hidden; }
+  .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
+</style>
 <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../stylesheet.css?v=20261223-v5">
-<link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-sticky">
-<link rel="stylesheet" href="static/rl.css?v=20261223-sticky">
+<link rel="stylesheet" href="../stylesheet.css?v=20261223-v7">
+<link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-v6">
+<link rel="stylesheet" href="static/rl.css?v=20261223-v6">
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
-  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-sticky">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-v6">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
-<body class="project-sections-page caron-layout">
+<body class="project-sections-page caron-layout project-page">
 <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
     <div class="caron-nav-logo">
@@ -75,8 +82,10 @@
 <nav class="gdf-btns rl-navigation" aria-label="Page sections"><a class="gdf-btn" href="#adroit-dapg">Adroit Learning</a><a class="gdf-btn" href="#a7-rlpd">A7-L6 Residual RL</a><a class="gdf-btn" href="#bimanual-learned-policies">Bimanual Policies</a><a class="gdf-btn" href="#g1-ppo">G1 Reward Design</a></nav>
 </header>
 <section id="adroit-dapg" class="gdf-section rl-study rl-featured"><div class="gdf-wrap">
-<p class="rl-eyebrow">DAPG Reproduction · MuJoCo / Adroit</p>
-<h2 class="gdf-h2" id="dexterous-relocation">Demonstration-Augmented Learning for Dexterous Relocation</h2>
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title" id="dexterous-relocation" data-toc-label="Adroit DAPG Relocation">Demonstration-Augmented Learning for Dexterous Relocation</h2>
+  <span class="editorial-head-links">DAPG Reproduction &middot; MuJoCo / Adroit</span>
+</div>
 <p>The Adroit relocation task requires the robot to grasp an object and move it to the green target. I reproduced dexterous relocation results using Rajeswaran et al.’s Demonstration-Augmented Policy Gradient (DAPG) <a class="rl-citation" href="#ref-dapg" aria-label="Reference 1: DAPG">[1]</a> implementation in MuJoCo / Adroit. Behavior cloning from 25 demonstrations initialized the policy; DAPG training then refined it. I evaluated the initial and trained policies over 100 episodes with held-out initial conditions.</p>
 <p>The trained DAPG policy achieved sustained object relocation under both deterministic and stochastic action selection, whereas behavior cloning did not succeed in either mode. The paired recordings show the comparison with deterministic action selection.</p>
 <figure class="rl-comparison"><video data-playback-rate="1.5" controls autoplay muted loop playsinline preload="metadata" poster="static/adroit-dapg-poster.jpg?v=charcoal-20261028" controlslist="nodownload"><source src="static/adroit-dapg-comparison.mp4?v=charcoal-20261028" type="video/mp4"></video><figcaption><strong>Behavior-Cloning Initialization and Trained DAPG.</strong> The behavior-cloning initialization and trained DAPG policy attempt the same relocation task with deterministic actions.</figcaption></figure>
@@ -89,9 +98,11 @@
 <details class="rl-technical"><summary>Training Configuration</summary><div class="table-container"><table><tbody><tr><th scope="row">Demonstrations</th><td>25 demonstrations from Rajeswaran et al.; 9,942 samples</td></tr><tr><th scope="row">Training</th><td>5 BC epochs, then 100 DAPG iterations; 4 million control steps</td></tr><tr><th scope="row">Algorithm</th><td>Authors’ BC/DAPG implementation and example configuration</td></tr><tr><th scope="row">Runtime</th><td>Gymnasium Robotics 1.2.0; MuJoCo 2.3.7</td></tr><tr><th scope="row">Final Evaluation</th><td>Reset seeds 40000–40099; 200 steps per episode; sustained object relocation</td></tr></tbody></table></div></details>
 <p class="rl-resources"><a href="#ref-dapg">Paper [1]</a> · <a href="https://github.com/aravindr93/hand_dapg">Authors’ Implementation</a></p>
 </div></section>
-<section id="a7-rlpd" class="gdf-section gdf-section--alt rl-study"><div class="gdf-wrap">
-<p class="rl-eyebrow">Residual Reinforcement Learning · Bimanual Assembly</p>
-<h2 class="gdf-h2" id="bimanual-assembly">Residual Learning Allocation for Multi-Phase Tasks</h2>
+<section id="a7-rlpd" class="gdf-section rl-study"><div class="gdf-wrap">
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title" id="bimanual-assembly" data-toc-label="Residual RL Allocation">Residual Learning Allocation for Multi-Phase Tasks</h2>
+  <span class="editorial-head-links">Residual Reinforcement Learning &middot; Bimanual Assembly</span>
+</div>
 <p>With a limited interaction budget, residual learning must select the phases and action components to correct. We define completion gain as the change in full-task completion probability when a state-feedback controller substitutes selected base-policy action components during a phase. Paired gain estimates determine correction support and allocate phase-start training episodes in proportion to positive estimated gains. This allocates practice by estimated completion gain instead of detected-failure frequency; collection, gain estimation, training, and validation share an interaction budget.</p>
 <p>In the paper’s learned-residual bimanual assembly experiment in Isaac Lab / GPU PhysX, controller substitution yielded a positive estimated completion gain only during release. We therefore trained a residual to correct all 26 joint-position targets during release, with the frozen diffusion base controlling the other phases.</p>
 <p>In matched continuations from held-out release-start states, the learned correction increased completion of the task remainder by <strong>16.9 percentage points</strong> (95% weighted state-bootstrap interval [7.3, 26.5]). The completion monitor checked that the part was seated, the hands had released and withdrawn, and the terminal dwell was complete.</p>
@@ -103,7 +114,7 @@
 <p>The release-start study pooled 17 evaluations of 16 pairs each, using 130 distinct release-start states recorded from 448 base episodes across 14 held-out seeds. Each pair restored the same state and used shared noise; repeated starts used different noise draws. The reported interval resampled release-start states while retaining the pairs that shared each state. Completion differences were positive in 15 evaluations, zero in one, and negative in one.</p>
 <p>The ordinary-reset comparison comprised 18 evaluations of 16 episodes per condition with a 5 mm reset-offset range. These episodes were compared as independent samples, using a bootstrap of the difference in completion rates.</p>
 </details>
-<h3>Earlier Reinforcement Learning with Prior Data (RLPD) Controller Integration</h3>
+<h3 id="earlier-rlpd" data-toc-label="Earlier RLPD Integration">Earlier Reinforcement Learning with Prior Data (RLPD) Controller Integration</h3>
 <figure class="rl-comparison"><video data-playback-rate="1.5" controls muted loop playsinline preload="metadata" poster="static/a7-rlpd-poster.jpg?v=edited-20261028" controlslist="nodownload"><source src="static/a7-rlpd-assembly.mp4?v=edited-20261028" type="video/mp4"></video><figcaption><strong>Earlier RLPD Integration in Drake.</strong> Recorded-state playback of the updated residual policy demonstrates bimanual assembly execution and retained competence, with learned joint-reference corrections combined with feedback control. Playback: 1.5×.</figcaption></figure>
 <details class="rl-technical"><summary>Earlier Controller-Integration Results</summary>
 <p>I adapted Reinforcement Learning with Prior Data (RLPD) <a class="rl-citation" href="#ref-rlpd" aria-label="Reference 2: RLPD">[2]</a> to learn bimanual assembly corrections from feedback-controller demonstrations and online experience. The residual policy supplies bounded corrections to arm joint references, and the feedback controller uses the corrected references during execution.</p>
@@ -123,8 +134,10 @@
 </details>
 </div></section>
 <section id="bimanual-learned-policies" class="gdf-section rl-study"><div class="gdf-wrap">
-<p class="rl-eyebrow">Imitation Policies · Isaac Sim / PhysX</p>
-<h2 class="gdf-h2">Learned Bimanual Manipulation Policies</h2>
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title" data-toc-label="Learned Bimanual Policies">Learned Bimanual Manipulation Policies</h2>
+  <span class="editorial-head-links">Imitation Policies &middot; Isaac Sim / PhysX</span>
+</div>
 <p>Learned imitation policies drive the A7-L6 bimanual robot manipulator through key–housing assembly and box loading in the measured Isaac Sim workcell. Each recording presents three synchronized camera views at real-time speed.</p>
 <div class="rl-results-grid">
 <figure id="isaac-diffusion-assembly"><h3>Key–Housing Assembly · Diffusion Policy</h3><div class="rl-reference-media"><video class="zoomable" controls muted loop playsinline preload="metadata" poster="../videos/bimanual-learning/diffusion-assembly.jpg?v=learned-labels-20261028" aria-label="Key–housing assembly using a learned diffusion policy in Isaac Sim" controlslist="nodownload"><source src="../videos/bimanual-learning/diffusion-assembly.mp4?v=learned-labels-20261028" type="video/mp4"></video></div><figcaption>In a simulated Isaac Sim trial, the A7–L6 completes alignment, insertion, release, and withdrawal under the learned diffusion policy at 37.43 s with no teacher or repair commands. 1× playback.</figcaption></figure>
@@ -132,9 +145,11 @@
 </div>
 <p class="rl-resources">Benchmark and imitation comparisons: <a href="../parcelstow/#a7-l6-diffusion-assembly">Diffusion Policy Assembly</a> · <a href="../parcelstow/#a7-l6-box-loading">Behavior Cloning for Box Loading</a></p>
 </div></section>
-<section id="g1-ppo" class="gdf-section gdf-section--alt rl-study"><div class="gdf-wrap">
-<p class="rl-eyebrow">Reward Design · Isaac Lab / PhysX</p>
-<h2 class="gdf-h2">Geometric Reward Evaluation for Pregrasp Positioning</h2><p>To evaluate geometric rewards for dexterous pregrasp positioning, I trained Proximal Policy Optimization (PPO) policies in 1,024 parallel Isaac Lab environments.</p><details class="rl-technical"><summary>Pregrasp Reward Comparison</summary>
+<section id="g1-ppo" class="gdf-section rl-study"><div class="gdf-wrap">
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title" data-toc-label="G1 Pregrasp Reward Design">Geometric Reward Evaluation for Pregrasp Positioning</h2>
+  <span class="editorial-head-links">Reward Design &middot; Isaac Lab / PhysX</span>
+</div><p>To evaluate geometric rewards for dexterous pregrasp positioning, I trained Proximal Policy Optimization (PPO) policies in 1,024 parallel Isaac Lab environments.</p><details class="rl-technical"><summary>Pregrasp Reward Comparison</summary>
 <p>For a fixed-base Unitree G1 equipped with a RealHand L6, I designed a Grasp Distance Field (GDF) reward based on proximity to candidate arm–hand configurations. I compared policies trained with this reward with policies trained with a palm-to-object distance reward.</p>
 <div class="rl-method" aria-label="PPO reward and control pipeline"><div><strong>Robot State</strong><span>Arm–hand configuration and object state</span></div><span class="rl-arrow" aria-hidden="true">→</span><div><strong>Geometric Reward</strong><span>Distance to candidate pregrasp configurations</span></div><span class="rl-arrow" aria-hidden="true">→</span><div><strong>PPO Training</strong><span>Policy updates from state, action, and reward samples</span></div></div>
 
@@ -149,7 +164,9 @@
 
 <div class="rl-links"><a href="../gdf/">Grasp Distance Fields</a></div>
 </details></div></section><section id="references" class="gdf-section rl-study"><div class="gdf-wrap">
-<h2 class="gdf-h2">References</h2>
+<div class="editorial-section-head caron-band">
+  <h2 class="caron-band-title">References</h2>
+</div>
 <ol class="rl-references">
 <li id="ref-dapg" tabindex="-1"><strong>Learning Complex Dexterous Manipulation with Deep Reinforcement Learning and Demonstrations.</strong><br>Aravind Rajeswaran, Vikash Kumar, Abhishek Gupta, Giulia Vezzani, John Schulman, Emanuel Todorov, and Sergey Levine.<br>Robotics: Science and Systems (RSS), 2018.<br><a href="https://arxiv.org/abs/1709.10087">arXiv:1709.10087</a> · <a href="https://github.com/aravindr93/hand_dapg">Authors’ Implementation</a></li>
 <li id="ref-rlpd" tabindex="-1"><strong>Efficient Online Reinforcement Learning with Offline Data.</strong><br>Philip J. Ball, Laura Smith, Ilya Kostrikov, and Sergey Levine.<br>International Conference on Machine Learning (ICML), 2023.<br><a href="https://arxiv.org/abs/2302.02948">arXiv:2302.02948</a> · <a href="https://github.com/ikostrikov/rlpd">Authors’ Implementation</a></li>

@@ -54,21 +54,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-v5">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css?v=20261223-v7">
 
   <!-- Project page layout -->
-  <link rel="stylesheet" href="./static/css/equidexflow.css?v=20261223-sticky">
+  <link rel="stylesheet" href="./static/css/equidexflow.css?v=20261223-v7">
 
   <!-- MathJax for inline math -->
   <script>
     window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] } };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-sticky">
-  <script defer src="../project-navigation.js?v=20261223-sticky"></script>
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-v7">
+  <script defer src="../project-navigation.js?v=20261223-v6"></script>
 </head>
 
-<body class="caron-layout">
+<body class="caron-layout project-page">
   <!-- Navbar placeholder -->
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
@@ -126,7 +126,7 @@
           <span class="equidexflow">EquiDexFlow</span>
         </h1>
         <h2 class="edf-subtitle">
-          Contact-Grounded SE(3)-Equivariant<br>Dexterous Grasp Generative Flows
+          Contact-Grounded SE(3)-Equivariant Dexterous Grasp Generative Flows
         </h2>
         <p class="edf-authors">Clinton Enwerem, John S. Baras, &amp; Calin Belta</p>
         <p class="edf-affil">Institute for Systems Research, University of Maryland, College Park, MD, U.S.A.</p>
@@ -144,8 +144,11 @@
       </header>
 
       <!-- Teaser: equivariance concept -->
-      <section class="edf-section">
+      <section class="edf-section" id="overview">
         <div class="edf-wrap">
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Overview</h2>
+          </div>
           <div class="teaser-equivariance">
             <div class="teaser-panel">
               <img src="./static/images/allegro_teaser_input.png" alt="Input object">
@@ -170,13 +173,33 @@
             </p>
           <p class="edf-teaser-cap edf-teaser-cap--claim"><span class="edf-hl">To our knowledge, <span class="equidexflow-plain">EquiDexFlow</span> is the first learned robotic dexterous grasp generator to jointly generate articulated hand configuration, fingertip contacts, contact normals, and friction-constrained contact forces within an end-to-end SE(3)-equivariant architecture.</span>
           </p>
+          <div class="key-results">
+            <div class="key-result">
+              <div class="kr-value">0%</div>
+              <div class="kr-label">Friction Violations<br>(architectural guarantee)</div>
+            </div>
+            <div class="key-result">
+              <div class="kr-value">&lt;0.04&deg;</div>
+              <div class="kr-label">Wrist Rotation Error<br>(SE(3) equivariance)</div>
+            </div>
+            <div class="key-result">
+              <div class="kr-value">0.46 Nm</div>
+              <div class="kr-label">Wrench Residual<br>(lowest among all variants)</div>
+            </div>
+            <div class="key-result">
+              <div class="kr-value">8,100</div>
+              <div class="kr-label">Training Grasps<br>(81 objects, Allegro Hand)</div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- Hardware highlights -->
-      <section class="edf-section">
+      <section class="edf-section" id="grasp-synthesis-and-hardware-execution">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2" id="grasp-synthesis-and-hardware-execution">Grasp Synthesis and Hardware Execution</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="Hardware Highlights">Grasp Synthesis and Hardware Execution</h2>
+          </div>
           <div class="edf-prose"><p>EquiDexFlow generates articulated grasps that transform consistently with the object’s pose. Generated Allegro grasps are retargeted through fingertip-contact inverse kinematics to the LEAP Hand and executed at object orientations of 0° and 120°. The paired recordings show grasp-and-lift execution across these orientations for primitive shapes and everyday objects. The full demonstration connects grasp prediction, contact-based retargeting, refinement, and hardware execution.</p></div>
           <p class="zoom-hint edf-center"><i class="fas fa-search-plus"></i>Click to enlarge</p>
           <div class="hw-pair-grid hw-pair-grid--featured">
@@ -211,34 +234,12 @@
         </div>
       </section>
 
-      <!-- Key results callout -->
-      <section class="edf-section">
-        <div class="edf-wrap">
-          <div class="key-results">
-            <div class="key-result">
-              <div class="kr-value">0%</div>
-              <div class="kr-label">Friction Violations<br>(architectural guarantee)</div>
-            </div>
-            <div class="key-result">
-              <div class="kr-value">&lt;0.04&deg;</div>
-              <div class="kr-label">Wrist Rotation Error<br>(SE(3) equivariance)</div>
-            </div>
-            <div class="key-result">
-              <div class="kr-value">0.46 Nm</div>
-              <div class="kr-label">Wrench Residual<br>(lowest among all variants)</div>
-            </div>
-            <div class="key-result">
-              <div class="kr-value">8,100</div>
-              <div class="kr-label">Training Grasps<br>(81 objects, Allegro Hand)</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Abstract -->
-      <section class="edf-section">
+      <section class="edf-section" id="abstract">
         <div class="edf-wrap">
-          <h2 class="edf-h2">Abstract</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Abstract</h2>
+          </div>
           <div class="edf-prose">
             <p>
               Most learned dexterous grasp generators relegate contact forces to a downstream verification step, so a kinematically-plausible pose can still violate the conditions for a stable physical grasp. We address this with
@@ -254,9 +255,11 @@
       </section>
 
       <!-- Architecture -->
-      <section class="edf-section edf-section--alt">
+      <section class="edf-section" id="architecture">
         <div class="edf-wrap">
-          <h2 class="edf-h2">Architecture</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Architecture</h2>
+          </div>
           <div class="edf-prose">
             <p>
               <span class="equidexflow-plain">EquiDexFlow</span> takes an object point cloud and a kinematic model of a $D$-DoF, $M$-fingered robotic hand and produces, in a single forward pass: a wrist SE(3) pose, $D$ joint angles from a conditional normalizing flow, a set of $M$ contact points projected onto the object surface, contact normals, and per-contact forces projected into the friction cone, all jointly consistent with the learned distribution. The wrist pose specifies the hand’s position and orientation, and the joint angles specify its articulation. Contact positions and normals describe the predicted hand–object interface; the normals orient the contact friction cones. The released Allegro checkpoints use $D{=}16$ and $M{=}4$. The hand dimensions are configured per embodiment.
@@ -294,9 +297,11 @@
       </section>
 
       <!-- Key ideas -->
-      <section class="edf-section">
+      <section class="edf-section" id="key-ideas">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2">Key Ideas</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Key Ideas</h2>
+          </div>
           <div class="edf-ideas">
             <div class="edf-idea">
               <h4>Force-Aware Generation</h4>
@@ -322,9 +327,11 @@
       </section>
 
       <!-- Equivariance gallery -->
-      <section class="edf-section edf-section--alt">
+      <section class="edf-section" id="equivariance">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2">Architectural SE(3) Equivariance</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="SE(3) Equivariance">Architectural SE(3) Equivariance</h2>
+          </div>
           <div class="edf-prose" style="margin: 0 auto;">
             <p>
               <span class="equidexflow-plain">EquiDexFlow</span> grasps co-rotate with the object under arbitrary rotations. We verify this empirically over 200 rotations, with wrist residual &lt;0.04&deg; and joint deviation exactly zero. The VN-DGCNN backbone and equivariant flow provide this architectural guarantee <em>by construction</em>. Other learned grasp generators (FFHFlow, ContactGen, GraspDiffusion) achieve rotation robustness through data augmentation.</p>
@@ -437,9 +444,11 @@
       </section>
 
       <!-- Grasp gallery -->
-      <section class="edf-section">
+      <section class="edf-section" id="generated-grasps">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2">Generated Grasps</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Generated Grasps</h2>
+          </div>
           <div class="edf-prose" style="margin: 0 auto 1rem;">
             <p>
               Allegro Hand grasps produced by <span class="equidexflow-plain">EquiDexFlow</span> across
@@ -457,8 +466,11 @@
       </section>
 
       <!-- Wrist refinement (TTO) -->
-      <section class="edf-section edf-section--alt">
+      <section class="edf-section" id="wrist-refinement">
         <div class="edf-wrap--wide">
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Wrist Refinement</h2>
+          </div>
           <div class="edf-row">
             <div class="edf-col--fig">
               <div class="edf-media-frame">
@@ -471,7 +483,6 @@
               </p>
             </div>
             <div class="edf-col--txt">
-              <h2 class="edf-h2" style="text-align: left;">Wrist Refinement</h2>
               <div class="edf-prose">
                 <p>
                   Surface projection defines contact targets on the object. The flow-decoded wrist typically leaves the kinematic fingertips a few centimeters off the object surface. Test-time optimization jointly refines the full 6-DoF wrist pose and the 16-DoF joint vector to bring those fingertips to the predicted contacts, with trust-region regularization and mesh penetration penalties. The
@@ -485,9 +496,11 @@
       </section>
 
       <!-- Results -->
-      <section class="edf-section">
+      <section class="edf-section" id="results">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2" id="results">Results</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">Results</h2>
+          </div>
           <div class="edf-prose" style="margin: 0 auto;">
             <p>
               We compare contact and force prediction across 81 objects using the full model and three training ablations. All four variants have zero friction-cone violations in this evaluation.
@@ -602,9 +615,11 @@
       </section>
 
       <!-- Cross-embodiment transfer to the LEAP Hand -->
-      <section class="edf-section edf-section--alt">
+      <section class="edf-section" id="leap-transfer">
         <div class="edf-wrap--wide">
-          <h2 class="edf-h2">Cross-Embodiment Transfer to the LEAP Hand</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title" data-toc-label="Cross-Embodiment Transfer">Cross-Embodiment Transfer to the LEAP Hand</h2>
+          </div>
           <div class="edf-prose" style="margin: 0 auto 1rem;">
             <p>
               We retarget Allegro grasps to the LEAP Hand through contact-point inverse kinematics, validate them in simulation, and execute them on physical hardware.
@@ -628,7 +643,7 @@
           </p>
 
           <!-- Simulated shake-test robustness -->
-          <h4 class="edf-h4">Simulated Shake-Test Robustness</h4>
+          <h3 id="shake-robustness" class="edf-h3" data-toc-label="Shake-Test Robustness">Simulated Shake-Test Robustness</h3>
           <p class="edf-note" style="margin-bottom: 1rem;">
             We evaluate shake-test robustness using the GenDexGrasp/GAGrasp protocol in Drake with gravity disabled. A &plusmn;<em>xyz</em> inertial load is applied to the object along all six axes, and a grasp passes if the object drifts under 2&nbsp;cm in every direction. Both objects pass at the canonical pose and its 120&deg; co-rotation, and the held object stays nearly stationary throughout.
           </p>
@@ -668,7 +683,7 @@
           </div>
 
           <!-- Hardware execution -->
-          <h4 id="full-gallery" class="edf-h4">Hardware Execution</h4>
+          <h3 id="full-gallery" class="edf-h3">Hardware Execution</h3>
           <div class="edf-row">
             <div class="edf-col--fig">
               <div class="edf-media-frame">
@@ -745,8 +760,8 @@
           </p>
 
           <!-- Reachability table -->
-          <div style="max-width: 480px; margin: 1.5rem auto 0;">
-            <h4 class="edf-h4" style="margin-top: 0;">Retargeting Reachability (IK)</h4>
+          <div style="margin-top: 1.5rem;">
+            <h3 id="retargeting-reachability" class="edf-h3" style="margin-top: 0;" data-toc-label="Retargeting Reachability">Retargeting Reachability (IK)</h3>
             <div class="edf-table-wrap">
               <table class="edf-table">
                 <thead>
@@ -773,7 +788,9 @@
       <!-- BibTeX -->
       <section class="edf-section" id="BibTeX">
         <div class="edf-wrap">
-          <h2 class="edf-h2">BibTeX</h2>
+          <div class="editorial-section-head caron-band">
+            <h2 class="caron-band-title">BibTeX</h2>
+          </div>
           <pre><code>@misc{enwerem_equidexflow_2026,
   author = {Enwerem, Clinton and Baras, John S. and Belta, Calin},
   title  = {{EquiDexFlow}: Contact-Grounded {SE}(3)-Equivariant Dexterous Grasp Generative Flows},

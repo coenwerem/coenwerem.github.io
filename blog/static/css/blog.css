@@ -89,7 +89,7 @@
 .blog-page .blog-body p, .blog-page .blog-body li { text-align: justify; hyphens: auto; line-height: 1.65; }
 .blog-page .blog-body p { margin-bottom: 1rem; }
 .blog-page .blog-body ol, .blog-page .blog-body ul { padding-left: 1.4rem; margin-bottom: 1rem; }
-.blog-page .blog-body li { margin-bottom: 0.45rem; text-align: left; }
+.blog-page .blog-body li { margin-bottom: 0.45rem; }
 .blog-page .blog-body a { color: var(--theme-primary); }
 .blog-page .blog-body figure { margin: 1.75rem 0; }
 .blog-page .blog-body figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg-card-img); }
