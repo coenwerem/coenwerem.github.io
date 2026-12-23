@@ -50,3 +50,23 @@ h2:hover > .project-heading-anchor, h3:hover > .project-heading-anchor,
   .project-navigation a { min-height: 44px; display: flex; align-items: center; }
   .project-heading-anchor { opacity: 0.65; display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; margin-left: 0; }
 }
+
+/* Caron-style flat sections: alternating tinted bands stopped short of the
+   right-hand "On this page" rail, which read as a ragged edge. */
+.project-navigation-layout .project-navigation-content .gdf-section--alt,
+.project-navigation-layout .project-navigation-content .hybrid-project .gdf-section--alt,
+.project-navigation-layout .project-navigation-content .edf-section--alt {
+  background: transparent;
+}
+
+/* Section rules span the reading column, not the full article column */
+.project-navigation-layout .project-sections-page .gdf-section { border-top: 0; position: relative; }
+.project-navigation-layout .project-sections-page .gdf-section + .gdf-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(var(--site-content-width, 860px), calc(100% - 2 * var(--site-gutter, 24px)));
+  transform: translateX(-50%);
+  border-top: 1px solid var(--border-color);
+}
