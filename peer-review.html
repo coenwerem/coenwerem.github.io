@@ -8,6 +8,7 @@
     <style>
       html { background-color: #f8f8f8; }
       html.dark-mode { background-color: #22272e; }
+    @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #22272e; } }
       body { visibility: hidden; }
       .dark-mode, .light-mode {
         visibility: visible;
@@ -15,7 +16,7 @@
       }
     </style>
     <script>
-      (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark-mode':'light-mode');document.documentElement.classList.add(t);})();
+      (function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();
     </script>
     <!-- Bootstrap CSS -->
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
@@ -27,7 +28,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     
     <!-- Your custom CSS -->
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20260913-controls">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261223-theme">
 </head>
 
 <body>
@@ -94,7 +95,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     
     <!-- Your custom JavaScript -->
-    <script src="scripts.js?v=video-controls-20261103"></script>
+    <script src="scripts.js?v=20261223-theme"></script>
 
 </body>
 </html> 

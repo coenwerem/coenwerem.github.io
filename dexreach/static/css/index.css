@@ -67,6 +67,34 @@ html.dark-mode {
   --grid: #39414a;
   --shadow: 0 1px 4px rgba(0, 0, 0, 0.5), 0 14px 34px -16px rgba(0, 0, 0, 0.7);
 }
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) {
+    color-scheme: dark;
+    --bg: #22272e;
+    --bg-2: #2d333b;
+    --surface: #2d333b;
+    --ink: #f4f4f5;
+    --ink-2: #d4d4d8;
+    --ink-3: #a1a1aa;
+    --line: #444c56;
+    --line-2: #373e47;
+    --accent: hsl(210, 70%, 65%);
+    --accent-ink: hsl(210, 70%, 68%);
+    --accent-soft: #2b3c50;
+    --accent-line: #446386;
+    --warn-ink: #ff9d73;
+    --warn-soft: #43271b;
+    --stage: #171b1e;
+    --series-ours: #67a6e4;
+    --series-a: #d0d0d4;
+    --series-b: #737a84;
+    --series-c: #4b535d;
+    --band-safe: #283748;
+    --band-unsafe: #3f2a22;
+    --grid: #39414a;
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.5), 0 14px 34px -16px rgba(0, 0, 0, 0.7);
+  }
+}
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }

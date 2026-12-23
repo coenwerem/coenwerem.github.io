@@ -7,6 +7,33 @@
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
 
   /* ---------- Theme ---------- */
+  var THEME_OVERRIDE_KEY = "theme-override";
+  var themeMql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function getSystemTheme() {
+    return themeMql && themeMql.matches ? "dark-mode" : "light-mode";
+  }
+  function getStoredThemeOverride() {
+    try {
+      localStorage.removeItem("theme");
+      var v = localStorage.getItem(THEME_OVERRIDE_KEY);
+      return v === "dark-mode" || v === "light-mode" ? v : null;
+    } catch (e) { return null; }
+  }
+  function resolveTheme() {
+    var sys = getSystemTheme();
+    var stored = getStoredThemeOverride();
+    if (stored === sys) {
+      try { localStorage.removeItem(THEME_OVERRIDE_KEY); } catch (e) {}
+      return sys;
+    }
+    return stored || sys;
+  }
+  function applyDexTheme(theme) {
+    var dark = theme === "dark-mode";
+    root.classList.toggle("dark-mode", dark);
+    root.classList.toggle("light-mode", !dark);
+    syncThemeBtn();
+  }
   var themeBtn = $("#themeToggle");
   function syncThemeBtn() {
     if (!themeBtn) return;
@@ -14,16 +41,35 @@
     themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
     themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   }
+  applyDexTheme(resolveTheme());
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      var dark = !root.classList.contains("dark-mode");
-      root.classList.toggle("dark-mode", dark);
-      root.classList.toggle("light-mode", !dark);
-      try { localStorage.setItem("theme", dark ? "dark-mode" : "light-mode"); } catch (e) {}
-      syncThemeBtn();
+      var next = root.classList.contains("dark-mode") ? "light-mode" : "dark-mode";
+      applyDexTheme(next);
+      try {
+        if (next === getSystemTheme()) localStorage.removeItem(THEME_OVERRIDE_KEY);
+        else localStorage.setItem(THEME_OVERRIDE_KEY, next);
+      } catch (e) {}
     });
-    syncThemeBtn();
   }
+  if (themeMql) {
+    var onSystemThemeChange = function (e) {
+      try { localStorage.removeItem(THEME_OVERRIDE_KEY); } catch (err) {}
+      applyDexTheme(e.matches ? "dark-mode" : "light-mode");
+    };
+    if (themeMql.addEventListener) themeMql.addEventListener("change", onSystemThemeChange);
+    else if (themeMql.addListener) themeMql.addListener(onSystemThemeChange);
+  }
+  window.addEventListener("pageshow", function () {
+    var target = resolveTheme();
+    if (!root.classList.contains(target)) applyDexTheme(target);
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === THEME_OVERRIDE_KEY || e.key === null) {
+      var target = resolveTheme();
+      if (!root.classList.contains(target)) applyDexTheme(target);
+    }
+  });
 
   /* ---------- Top bar, page navigation, and section tracking ---------- */
   var bar = $(".bar"), hero = $(".hero"), rail = $("#rail"), tocBtn = $("#tocToggle"), tocBackdrop = $("#tocBackdrop");

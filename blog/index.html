@@ -16,11 +16,12 @@
   <style>
     html { background-color: #f8f8f8; }
     html.dark-mode { background-color: #22272e; }
+    @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #22272e; } }
   </style>
-  <script>(function(){var t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark-mode":"light-mode");document.documentElement.classList.add(t);})();</script>
+  <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261222-polish">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-theme">
   <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20260913b">
   <link rel="stylesheet" href="./static/css/blog.css?v=20261222-cards">
 </head>
@@ -57,6 +58,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../";</script>
-  <script src="../scripts.js?v=20261221-senior"></script>
+  <script src="../scripts.js?v=20261223-theme"></script>
 </body>
 </html>

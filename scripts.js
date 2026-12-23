@@ -61,13 +61,42 @@ function syncThemeMedia() {
   document.querySelectorAll('video[data-light-src][data-dark-src]').forEach(swapThemedVideo);
 }
 
+var THEME_OVERRIDE_KEY = 'theme-override';
+var themeMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function getSystemTheme() {
+  return themeMql && themeMql.matches ? 'dark-mode' : 'light-mode';
+}
+
+function getStoredThemeOverride() {
+  try {
+    localStorage.removeItem('theme');
+    var v = localStorage.getItem(THEME_OVERRIDE_KEY);
+    return v === 'dark-mode' || v === 'light-mode' ? v : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function resolveTheme() {
+  var sys = getSystemTheme();
+  var stored = getStoredThemeOverride();
+  if (stored === sys) {
+    try { localStorage.removeItem(THEME_OVERRIDE_KEY); } catch (e) {}
+    return sys;
+  }
+  return stored || sys;
+}
+
 // Function to apply the correct theme based on the user's preference or system setting
 function applyTheme(theme) {
-  var t = theme || 'light-mode';
+  var t = theme === 'dark-mode' ? 'dark-mode' : 'light-mode';
   document.documentElement.classList.remove('dark-mode', 'light-mode');
-  document.body.classList.remove('dark-mode', 'light-mode');
   document.documentElement.classList.add(t);
-  document.body.classList.add(t);
+  if (document.body) {
+    document.body.classList.remove('dark-mode', 'light-mode');
+    document.body.classList.add(t);
+  }
   updateThemeToggle();
   syncThemeMedia();
   window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: t } }));
@@ -86,10 +115,15 @@ function updateThemeToggle() {
 
 // Function to toggle between light and dark modes
 function toggleDarkMode() {
-  var isDark = document.body.classList.contains('dark-mode');
-  var next = isDark ? 'light-mode' : 'dark-mode';
+  var next = isDarkMode() ? 'light-mode' : 'dark-mode';
   applyTheme(next);
-  localStorage.setItem('theme', next);
+  try {
+    if (next === getSystemTheme()) {
+      localStorage.removeItem(THEME_OVERRIDE_KEY);
+    } else {
+      localStorage.setItem(THEME_OVERRIDE_KEY, next);
+    }
+  } catch (e) {}
 }
 
 // Initialize theme based on user's saved preference or system setting
@@ -121,18 +155,36 @@ function toggleDarkMode() {
 //   document.body.style.visibility = 'visible';
 // });
 (function() {
-  var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark-mode' : 'light-mode');
-  document.documentElement.classList.add(t);
-  document.body.classList.add(t);
-  document.body.style.visibility = 'visible';
+  applyTheme(resolveTheme());
+  if (document.body) document.body.style.visibility = 'visible';
 })();
 
-// Handle system theme change
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  const newTheme = e.matches ? 'dark-mode' : 'light-mode';
-  const savedTheme = localStorage.getItem('theme'); // Only override if no saved preference
-  if (!savedTheme) {
-    applyTheme(newTheme);
+// Handle system theme change live (also clears any stale manual override)
+if (themeMql) {
+  var handleSystemThemeChange = function(e) {
+    try { localStorage.removeItem(THEME_OVERRIDE_KEY); } catch (err) {}
+    applyTheme(e.matches ? 'dark-mode' : 'light-mode');
+  };
+  if (themeMql.addEventListener) {
+    themeMql.addEventListener('change', handleSystemThemeChange);
+  } else if (themeMql.addListener) {
+    themeMql.addListener(handleSystemThemeChange);
+  }
+}
+
+window.addEventListener('pageshow', function() {
+  var target = resolveTheme();
+  if (!document.documentElement.classList.contains(target) || (document.body && !document.body.classList.contains(target))) {
+    applyTheme(target);
+  }
+});
+
+window.addEventListener('storage', function(e) {
+  if (e.key === THEME_OVERRIDE_KEY || e.key === null) {
+    var target = resolveTheme();
+    if (!document.documentElement.classList.contains(target)) {
+      applyTheme(target);
+    }
   }
 });
 
@@ -171,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261221-senior')
+  fetch(pathToRoot + 'navbar.html?v=20261223-theme')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
@@ -183,6 +235,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const href = link.getAttribute('href');
         if (href && !href.startsWith('http') && !href.startsWith('#')) {
           link.href = pathToRoot + href;
+        }
+      });
+      tempDiv.querySelectorAll('img').forEach(img => {
+        const src = img.getAttribute('src');
+        if (src && !src.startsWith('http') && !src.startsWith('data:') && !src.startsWith('/') && !src.startsWith('#')) {
+          img.setAttribute('src', pathToRoot + src);
         }
       });
 

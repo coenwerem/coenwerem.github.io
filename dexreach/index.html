@@ -20,11 +20,12 @@
   <meta name="twitter:image" content="https://clintonenwerem.com/dexreach/static/media/dexreach-matched-panel-v2.jpg">
   <meta name="twitter:image:alt" content="DexReach matched transfers across Franka-Ability, Franka-LEAP, xArm7-LEAP, and A7-L6 rendered in NVIDIA Isaac Lab.">
   <link rel="icon" type="image/png" href="../images/favicon/favicon-32x32.png">
-  <style>html{background:#f8f8f8}html.dark-mode{background:#22272e}</style>
-  <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}t=t||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark-mode":"light-mode");document.documentElement.classList.add(t);})();</script>
+  <style>html{background:#f8f8f8}html.dark-mode{background:#22272e}
+    @media (prefers-color-scheme: dark) { html:not(.light-mode) { background-color: #22272e; } }</style>
+  <script>(function(){var s=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-mode':'light-mode',t=null;try{localStorage.removeItem('theme');t=localStorage.getItem('theme-override');if(t===s){localStorage.removeItem('theme-override');t=null;}}catch(e){}t=(t==='dark-mode'||t==='light-mode')?t:s;document.documentElement.classList.remove('dark-mode','light-mode');document.documentElement.classList.add(t);})();</script>
   <link rel="preload" href="../fonts/computer-modern/cmunss.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../fonts/computer-modern/cmunsx.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./static/css/index.css?v=20261213b">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-theme">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] },
@@ -33,7 +34,7 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <script defer src="./static/js/data.js?v=20261212e"></script>
-  <script defer src="./static/js/index.js?v=20261213b"></script>
+  <script defer src="./static/js/index.js?v=20261223-theme"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
