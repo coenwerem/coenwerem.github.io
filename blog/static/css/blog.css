@@ -1,7 +1,7 @@
 /* Blog pages on the main site theme. Colors and fonts come from ../../stylesheet.css variables. */
 
 .blog-page {
-  --blog-mono: var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace);
+  --blog-mono: var(--font-mono, "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
   --blog-inline-bg: #f0f4f8;
   --blog-inline-border: #d5e0ec;
   --blog-inline-fg: #182738;
@@ -190,7 +190,7 @@
   font-family: var(--blog-mono);
   hyphens: none;
   overflow-wrap: anywhere;
-  font-size: 0.93em;
+  font-size: 1em;
   background: var(--blog-inline-bg);
   border: 1px solid var(--blog-inline-border);
   border-radius: 4px;

@@ -35,8 +35,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stylesheet.css?v=20261223-sticky">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css?v=20261223-v3">
 </head>
 
 <body class="caron-layout">
@@ -130,7 +130,7 @@
             <video class="zoomable" src="dexreach/static/media/dexreach-reel.mp4?v=20261223-v2" poster="dexreach/static/media/dexreach-reel.jpg?v=20261223-v2" autoplay loop muted playsinline preload="metadata" aria-label="DexReach reel: Unitree G1 humanoid grasping and bimanual MPM pouring, UR10e-Shadow constrained motion tasks, concurrent and cooperative Dual Franka-Ability bimanual manipulation, Dual A7-L6 contact-rich key insertion, Kinova-Allegro cube reorientation, and physical Dual RealHand A7-L6 execution" controlslist="nodownload"></video>
           </div>
           <div class="editorial-body">
-            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>GPU Systems</p>
+            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>GPU-Accelerated Robotics</p>
             <h3 class="editorial-title"><a href="dexreach/">DexReach: Whole-Body Grasp, Motion Generation, and Online Safety Filtering</a></h3>
             <p class="editorial-summary">Whole-body manipulation requires grasps that remain wrench-feasible at the reached arm-hand posture and motion commands that respect contact and tilt limits online. DexReach couples GPU-accelerated grasp certification, collision-free motion generation, and 50 Hz control-barrier safety filtering across 12 embodiments; across physical dual-arm hardware trials and simulated humanoid locomanipulation, we record obstacle-evading upright transport onboard and a reduction in pouring liquid spill from 69.2–96.0% to 0.08–0.62%.</p>
             <p class="editorial-links"><a href="dexreach/">Project Page</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="https://arxiv.org/abs/2612.17331" target="_blank" rel="noopener">Paper</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="blog/orin-nx-curobo-dexreach/">Embedded Note</a></p>
@@ -142,7 +142,7 @@
             <video class="zoomable" src="videos/orin_nx_trt_closed_loop_card.mp4?v=20261223-sticky" poster="videos/orin_nx_trt_closed_loop_card_poster.jpg?v=20261223-sticky" data-lightbox-src="videos/orin_nx_trt_closed_loop.mp4?v=20261223-sticky" data-lightbox-poster="videos/orin_nx_trt_closed_loop_poster.jpg?v=20261223-sticky" data-lightbox-playback-rate="1.75" autoplay loop muted playsinline preload="metadata" aria-label="Closed-loop bimanual carton insertion in 500 Hz Isaac Lab PhysX controlled over ZeroMQ by an embedded FP16 TensorRT engine" controlslist="nodownload"></video>
           </div>
           <div class="editorial-body">
-            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Engineering Note</p>
+            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Edge &amp; Embedded AI</p>
             <h3 class="editorial-title"><a href="blog/orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h3>
             <p class="editorial-summary">Visuomotor policies validated in eager PyTorch on discrete desktop GPUs can diverge under FP16 compilation or miss control deadlines when camera traffic contends for shared memory on embedded SoCs. This evaluation covers cross-version TensorRT compilation and shared-memory latency profiling for a 26-DoF bimanual ACT policy across an RTX 5070 Ti and an 8 GB Jetson Orin NX; under concurrent dual-camera load on the embedded module, we record 4/4 completed closed-loop 500 Hz Isaac Lab insertions at 13.2 W.</p>
             <p class="editorial-links"><a href="blog/orin-nx-tensorrt-act-deployment/">Engineering Note</a></p>
@@ -151,11 +151,11 @@
 
         <article class="editorial-entry" id="firmgrasp-home-demo">
           <div class="editorial-media">
-            <video class="zoomable" src="videos/equidexflow_home_demo.mp4?v=dark-centered-raised-footer-20260918" poster="videos/equidexflow_home_demo_poster.jpg?v=dark-centered-raised-footer-20260918" autoplay loop muted playsinline preload="none" aria-label="EquiDexFlow SE(3)-equivariant grasp synthesis and LEAP Hand hardware executions" controlslist="nodownload"></video>
+            <video class="zoomable" src="videos/robust_grasping_home_demo.mp4?v=20261223-v3" poster="videos/robust_grasping_home_demo_poster.jpg?v=20261223-v3" autoplay loop muted playsinline preload="metadata" aria-label="Multi-project preview: EquiDexFlow physical LEAP Hand grasps, GDF reactive multi-embodiment grasp execution, FIRMGrasp physical RealHand A7-L6 low-friction cup grasp-and-lift, and ParcelStow imitation-policy benchmarking" controlslist="nodownload"></video>
           </div>
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026">2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Research</p>
-            <h3 class="editorial-title"><a href="research.html">Certified Dexterous Grasping and Policy Evaluation Under Uncertainty</a></h3>
+            <h3 class="editorial-title"><a href="research.html">Robust Dexterous Grasping and Policy Evaluation Under Uncertainty</a></h3>
             <p class="editorial-summary">Synthesis, feedback execution, and benchmarking methods for multifingered grasping under uncertain pose, friction, and task timing. Work spans configuration-space Grasp Distance Fields for planner-free CBF-CLF execution, SE(3)-equivariant flow matching with contact constraints (EquiDexFlow), CVaR wrench-margin grasp ranking under uncertain friction (FIRMGrasp), and imitation-policy evaluation across execution speeds (ParcelStow).</p>
             <p class="editorial-links"><a href="gdf/">GDF</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="equidexflow/">EquiDexFlow</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="https://arxiv.org/abs/2607.25049" target="_blank" rel="noopener">FIRMGrasp</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="parcelstow/">ParcelStow</a></p>
           </div>
@@ -175,7 +175,7 @@
 
         <article class="editorial-entry">
           <div class="editorial-media">
-            <video class="zoomable" src="videos/xarm7_demo.mp4" poster="videos/xarm7_poster.png" autoplay loop muted playsinline preload="none" aria-label="RRT* collision-free motion planning on a 7-DOF xArm7 manipulator" controlslist="nodownload"></video>
+            <video class="zoomable" src="videos/ros2_stack_home_demo.mp4?v=20261223-v3" poster="videos/ros2_stack_home_demo_poster.jpg?v=20261223-v3" autoplay loop muted playsinline preload="metadata" aria-label="Multi-project ROS 2 preview: realhand_l6_ros2 physical tactile contact detection with live RViz markers, and kinematic_planner_ros2 RRT* collision-free motion planning on a 7-DOF xArm7 manipulator in MuJoCo" controlslist="nodownload"></video>
           </div>
           <div class="editorial-body">
             <p class="editorial-meta"><time datetime="2026">2026</time><span class="link-sep" aria-hidden="true">&bull;</span>ROS 2 Systems</p>
@@ -190,7 +190,7 @@
             <a href="blog/orin-nx-curobo-dexreach/" aria-label="Read GPU Motion Planning and Online Safety Filtering on Embedded Compute"><img src="blog/orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, ZED 2i stereo camera, and Jetson Orin NX in the calibrated workcell" loading="lazy"></a>
           </div>
           <div class="editorial-body">
-            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Engineering Note</p>
+            <p class="editorial-meta"><time datetime="2026-12">Dec 2026</time><span class="link-sep" aria-hidden="true">&bull;</span>Edge &amp; Embedded AI</p>
             <h3 class="editorial-title"><a href="blog/orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h3>
             <p class="editorial-summary">Running GPU motion planners and contact-constrained safety filters onboard a robot requires target-matched CUDA kernels and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for DexReach on an 8 GB Jetson Orin NX; relative to a workstation reference, we record matched motion-planning solve rates (2,583/2,590 queries within 3.3 GB RAM), a 2.8&times; attached-payload filtering speedup on xArm7–LEAP, and closed-loop physical dual-arm cup relocation around moving obstacles.</p>
             <p class="editorial-links"><a href="blog/orin-nx-curobo-dexreach/">Engineering Note</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="dexreach/">DexReach</a></p>

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/index.css?v=20261223-v2">
   <script>
     window.MathJax = {
@@ -218,11 +218,11 @@
         </figure>
         <figure class="clip">
           <div class="stage stage--video" style="--vw:1920;--vh:1080">
-            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261223-v2" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261223-v2" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-free whole-body schedule simulated in NVIDIA Isaac Lab">
               <source src="./static/media/a7-bimanual-pour.mp4?v=20261223-v2" type="video/mp4">
             </video>
           </div>
-          <figcaption><b>Bimanual Pouring</b> <span class="sim">Isaac Lab (PhysX)</span> Dual A7–L6 cup presentation and pouring with a collision-certified whole-body schedule.</figcaption>
+          <figcaption><b>Bimanual Pouring</b> <span class="sim">Isaac Lab (PhysX)</span> Dual A7–L6 cup presentation and pouring with a collision-free whole-body schedule.</figcaption>
         </figure>
         <figure class="clip">
           <div class="stage stage--video" style="--vw:1920;--vh:1080">
@@ -341,7 +341,7 @@
                 <li><strong>177 Objects, Four Assemblies.</strong> DexReach completed 24% to 182% more transfers than decoupled floating-hand selection in NVIDIA Isaac Lab (10.9 to 14.6 percentage points higher completion) and exceeded static capacity ranking by 2.6 to 9.4 percentage points.</li>
                 <li><strong>Published Grasp Generators.</strong> Under identical downstream planning, DexReach outperformed BODex and FRoGGeR by 12.5 to 45.8 percentage points in transfer completion on every assembly–generator pair.</li>
                 <li><strong>Parallel-Jaw and Five-Finger Lifting.</strong> In NVIDIA Newton, we record 88/100 completed HOPE grasp-and-lift trials for DexReach, compared with 56/100 for GraspGen-X with cuRobo.</li>
-                <li><strong>Batched Certification.</strong> The GPU task-wrench LP ran 3.01× faster than C++ HiGHS at 3,584 LPs.</li>
+                <li><strong>Batched Grasp Certification.</strong> The GPU task-wrench LP ran 3.01× faster than C++ HiGHS at 3,584 LPs.</li>
               </ul>
             </div>
           </div>
@@ -418,7 +418,7 @@
           <div class="arch-in"><b>Contact Schedule and Live Sensing</b>Mode schedule $\sigma(t)$, RGB-D/stereo $\mathcal{O}_t$, tactile arrays $T_f$</div>
 
           <article class="arch-stage">
-            <header><span class="arch-tag">Stage 1</span><h3>GPU Posture-Coupled Certification</h3></header>
+            <header><span class="arch-tag">Stage 1</span><h3>GPU Posture-Coupled Grasp Certification</h3></header>
             <div class="arch-box"><b>Batched GPU SDF Contact Closure</b>Coupled transmissions $q_f = k_f q_s + c_f$, palm bracing, and 2×2 pad grids</div>
             <div class="arch-box"><b>Batched GPU Task-Wrench LP</b>Re-close at the arm IK posture; certify $\lambda_T(q_g,\mathcal{W}_T)\ge 1$ and $|D(q_g)\alpha+\tau_g|\le\tau_{\max}$</div>
             <p class="arch-out">Certified posture $q_g$, contacts $\mathcal{C}_u$, grasp offset $X_{OH}$, friction margin $\mathrm{FM}$</p>
@@ -994,11 +994,11 @@
         </figure>
           <figure class="clip">
           <div class="stage stage--video" style="--vw:1920;--vh:1080">
-            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261223-v2" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-certified whole-body schedule simulated in NVIDIA Isaac Lab">
+            <video width="1920" height="1080" data-auto muted loop playsinline controls preload="none" poster="./static/media/a7-bimanual-pour.jpg?v=20261223-v2" aria-label="Dual A7-L6 bimanual cup presentation and pouring with a collision-free whole-body schedule simulated in NVIDIA Isaac Lab">
               <source src="./static/media/a7-bimanual-pour.mp4?v=20261223-v2" type="video/mp4">
             </video>
           </div>
-          <figcaption><b>Bimanual Pouring</b> <span class="sim">Isaac Lab (PhysX)</span> Dual A7–L6 cup presentation and pouring with a collision-certified whole-body schedule.</figcaption>
+          <figcaption><b>Bimanual Pouring</b> <span class="sim">Isaac Lab (PhysX)</span> Dual A7–L6 cup presentation and pouring with a collision-free whole-body schedule.</figcaption>
         </figure>
           <div class="thumbs" role="tablist" aria-label="Bimanual clips">
           <button class="thumb" type="button" role="tab" aria-selected="true"><img src="./static/images/thumb-shoes.jpg?v=20261223-v2" alt="" loading="lazy"><span>Dual Shoes</span></button>
@@ -1440,7 +1440,7 @@
       <div class="rule"></div>
       <div class="wrap">
         <p class="eyebrow">Shielded reinforcement learning · software-suite extension</p>
-        <h2>Shielded Reinforcement Learning From Certified Resets</h2>
+        <h2>Shielded Reinforcement Learning From Certified Reset States</h2>
         <p class="lead">
           Training multifingered manipulation policies from scratch in contact-rich physics stalls on sparse contact discovery, while unshielded exploration tilts open vessels past spill limits, strikes moving obstacles, stretches dual-arm grasp baselines, or breaches physical hardware servo and cabling limits.
         </p>
@@ -1509,10 +1509,10 @@
           <div class="wrap">
             <h3>Floating-Base Humanoid Locomanipulation (Unitree G1–Dex3)</h3>
             <p>
-              Floating-base locomanipulation couples lower-body balance with upright vessel transport around moving clutter. In NVIDIA Isaac Lab 2.3.2 at 200 Hz PhysX (unconstrained floating base), a 12-DoF Agile walking policy pairs with a 17-DoF waist, right arm, and Dex3 hand to transport a 0.17 kg cylindrical vessel (<i>r</i> = 30 mm, <i>h</i> = 120 mm) past a sweeping red obstacle under a 20&deg; spill limit. Certified resets initialize episodes near the optimal reach stance (<i>x</i> = 0.51 m, <i>y</i> = &minus;0.03 m, yaw 0.0855 rad, hip height 0.71 m), and balance stability is tracked through the minimum Divergent Component of Motion (DCM) balance margin.
+              Floating-base locomanipulation couples lower-body balance with upright vessel transport around moving clutter. In NVIDIA Isaac Lab 2.3.2 at 200 Hz PhysX (unconstrained floating base), a 12-DoF Agile walking policy pairs with a 17-DoF waist, right arm, and Dex3 hand to transport a 0.17 kg cylindrical vessel (<i>r</i> = 30 mm, <i>h</i> = 120 mm) past a sweeping red obstacle under a 20&deg; spill limit. Certified reset states initialize episodes near the optimal reach stance (<i>x</i> = 0.51 m, <i>y</i> = &minus;0.03 m, yaw 0.0855 rad, hip height 0.71 m), and balance stability is tracked through the minimum Divergent Component of Motion (DCM) balance margin.
             </p>
             <p>
-              Across 16 parallel environments (16 updates, 32-step horizon), we record 0.0% vessel lifts under tabula rasa PPO (125.4 mm minimum DCM margin). With certified resets, we record 100.0% (16/16) lifts, yet unshielded PPO spilled every vessel (25.1&deg; mean peak tilt, &minus;446.6 mm minimum DCM margin) with 6.3% obstacle collisions and 6.3% falls. Under shielded <code>VectorizedDexPBT</code> (four policies, six exploit events, 55.4% shield-modified steps, 63.51 s wall time), we record 68.8% (11/16) safe goal deliveries with 0.0% spills, collisions, and falls, 17.1&deg; mean peak transit tilt, and &minus;84.9 mm minimum DCM margin.
+              Across 16 parallel environments (16 updates, 32-step horizon), we record 0.0% vessel lifts under tabula rasa PPO (125.4 mm minimum DCM margin). With certified reset states, we record 100.0% (16/16) lifts, yet unshielded PPO spilled every vessel (25.1&deg; mean peak tilt, &minus;446.6 mm minimum DCM margin) with 6.3% obstacle collisions and 6.3% falls. Under shielded <code>VectorizedDexPBT</code> (four policies, six exploit events, 55.4% shield-modified steps, 63.51 s wall time), we record 68.8% (11/16) safe goal deliveries with 0.0% spills, collisions, and falls, 17.1&deg; mean peak transit tilt, and &minus;84.9 mm minimum DCM margin.
             </p>
           </div>
           <div class="player">
@@ -1605,7 +1605,7 @@
               Dual-arm object transport forms a closed kinematic chain whose relative hand spacing must stay locked while both arms clear obstacles. We evaluated 36-DoF mimic-coupled dual Franka–Ability arms lifting a 0.40 kg, 36 cm shared beam from a four-pair certified grasp bank over a sweeping red barrier in 240 Hz Isaac Lab PhysX (16 environments, 16 updates, 32-step horizon). Under tabula rasa bimanual PPO, we record 0.0% (0/16) lifts.
             </p>
             <p>
-              With certified pair-bank resets under unshielded exploration, we record 81.3% (13/16) beam lifts, 52.3 mm baseline stretch (100.0% desynchronization), 5.54 N mean peak internal force, 87.5% (14/16) barrier collisions, and 0.0% safe delivery. Pairing <code>VectorizedDexPBT</code> (four policies, four exploit events) with closed-chain $\mathrm{SE}(3)$ shielding (93.3% shield-modified steps, 90.81 s wall time), we record 87.5% (14/16) lifts and 62.5% (10/16) safe deliveries, with 3.98 mm baseline error (0.0% desynchronization), 3.08 N internal force, and 18.8% (3/16) barrier collisions; residual beam-tilt violations and barrier contacts (18.8% each) separate 75.0% raw reach from 62.5% safe delivery.
+              With resets from the certified grasp-pair bank under unshielded exploration, we record 81.3% (13/16) beam lifts, 52.3 mm baseline stretch (100.0% desynchronization), 5.54 N mean peak internal force, 87.5% (14/16) barrier collisions, and 0.0% safe delivery. Pairing <code>VectorizedDexPBT</code> (four policies, four exploit events) with closed-chain $\mathrm{SE}(3)$ shielding (93.3% shield-modified steps, 90.81 s wall time), we record 87.5% (14/16) lifts and 62.5% (10/16) safe deliveries, with 3.98 mm baseline error (0.0% desynchronization), 3.08 N internal force, and 18.8% (3/16) barrier collisions; residual beam-tilt violations and barrier contacts (18.8% each) separate 75.0% raw reach from 62.5% safe delivery.
             </p>
           </div>
           <div class="player">
@@ -1698,7 +1698,7 @@
               Sim-to-real deployment on physical multifingered benches fails when policies train on zero-yaw CAD mounts, noiseless object poses, or unconstrained joint increments. We aligned 240 Hz NVIDIA Isaac Lab PhysX training and 30 Hz control directly with our calibrated 23-DoF physical xArm7–LEAP tabletop cell: the casing-fitted flange-to-palm adapter transform $T_{\mathrm{flange,palm}}$ (25.26° mount yaw relative to the CAD default), optical table plane at $z_{\mathrm{base}} = 1.2$ mm, eye-to-hand Orbbec Astra Pro Plus RGB-D camera extrinsics $T_{\mathrm{base,cam}}$ and 1920×1080 intrinsics $K$ (4.2 mm planar hand-eye jitter, 5.0 mm depth noise) projecting noisy 2D keypoints and depth into the 56-D deployable actor, motor-12 thumb cabling limits ($q_{\mathrm{leap\_12}} \in [0.90, 2.094]$ rad), and bench controller servo bounds ($\le 0.030$ rad/tick step, $\le 0.150$ rad tracking lead). Across 195-step episodes (6.5 s at 30 Hz), the 7-DoF xArm7 and 16-DoF LEAP Hand slot laterally around a 0.2214 kg open vessel ($r = 32$ mm, $h = 115$ mm), lift it clear, and relocate it 0.22 m over a sweeping 80×58×78 mm block under a mid-transit flange-roll and thumb-CMC disturbance.
             </p>
             <p>
-              Across 16 parallel environments (16 updates, 32-step horizon), we record 0.0% lifts under tabula rasa PPO. With four seeded lateral comfort grasps (certified up to 3.82× lift wrench), we record 100.0% (16/16) lifts, yet unshielded PPO collided with the block in 100.0% of episodes, spilled every vessel (79.60° mean peak tilt), breached the 0.90 rad motor-12 cabling limit in 100.0%, and exceeded the 0.030 rad/tick servo step limit (0.049 rad/tick peak, 0.0% bench-safe delivery). Under <code>VectorizedDexPBT</code> ($K = 4$, nine exploit events) with the bench hardware shield, we record <strong>100.0% (16/16) bench-certified deliveries</strong> with 0.0% spills (12.14° mean peak tilt), 0.0% collisions, 0.0% cabling faults ($\min q_{\mathrm{leap\_12}} = 1.270$ rad), and 0.0% step faults (0.026 rad/tick peak). Exporting the shielded 30 Hz rollout produced 196 hardware trajectory rows (6.53 s) verified end to end through the bench trajectory controller without cabling or step-limit violations ($\min q_{\mathrm{thumb\_0}} = 1.299$ rad).
+              Across 16 parallel environments (16 updates, 32-step horizon), we record 0.0% lifts under tabula rasa PPO. With four seeded lateral comfort grasps (certified up to 3.82× lift wrench), we record 100.0% (16/16) lifts, yet unshielded PPO collided with the block in 100.0% of episodes, spilled every vessel (79.60° mean peak tilt), breached the 0.90 rad motor-12 cabling limit in 100.0%, and exceeded the 0.030 rad/tick servo step limit (0.049 rad/tick peak, 0.0% bench-safe delivery). Under <code>VectorizedDexPBT</code> ($K = 4$, nine exploit events) with the bench hardware shield, we record <strong>100.0% (16/16) bench-safe deliveries</strong> with 0.0% spills (12.14° mean peak tilt), 0.0% collisions, 0.0% cabling faults ($\min q_{\mathrm{leap\_12}} = 1.270$ rad), and 0.0% step faults (0.026 rad/tick peak). Exporting the shielded 30 Hz rollout produced 196 hardware trajectory rows (6.53 s) verified end to end through the bench trajectory controller without cabling or step-limit violations ($\min q_{\mathrm{thumb\_0}} = 1.299$ rad).
             </p>
           </div>
           <div class="player">
@@ -1709,7 +1709,7 @@
             </video>
             <span class="ab ab--l">Certified bank + PPO, unshielded</span><span class="ab ab--r ab--ours">Bank + DexPBT + bench shield</span>
           </div>
-          <figcaption><b>Hardware-Calibrated 23-DoF xArm7–LEAP Sim-to-Real Vessel Relocation</b> <span class="sim">Isaac Lab (240 Hz PhysX, 30 Hz bench control)</span> Both sides use the physical casing-fitted adapter (25.26° yaw) and noisy Orbbec Astra RGB-D keypoints. Unshielded certified-bank PPO (left) strikes the sweeping block, spills to 79.60°, and breaches motor-12 thumb cabling and 0.030 rad/tick step contracts (0.0% bench-safe). DexReach with <code>VectorizedDexPBT</code> and the bench hardware shield (right) completes 100.0% (16/16) bench-certified deliveries (12.14° peak tilt, 0.026 rad/tick peak step, verified across 196 exported trajectory rows).</figcaption>
+          <figcaption><b>Hardware-Calibrated 23-DoF xArm7–LEAP Sim-to-Real Vessel Relocation</b> <span class="sim">Isaac Lab (240 Hz PhysX, 30 Hz bench control)</span> Both sides use the physical casing-fitted adapter (25.26° yaw) and noisy Orbbec Astra RGB-D keypoints. Unshielded certified-bank PPO (left) strikes the sweeping block, spills to 79.60°, and breaches motor-12 thumb cabling and 0.030 rad/tick step contracts (0.0% bench-safe). DexReach with <code>VectorizedDexPBT</code> and the bench hardware shield (right) completes 100.0% (16/16) bench-safe deliveries (12.14° peak tilt, 0.026 rad/tick peak step, verified across 196 exported trajectory rows).</figcaption>
         </figure>
           </div>
           <div class="wide block" role="group" aria-label="Hardware-calibrated xArm7-LEAP sim-to-real comparison stills">
@@ -1721,7 +1721,7 @@
               </figure>
               <figure>
                 <div class="stage"><img class="zoomable" src="./static/media/stills/xarm7-leap-sim2real-dexpbt-shielded-bench-certified-delivery.png?v=20261207crop" loading="lazy" alt="DexReach certified reset bank with VectorizedDexPBT and bench hardware shield completing upright vessel relocation on calibrated xArm7-LEAP in 240 Hz Isaac Lab PhysX"></div>
-                <figcaption><strong>DexReach Bank + VectorizedDexPBT + Bench Hardware Shield.</strong> Under the shielded VectorizedDexPBT policy, we record 100.0% (16/16) upright bench-certified deliveries (12.14° peak tilt, 0.0% collisions, 0.0% cabling or step faults).</figcaption>
+                <figcaption><strong>DexReach Bank + VectorizedDexPBT + Bench Hardware Shield.</strong> Under the shielded VectorizedDexPBT policy, we record 100.0% (16/16) upright bench-safe deliveries (12.14° peak tilt, 0.0% collisions, 0.0% cabling or step faults).</figcaption>
               </figure>
             </div>
           </div>

@@ -62,7 +62,7 @@ pre, code, kbd, samp, .tt {
   --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "PT Sans Narrow", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: var(--font-display);
-  --font-mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-mono: "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 .site-content {
   width: calc(100% - 2 * var(--site-gutter));
@@ -3544,10 +3544,14 @@ h2[id] { scroll-margin-top: 6rem; }
 /* Override Bootstrap 4.5 hot-pink default for inline code and package names. */
 code, .tt {
   font-family: var(--font-mono);
-  font-size: 0.94em;
+  font-size: 1em;
   color: inherit;
   background: transparent;
   padding: 0;
+}
+
+pre code {
+  font-size: inherit;
 }
 
 .link-sep {
@@ -4337,7 +4341,7 @@ body.caron-layout .sw-entry .col-md-8 { flex: 1 1 auto; max-width: none; min-wid
 body.caron-layout .sw-details { justify-content: flex-start; }
 body.caron-layout .sw-title { margin: 0 0 0.35rem; font-size: 1.12rem; font-weight: 600; line-height: 1.32; }
 body.caron-layout .sw-title .tt,
-body.caron-layout .sw-title code { font-size: 1.02rem; }
+body.caron-layout .sw-title code { font-size: inherit; }
 body.caron-layout .sw-subtitle { margin: 0 0 0.45rem; font-size: 0.94rem; line-height: 1.5; color: var(--text-color); }
 body.caron-layout .sw-meta { font-size: 0.86rem; }
 body.caron-layout .sw-links { font-size: 0.92rem; column-gap: 0; }
