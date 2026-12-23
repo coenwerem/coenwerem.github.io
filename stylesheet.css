@@ -1,6 +1,10 @@
 /* Bold */
 /* Italic */
 /* Bold Italic */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 a {
   color: var(--theme-primary);
   text-decoration: none;
@@ -2602,6 +2606,7 @@ font-size: 12px;
     height: 1em;
     fill: currentColor;
     vertical-align: -0.125em;
+    overflow: visible;
 }
 
 .social-icon:hover {
@@ -3626,10 +3631,14 @@ code, .tt {
 
 /* Standardized mobile & tablet top bar (< 1024px) across every page */
 @media (max-width: 1023.98px) {
-  #navbar-placeholder .navbar {
+  body.caron-layout #navbar-placeholder,
+  #navbar-placeholder {
     position: sticky;
     top: 0;
     z-index: 1040;
+  }
+  #navbar-placeholder .navbar {
+    position: relative;
     padding: 0.45rem var(--site-gutter);
     background-color: var(--bg-primary) !important;
     border-bottom: 1px solid var(--border-color);
@@ -3650,7 +3659,7 @@ code, .tt {
     align-items: center;
     gap: 0.55rem;
     color: var(--text-primary) !important;
-    font-family: var(--font-heading);
+    font-family: var(--font-sans);
     font-variant: small-caps;
     font-size: 1.32rem;
     font-weight: 700;
@@ -3678,22 +3687,34 @@ code, .tt {
   }
   .caron-mobile-theme {
     order: 0;
+    width: 40px;
+    height: 40px;
     min-width: 40px;
     min-height: 40px;
-    padding: 0.4rem;
+    padding: 0;
     margin: 0;
+    font-size: 16px;
+    line-height: 1;
   }
   #navbar-placeholder .navbar-toggler {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
+    width: 44px;
+    height: 40px;
+    min-width: 44px;
     min-height: 40px;
-    padding: 0.35rem 0.5rem;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
     border: 1px solid var(--border-color);
     border-radius: 6px;
     background: transparent;
     color: var(--text-primary);
+  }
+  #navbar-placeholder .navbar-toggler-icon {
+    width: 24px;
+    height: 24px;
   }
   .dark-mode #navbar-placeholder .navbar-toggler-icon {
     filter: invert(1) brightness(1.6);
@@ -3792,16 +3813,22 @@ code, .tt {
     height: 0;
   }
   body.caron-layout #navbar-placeholder .navbar {
-    position: absolute;
+    position: fixed;
     top: 2.25rem;
     left: 24px;
     width: var(--caron-rail-width, 156px);
+    max-height: calc(100vh - 2.75rem);
+    overflow-y: auto;
+    scrollbar-width: none;
     padding: 0;
     margin: 0;
     border: 0;
     background: transparent !important;
-    z-index: 20;
+    z-index: 1030;
     display: block;
+  }
+  body.caron-layout #navbar-placeholder .navbar::-webkit-scrollbar {
+    display: none;
   }
   body.caron-layout .navbar .container.navbar-content {
     display: flex;
@@ -3842,6 +3869,7 @@ code, .tt {
     order: 1;
   }
   body.caron-layout .navbar-nav {
+    display: flex;
     flex-direction: column !important;
     align-items: stretch !important;
     width: 100%;
@@ -4226,6 +4254,7 @@ body.caron-layout.blog-page .gdf-hero.caron-page-head {
 body.caron-layout td:has(> .caron-page-title),
 body.caron-layout td:has(> .caron-back) {
   padding-top: 2.25rem !important;
+  padding-bottom: 0.35rem !important;
 }
 body.caron-layout #research .research-page-body {
   padding-top: 2.25rem;
@@ -4321,12 +4350,14 @@ body.caron-layout .sw-utilities { margin-top: 1.25rem; }
 /* Robots: captions inherit one size; product links flow inline without button boxes */
 body.caron-layout .robot-caption .robot-stack a,
 body.caron-layout .robot-caption .robot-stack a .tt { font-size: inherit; font-weight: 600; }
-body.caron-layout .robots-page.site-content { padding-top: 0; }
+body.caron-layout .robots-page.site-content,
+body.caron-layout .rl-page { padding-top: 0; }
 body.caron-layout .robots-help { margin-top: 0.25rem; }
 
 /* Resilience without Bootstrap CDN: list-style reset and visually hidden skip links */
 .navbar-nav { list-style: none; }
-.skip-link:not(:focus):not(:focus-visible) {
+.skip-link:not(:focus):not(:focus-visible),
+.sr-only:not(:focus):not(:focus-visible) {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -4396,7 +4427,7 @@ body.caron-layout .blog-card .blog-meta { font-size: 0.82rem; margin: 0 0 0.2rem
 
 /* CV header block sits flush under the title */
 body.caron-layout.cv-page .caron-page-title,
-body.caron-layout .cv-web-page .caron-page-title { margin-bottom: 0.9rem; }
+body.caron-layout .cv-web-page .caron-page-title { margin-bottom: 0.55rem; }
 
 @media (max-width: 1023.98px) {
   body.caron-layout .caron-page-head:not(.gdf-hero),

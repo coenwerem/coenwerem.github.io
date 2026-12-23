@@ -59,59 +59,66 @@
   }
   applyDexTheme(resolveTheme());
 
-  /* ---------- Load shared sitewide navbar (../navbar.html) ---------- */
+  /* ---------- Hydrate or load shared sitewide navbar (../navbar.html) ---------- */
   var navHolder = $("#navbar-placeholder");
+  function wireDexNav() {
+    $$("#themeToggle, [data-theme-toggle]", navHolder).forEach(function (btn) {
+      btn.addEventListener("click", toggleDexTheme);
+    });
+    syncThemeBtn();
+    $$(".navbar-nav .nav-item > a", navHolder).forEach(function (a) {
+      if (/research\.html$/.test(a.getAttribute("href") || "")) {
+        a.parentElement.classList.add("active");
+        a.setAttribute("aria-current", "page");
+      }
+    });
+    var mobileToggle = $("#mobileNavToggle", navHolder);
+    var mainNavbar = $("#mainNavbar", navHolder);
+    function closeMobile() {
+      if (!mobileToggle || !mainNavbar) return;
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mainNavbar.classList.remove("is-open");
+    }
+    if (mobileToggle && mainNavbar) {
+      mobileToggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = mobileToggle.getAttribute("aria-expanded") === "true";
+        mobileToggle.setAttribute("aria-expanded", String(!open));
+        mainNavbar.classList.toggle("is-open", !open);
+      });
+      mainNavbar.addEventListener("click", function (ev) {
+        if (ev.target.closest("a")) closeMobile();
+      });
+      doc.addEventListener("click", function (ev) {
+        if (!navHolder.contains(ev.target)) closeMobile();
+      });
+      doc.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closeMobile();
+      });
+    }
+  }
   if (navHolder) {
-    fetch("../navbar.html?v=20261223-std")
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        var tmp = doc.createElement("div");
-        tmp.innerHTML = html;
-        $$("a", tmp).forEach(function (a) {
-          var h = a.getAttribute("href");
-          if (h && !/^https?:|^#/.test(h)) a.setAttribute("href", "../" + h);
-        });
-        $$("img", tmp).forEach(function (img) {
-          var s = img.getAttribute("src");
-          if (s && !/^https?:|^data:|^\//.test(s)) img.setAttribute("src", "../" + s);
-        });
-        navHolder.innerHTML = tmp.innerHTML;
-        $$("#themeToggle, [data-theme-toggle]", navHolder).forEach(function (btn) {
-          btn.addEventListener("click", toggleDexTheme);
-        });
-        syncThemeBtn();
-        $$(".navbar-nav .nav-item > a", navHolder).forEach(function (a) {
-          if (/research\.html$/.test(a.getAttribute("href") || "")) {
-            a.parentElement.classList.add("active");
-            a.setAttribute("aria-current", "page");
-          }
-        });
-        var mobileToggle = $("#mobileNavToggle", navHolder);
-        var mainNavbar = $("#mainNavbar", navHolder);
-        function closeMobile() {
-          if (!mobileToggle || !mainNavbar) return;
-          mobileToggle.setAttribute("aria-expanded", "false");
-          mainNavbar.classList.remove("is-open");
-        }
-        if (mobileToggle && mainNavbar) {
-          mobileToggle.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            var open = mobileToggle.getAttribute("aria-expanded") === "true";
-            mobileToggle.setAttribute("aria-expanded", String(!open));
-            mainNavbar.classList.toggle("is-open", !open);
+    if ($(".navbar", navHolder)) {
+      wireDexNav();
+    } else {
+      fetch("../navbar.html?v=20261223-sticky")
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var tmp = doc.createElement("div");
+          tmp.innerHTML = html;
+          $$("a", tmp).forEach(function (a) {
+            var h = a.getAttribute("href");
+            if (h && !/^https?:|^#/.test(h)) a.setAttribute("href", "../" + h);
           });
-          mainNavbar.addEventListener("click", function (ev) {
-            if (ev.target.closest("a")) closeMobile();
+          $$("img", tmp).forEach(function (img) {
+            var s = img.getAttribute("src");
+            if (s && !/^https?:|^data:|^\//.test(s)) img.setAttribute("src", "../" + s);
           });
-          doc.addEventListener("click", function (ev) {
-            if (!navHolder.contains(ev.target)) closeMobile();
-          });
-          doc.addEventListener("keydown", function (ev) {
-            if (ev.key === "Escape") closeMobile();
-          });
-        }
-      })
-      .catch(function () {});
+          navHolder.innerHTML = tmp.innerHTML;
+          wireDexNav();
+        })
+        .catch(function () {});
+    }
   }
   if (themeMql) {
     var onSystemThemeChange = function (e) {

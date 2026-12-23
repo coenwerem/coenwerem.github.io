@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-clean">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-sticky">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] },
@@ -36,12 +36,56 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <script defer src="./static/js/data.js?v=20261212e"></script>
-  <script defer src="./static/js/index.js?v=20261223-clean"></script>
+  <script defer src="./static/js/index.js?v=20261223-sticky"></script>
 </head>
 <body class="caron-layout">
   <a class="skip" href="#main">Skip to content</a>
 
-  <div id="navbar-placeholder"></div>
+  <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
+  <div class="container navbar-content">
+    <div class="caron-nav-logo">
+      <a href="../index.html" aria-label="Clinton Enwerem — Home">
+        <img src="../images/a7-l6-sketch.png?v=20261223-sticky" alt="Sketch of RealHand A7-L6 dexterous hand grasping a red cube">
+      </a>
+    </div>
+    <a class="caron-mobile-brand" href="../index.html" aria-label="Clinton Enwerem — Home">
+      <img src="../images/a7-l6-sketch.png?v=20261223-sticky" alt="" aria-hidden="true">
+      <span>Clinton Enwerem</span>
+    </a>
+    <div class="caron-mobile-actions">
+      <button class="theme-toggle caron-mobile-theme" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <i class="fa-solid fa-sun light-mode-icon" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon dark-mode-icon" aria-hidden="true"></i>
+      </button>
+      <button class="navbar-toggler" type="button" id="mobileNavToggle" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="../index.html">About</a></li>
+        <li class="nav-item active"><a class="nav-link" href="../research.html" aria-current="page">Research</a></li>
+        <li class="nav-item"><a class="nav-link" href="../software.html">Software</a></li>
+        <li class="nav-item"><a class="nav-link" href="../blog/">Engineering Notes</a></li>
+        <li class="nav-item"><a class="nav-link" href="../robots.html">Robots</a></li>
+        <li class="nav-item"><a class="nav-link" href="../cv.html">CV</a></li>
+        <li class="nav-item nav-more">
+          <button class="nav-link nav-more-toggle" type="button" id="moreToggle" aria-expanded="false" aria-controls="moreMenu">More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+          <ul class="nav-more-menu" id="moreMenu" hidden>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../peer-review.html">Peer Review</a></li>
+            <li><a href="../outside-robotics.html">Interests</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <button class="theme-toggle caron-rail-theme" type="button" id="themeToggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+      <i class="fa-solid fa-sun light-mode-icon" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon dark-mode-icon" aria-hidden="true"></i>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
+  </div>
+</nav></div>
 
   <nav class="rail" id="rail" aria-label="On this page">
     <p class="rail-title">On This Page</p>
@@ -90,8 +134,8 @@
 
   <header class="hero" id="top">
     <div class="hero-media">
-      <video data-auto autoplay muted loop playsinline preload="metadata" poster="./static/media/hero-reel.jpg?v=20261223-reel2" aria-hidden="true" tabindex="-1">
-        <source src="./static/media/hero-reel.mp4?v=20261223-reel2" type="video/mp4">
+      <video data-auto autoplay muted loop playsinline preload="metadata" poster="./static/media/hero-reel.jpg?v=20261223-sticky" aria-hidden="true" tabindex="-1">
+        <source src="./static/media/hero-reel.mp4?v=20261223-sticky" type="video/mp4">
       </video>
     </div>
     <div class="hero-inner">

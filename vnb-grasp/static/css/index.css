@@ -2,10 +2,7 @@
    These rules only preserve accessible controls and contained table scrolling. */
 /* Keep the reference button geometry with a 44px pointer target. */
 .vnb-page .gdf-btn { position: static; }
-.vnb-page .navbar-toggler,
-.vnb-page .theme-toggle,
-.vnb-page .social-icon { min-height: 44px; min-width: 44px; }
-.vnb-page .social-icon { display: inline-flex; align-items: center; justify-content: center; }
+.vnb-page .social-icon { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .vnb-page .gdf-table th { white-space: nowrap; }
 .vnb-page .table-container:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
 

@@ -130,6 +130,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; margin: 0; text-wrap: bala
 mjx-container { font-size: 104% !important; }
 
 /* ---------- Standardized Sitewide Navigation (shared navbar.html) ---------- */
+#navbar-placeholder { font-size: 16px; line-height: 1.62; }
 #navbar-placeholder .light-mode-icon { display: none; }
 #navbar-placeholder .dark-mode-icon { display: inline-block; }
 html.dark-mode #navbar-placeholder .light-mode-icon { display: inline-block; }
@@ -156,15 +157,17 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
 }
 
 @media (max-width: 1023.98px) {
+  body.caron-layout #navbar-placeholder {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+  }
   .caron-nav-logo,
   .theme-toggle-label,
   .caron-rail-theme,
   #navbar-placeholder .nav-more-toggle { display: none !important; }
   #navbar-placeholder .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1040;
-    min-height: 59px;
+    position: relative;
     padding: 0.45rem var(--gutter);
     background: var(--bg);
     border-bottom: 1px solid var(--line);
@@ -179,6 +182,7 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
     width: 100%;
     max-width: var(--page);
     margin: 0 auto;
+    padding: 0;
     gap: 0.5rem;
   }
   .caron-mobile-brand {
@@ -186,29 +190,37 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
     align-items: center;
     gap: 0.55rem;
     color: var(--ink);
-    font-family: var(--heading);
+    font-family: var(--sans);
     font-variant: small-caps;
-    font-size: 1.32rem;
+    font-size: 21.12px;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.02em;
   }
-  .caron-mobile-brand img { width: 30px; height: auto; }
+  .caron-mobile-brand img { width: 30px; height: auto; display: block; flex: none; }
   html.dark-mode .caron-mobile-brand img { filter: none; }
   .caron-mobile-actions { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; }
-  .caron-mobile-theme { min-width: 40px; min-height: 40px; padding: 0.4rem; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+  .caron-mobile-theme { width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
   #navbar-placeholder .navbar-toggler {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
+    width: 44px;
+    height: 40px;
+    min-width: 44px;
     min-height: 40px;
-    padding: 0.35rem 0.5rem;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: transparent;
     color: var(--ink);
     cursor: pointer;
+  }
+  #navbar-placeholder .navbar-toggler-icon {
+    width: 24px;
+    height: 24px;
   }
   #navbar-placeholder .navbar-collapse {
     display: none;
@@ -248,12 +260,18 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
   body.caron-layout { position: relative; display: flow-root; }
   body.caron-layout #navbar-placeholder { position: static; height: 0; }
   body.caron-layout #navbar-placeholder .navbar {
-    position: absolute;
+    position: fixed;
     top: 2.25rem;
     left: 24px;
     width: 156px;
-    z-index: 20;
+    max-height: calc(100vh - 2.75rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1030;
   }
+  body.caron-layout #navbar-placeholder .navbar::-webkit-scrollbar { display: none; }
   body.caron-layout #navbar-placeholder .navbar-content {
     display: flex;
     flex-direction: column;
@@ -261,7 +279,8 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
     gap: 0.25rem;
   }
   body.caron-layout .caron-nav-logo { display: block; margin: 0 0 0.9rem; padding: 0 0.2rem; }
-  body.caron-layout .caron-nav-logo img { width: 148px; max-width: 100%; height: auto; }
+  body.caron-layout .caron-nav-logo a { display: block; text-decoration: none; }
+  body.caron-layout .caron-nav-logo img { display: block; width: 148px; max-width: 100%; height: auto; }
   html.dark-mode body.caron-layout .caron-nav-logo img {
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
   }
