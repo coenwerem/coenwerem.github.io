@@ -4208,3 +4208,6 @@ body.caron-layout .cv-web-page .caron-page-title { margin-bottom: 0.9rem; }
   body.caron-layout .blog-card { grid-template-columns: minmax(0, 1fr); }
   body.caron-layout .review-panel { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 }
+
+/* Footer links inherit the 14px footer text size */
+.footer-text a { font-size: inherit; }
