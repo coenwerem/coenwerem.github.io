@@ -42,13 +42,56 @@ h2:hover > .project-heading-anchor, h3:hover > .project-heading-anchor,
 @media (max-width: 1100px) {
   .project-navigation-layout { display: flex; flex-direction: column; gap: 0; padding: 0; }
   .project-navigation-content { width: 100%; }
-  .project-navigation { order: -1; position: static; width: calc(100% - 2 * var(--site-gutter, 24px)); max-width: 960px; margin: 0 auto 0.5rem; padding: 0; border: 1px solid var(--border-color); border-radius: 6px; }
+  .project-navigation { order: -1; position: static; width: calc(100% - 2 * var(--site-gutter, 24px)); max-width: var(--site-content-width, 860px); margin: 0 auto 0.5rem; padding: 0; border: 1px solid var(--border-color); border-radius: 6px; }
   .project-navigation summary { pointer-events: auto; cursor: pointer; min-height: 44px; display: flex; align-items: center; margin: 0; padding: 0.65rem 1rem; }
   .project-navigation summary::after { content: '+'; margin-left: auto; }
   .project-navigation details[open] summary::after { content: '−'; }
   .project-navigation nav { max-height: 50vh; padding: 0 1rem 0.65rem; }
   .project-navigation a { min-height: 44px; display: flex; align-items: center; }
   .project-heading-anchor { opacity: 0.65; display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; margin-left: 0; }
+}
+
+/* On Caron left-rail pages, keep the left rail and right "On this page" TOC separated:
+   collapse the right TOC below 1280px, and align the 860px main column at >= 1280px. */
+@media (max-width: 1279.98px) {
+  body.caron-layout .project-navigation-layout { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  body.caron-layout .project-navigation-content { width: 100%; }
+  body.caron-layout .project-navigation { order: -1; position: static; width: 100%; max-width: var(--site-content-width, 860px); margin: 0 auto 0.75rem; padding: 0; border: 1px solid var(--border-color); border-radius: 6px; }
+  body.caron-layout .project-navigation summary { pointer-events: auto; cursor: pointer; min-height: 44px; display: flex; align-items: center; margin: 0; padding: 0.65rem 1rem; }
+  body.caron-layout .project-navigation summary::after { content: '+'; margin-left: auto; }
+  body.caron-layout .project-navigation details[open] summary::after { content: '−'; }
+  body.caron-layout .project-navigation nav { max-height: 50vh; padding: 0 1rem 0.65rem; }
+  body.caron-layout .project-navigation a { min-height: 44px; display: flex; align-items: center; }
+  body.caron-layout .project-heading-anchor { opacity: 0.65; display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; margin-left: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  body.caron-layout .project-navigation-layout {
+    margin-left: 196px;
+    margin-right: 24px;
+    width: auto;
+    max-width: var(--site-content-width, 860px);
+  }
+  body.caron-layout .project-navigation-layout .gdf-section,
+  body.caron-layout .project-navigation-layout .edf-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media (min-width: 1280px) {
+  body.caron-layout .project-navigation-layout {
+    margin-left: max(196px, calc(50% - 430px));
+    margin-right: 18px;
+    width: auto;
+    max-width: calc(var(--site-content-width, 860px) + 224px);
+    padding-right: 0;
+    grid-template-columns: minmax(0, var(--site-content-width, 860px)) 196px;
+    gap: 28px;
+  }
+  body.caron-layout .project-navigation-layout .gdf-section,
+  body.caron-layout .project-navigation-layout .edf-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 /* Caron-style flat sections: alternating tinted bands stopped short of the

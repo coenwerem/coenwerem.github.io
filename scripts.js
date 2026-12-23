@@ -104,15 +104,15 @@ function applyTheme(theme) {
 
 
 function updateThemeToggle() {
-  const button = document.getElementById('themeToggle');
-  if (!button) return;
   const isDark = document.documentElement.classList.contains('dark-mode');
   const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-  button.setAttribute('aria-pressed', String(isDark));
-  button.setAttribute('aria-label', label);
-  button.title = label;
-  const textEl = button.querySelector('.theme-toggle-label');
-  if (textEl) textEl.textContent = isDark ? 'Light mode' : 'Dark mode';
+  document.querySelectorAll('#themeToggle, [data-theme-toggle]').forEach(function (button) {
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    const textEl = button.querySelector('.theme-toggle-label');
+    if (textEl) textEl.textContent = isDark ? 'Light mode' : 'Dark mode';
+  });
 }
 
 // Function to toggle between light and dark modes
@@ -225,9 +225,11 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261223-caron')
+  fetch(pathToRoot + 'navbar.html?v=20261223-nav')
     .then(response => response.text())
     .then(data => {
+      const placeholder = document.getElementById('navbar-placeholder');
+      if (!placeholder) return;
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = data; // Insert the navbar HTML into a temporary div
 
@@ -247,56 +249,104 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       // Insert the updated navbar into the placeholder
-      document.getElementById('navbar-placeholder').innerHTML = tempDiv.innerHTML;
-      document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+      placeholder.innerHTML = tempDiv.innerHTML;
+      placeholder.querySelectorAll('#themeToggle, [data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', toggleDarkMode);
+      });
       updateThemeToggle();
+
+      // Mobile drawer toggle (< 1024px), framework-independent
+      const mobileToggle = document.getElementById('mobileNavToggle');
+      const mainNavbar = document.getElementById('mainNavbar');
+      function closeMobileNav() {
+        if (!mobileToggle || !mainNavbar) return;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mainNavbar.classList.remove('is-open', 'show');
+      }
+      if (mobileToggle && mainNavbar) {
+        mobileToggle.addEventListener('click', function (event) {
+          event.stopPropagation();
+          const open = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', String(!open));
+          mainNavbar.classList.toggle('is-open', !open);
+          mainNavbar.classList.toggle('show', !open);
+        });
+        mainNavbar.addEventListener('click', function (event) {
+          if (event.target.closest('a')) closeMobileNav();
+        });
+        document.addEventListener('click', function (event) {
+          if (!placeholder.contains(event.target)) closeMobileNav();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') closeMobileNav();
+        });
+      }
 
       // Determine the current page and set the active class
       const currentPage = pathArray;
-      const navLinks = document.querySelectorAll('.navbar-nav .nav-item a');
+      const navLinks = document.querySelectorAll('.navbar-nav .nav-item > a');
       const navTabLinks = document.querySelectorAll('.nav .nav-tabs .nav-item a');
       
       const more = document.querySelector('.nav-more');
       const moreToggle = document.getElementById('moreToggle');
       const moreMenu = document.getElementById('moreMenu');
+      const moreLinks = moreMenu ? moreMenu.querySelectorAll('a') : [];
       function closeMore() {
+        if (!moreToggle || !moreMenu) return;
         moreToggle.setAttribute('aria-expanded', 'false');
         moreMenu.hidden = true;
       }
-      moreToggle.addEventListener('click', () => {
-        const expanded = moreToggle.getAttribute('aria-expanded') === 'true';
-        moreToggle.setAttribute('aria-expanded', String(!expanded));
-        moreMenu.hidden = expanded;
-      });
-      document.addEventListener('click', event => {
-        if (!more.contains(event.target)) closeMore();
-      });
-      more.addEventListener('focusout', event => {
-        if (!more.contains(event.relatedTarget)) closeMore();
-      });
-      more.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          closeMore();
-          moreToggle.focus();
-          event.preventDefault();
-        }
-      });
-      moreMenu.addEventListener('click', event => {
-        if (event.target.closest('a')) closeMore();
-      });
+      if (more && moreToggle && moreMenu) {
+        moreToggle.addEventListener('click', () => {
+          const expanded = moreToggle.getAttribute('aria-expanded') === 'true';
+          moreToggle.setAttribute('aria-expanded', String(!expanded));
+          moreMenu.hidden = expanded;
+        });
+        document.addEventListener('click', event => {
+          if (!more.contains(event.target)) closeMore();
+        });
+        more.addEventListener('focusout', event => {
+          if (!more.contains(event.relatedTarget)) closeMore();
+        });
+        more.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            closeMore();
+            moreToggle.focus();
+            event.preventDefault();
+          }
+        });
+        moreMenu.addEventListener('click', event => {
+          if (event.target.closest('a')) closeMore();
+        });
+      }
       // Match section links separately so only the selected destination is current.
       function updateNavCurrent() {
-        const inBlog = /(?:^|\/)blog(?:\/|$)/.test(window.location.pathname);
+        const pathname = window.location.pathname;
+        const inBlog = /(?:^|\/)blog(?:\/|$)/.test(pathname);
+        const inResearchSubpage = !inBlog && pathToRoot !== './';
+        const isArchive = currentPage === 'research_archive.html';
         navLinks.forEach(link => {
           const url = new URL(link.href);
+          const targetPage = url.pathname.split('/').pop();
           const isBlogLink = /(?:^|\/)blog\/?$/.test(url.pathname);
-          const samePage = (currentPage && url.pathname.split('/').pop() === currentPage) || (inBlog && isBlogLink);
+          const isResearchLink = targetPage === 'research.html';
+          const samePage = (currentPage && targetPage === currentPage)
+            || (inBlog && isBlogLink)
+            || ((inResearchSubpage || isArchive) && isResearchLink);
           const active = samePage && (!url.hash || url.hash === window.location.hash);
           link.parentElement.classList.toggle('active', Boolean(active));
           if (active) link.setAttribute('aria-current', url.hash ? 'location' : 'page');
           else link.removeAttribute('aria-current');
         });
-        more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage));
+        moreLinks.forEach(link => {
+          const url = new URL(link.href);
+          const active = Boolean(currentPage && url.pathname.split('/').pop() === currentPage);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        if (more) {
+          more.classList.toggle('active', ['teaching.html', 'peer-review.html', 'outside-robotics.html'].includes(currentPage));
+        }
       }
       updateNavCurrent();
       window.addEventListener('hashchange', updateNavCurrent);
@@ -341,7 +391,8 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       // Insert the loaded footer into the placeholder element
-      document.getElementById('footer-placeholder').innerHTML = tempDiv.innerHTML;
+      const footerEl = document.getElementById('footer-placeholder');
+      if (footerEl) footerEl.innerHTML = tempDiv.innerHTML;
     })
     .catch(error => console.error('Error loading footer:', error));
 });

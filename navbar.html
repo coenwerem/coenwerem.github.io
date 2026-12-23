@@ -1,15 +1,25 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Main navigation">
+<nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
     <div class="caron-nav-logo">
       <a href="index.html" aria-label="Clinton Enwerem — Home">
         <img src="images/a7-l6-sketch.png" alt="Sketch of RealHand A7-L6 dexterous hand grasping a red cube">
       </a>
     </div>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <a class="caron-mobile-brand" href="index.html" aria-label="Clinton Enwerem — Home">
+      <img src="images/a7-l6-sketch.png" alt="" aria-hidden="true">
+      <span>Clinton Enwerem</span>
+    </a>
+    <div class="caron-mobile-actions">
+      <button class="theme-toggle caron-mobile-theme" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <i class="fa-solid fa-sun light-mode-icon" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon dark-mode-icon" aria-hidden="true"></i>
+      </button>
+      <button class="navbar-toggler" type="button" id="mobileNavToggle" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
     <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav align-items-lg-center">
+      <ul class="navbar-nav">
         <li class="nav-item"><a class="nav-link" href="index.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
         <li class="nav-item"><a class="nav-link" href="software.html">Software</a></li>
@@ -26,7 +36,7 @@
         </li>
       </ul>
     </div>
-    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+    <button class="theme-toggle caron-rail-theme" type="button" id="themeToggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
       <i class="fa-solid fa-sun light-mode-icon" aria-hidden="true"></i>
       <i class="fa-solid fa-moon dark-mode-icon" aria-hidden="true"></i>
       <span class="theme-toggle-label">Dark mode</span>

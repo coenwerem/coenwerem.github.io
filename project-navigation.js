@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var aside = document.createElement('aside');
   aside.className = 'project-navigation';
   var details = document.createElement('details');
-  details.open = window.matchMedia('(min-width: 1101px)').matches;
+  var wideQuery = document.body.classList.contains('caron-layout') ? '(min-width: 1280px)' : '(min-width: 1101px)';
+  details.open = window.matchMedia(wideQuery).matches;
   var summary = document.createElement('summary');
   summary.textContent = 'On this page';
   details.appendChild(summary);
@@ -67,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
   details.appendChild(nav);
   aside.appendChild(details);
   layout.appendChild(aside);
-  var desktop = window.matchMedia('(min-width: 1101px)');
+  var desktop = window.matchMedia(wideQuery);
   desktop.addEventListener('change', function (event) { details.open = event.matches; });
   var scheduled = false;
   function updateActive() {
