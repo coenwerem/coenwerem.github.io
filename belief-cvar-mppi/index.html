@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-std">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-std">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261223-std">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-clean">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-clean">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223-clean">
 
   <!-- MathJax for inline math. Version 4 brings inline line breaking,
        which lets justified paragraphs wrap long formulas at operators
@@ -44,9 +44,9 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <link rel="stylesheet" href="../gdf/static/css/control-diagrams.css?v=20261022">
-  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261022">
-  <link rel="stylesheet" href="../project-navigation.css?v=20261223-std">
-  <script defer src="../project-navigation.js?v=20261223-std"></script>
+  <link rel="stylesheet" href="../gdf/static/css/project-sections.css?v=20261223-clean">
+  <link rel="stylesheet" href="../project-navigation.css?v=20261223-clean">
+  <script defer src="../project-navigation.js?v=20261223-clean"></script>
 </head>
 <body class="project-sections-page caron-layout">
   <div id="navbar-placeholder"></div>
@@ -105,7 +105,7 @@
       <!-- Abstract -->
       <section class="gdf-section" id="abstract"><div class="gdf-wrap">
         <h2 class="gdf-h2">Abstract</h2>
-        <div class="gdf-prose"><p>Many safety-critical control systems operate under latent uncertainty that sensors cannot resolve at decision time. Such uncertainty, arising from unknown physical properties, disturbances, or unobserved geometry, affects dynamics, task feasibility, and safety margins. Standard methods optimize expected performance and offer limited protection against rare but severe outcomes, while robust formulations treat uncertainty conservatively without exploiting its probabilistic structure. We consider systems with measured state and an unknown, time-invariant parameter represented by a belief distribution.</p><p>We propose a risk-sensitive belief-space Model Predictive Path Integral (MPPI) controller that plans under this belief, regularizes performance using Conditional Value-at-Risk (CVaR), and imposes a CVaR constraint on a trajectory safety margin over the horizon. For the exact risk-constrained formulation underlying this controller, we establish three properties: (1) the CVaR constraint implies a probabilistic safety guarantee, (2) the controller recovers the risk-neutral optimum as the objective risk weight tends to zero, and (3) a union-bound argument extends the per-horizon guarantee to cumulative safety over repeated solves. </p><p>In contact-rich MuJoCo simulations of vision-guided dexterous stowing, where a manipulator inserts a grasped object into an occupied slot with pose uncertainty exceeding prescribed lateral clearance requirements, our method achieves $82\%$ success with zero contact violations at high risk aversion, compared with $55\%$ and $50\%$ for a risk-neutral configuration and a chance-constrained baseline, both of which incur nonzero exterior contact forces.</p></div>
+        <div class="gdf-prose"><p>Many safety-critical control systems operate under latent uncertainty that sensors cannot resolve at decision time. Such uncertainty, arising from unknown physical properties, disturbances, or unobserved geometry, affects dynamics, task feasibility, and safety margins. Standard methods optimize expected performance and offer limited protection from rare but severe outcomes, while robust formulations treat uncertainty conservatively without exploiting its probabilistic structure. We consider systems with measured state and an unknown, time-invariant parameter represented by a belief distribution.</p><p>We propose a risk-sensitive belief-space Model Predictive Path Integral (MPPI) controller that plans under this belief, regularizes performance using Conditional Value-at-Risk (CVaR), and imposes a CVaR constraint on a trajectory safety margin over the horizon. For the exact risk-constrained formulation underlying this controller, we establish three properties: (1) the CVaR constraint implies a probabilistic safety guarantee, (2) the controller recovers the risk-neutral optimum as the objective risk weight tends to zero, and (3) a union-bound argument extends the per-horizon guarantee to cumulative safety over repeated solves. </p><p>In contact-rich MuJoCo simulations of vision-guided dexterous stowing, where a manipulator inserts a grasped object into an occupied slot with pose uncertainty exceeding prescribed lateral clearance requirements, our method achieves $82\%$ success with zero contact violations at high risk aversion, compared with $55\%$ and $50\%$ for a risk-neutral configuration and a chance-constrained baseline, both of which incur nonzero exterior contact forces.</p></div>
       </div></section>
 
       <!-- Method -->

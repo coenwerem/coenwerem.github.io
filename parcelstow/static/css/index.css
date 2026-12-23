@@ -1,5 +1,5 @@
 /* ParcelStow uses the site's shared project-page typography and themes. */
-.parcelstow-page .gdf-btn { min-height: 44px; min-width: 44px; }
+.parcelstow-page .gdf-btn { min-height: 0; min-width: 0; }
 .parcelstow-page .gdf-prose p { text-align: left; }
 .parcelstow-page .gdf-authors { overflow-wrap: break-word; }
 .parcelstow-page .ps-intro { padding-top: 1rem; }

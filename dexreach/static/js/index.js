@@ -745,7 +745,7 @@
       x: { max: 56, ticks: [0, 10, 20, 30, 40, 50], unit: "%" },
       rows: D.generators.map(function (g) {
         return {
-          label: g.assembly, sub: "vs. " + g.generator, aName: g.generator,
+          label: g.assembly, sub: "compared with " + g.generator, aName: g.generator,
           a: pct(g.other[0], g.other[1]), b: pct(g.dexreach[0], g.dexreach[1]),
           aText: g.other[0] + " of " + g.other[1] + " transfers", bText: g.dexreach[0] + " of " + g.dexreach[1] + " transfers"
         };
@@ -792,7 +792,7 @@
   var shieldGroups = D.shield.map(function (e) { return e.label; });
   defs.tilt = function (p) {
     groupedBars(p, {
-      label_: "Peak vessel tilt for unfiltered, collision-only, and full DexReach filtering on four embodiments against the 18 degree limit.",
+      label_: "Peak vessel tilt for unfiltered, collision-only, and full DexReach filtering on four embodiments relative to the 18 degree limit.",
       groups: shieldGroups, label: "ours", height: 220,
       y: { max: 100, ticks: [0, 25, 50, 75, 100], decimals: 2, labelDecimals: 1 },
       ref: { v: 18, label: "18° limit" }, series: shieldSeries("tilt")
@@ -808,7 +808,7 @@
   };
   defs.lambda = function (p) {
     groupedBars(p, {
-      label_: "Minimum task-wrench scale for three filter modes on four embodiments against the feasibility bound of one.",
+      label_: "Minimum task-wrench scale for three filter modes on four embodiments relative to the feasibility bound of one.",
       groups: shieldGroups, label: "ours", height: 220,
       y: { max: 2, ticks: [0, 0.5, 1, 1.5, 2], decimals: 3, labelDecimals: 2 },
       ref: { v: 1, label: "λ = 1" }, series: shieldSeries("lambda")
@@ -866,7 +866,7 @@
     return function (p) {
       var L = D.scaling.lp[dev];
       lineChart(p, {
-        label_: "Warm median solve time against the number of task-wrench LPs for the batched GPU solver and single-core HiGHS.", height: 190,
+        label_: "Warm median solve time as a function of the number of task-wrench LPs for the batched GPU solver and single-core HiGHS.", height: 190,
         x: { domain: [11, 4600], ticks: [14, 56, 224, 868, 3584], labels: ["14", "56", "224", "868", "3,584"], log: true, title: "Task-wrench LPs in batch", tip: function (v) { return fmt(v, 0) + " LPs"; } },
         y: { domain: [0.012, 110], ticks: [0.1, 1, 10, 100], log: true, tip: function (v) { return v.toFixed(2) + " s"; } },
         series: [
@@ -883,7 +883,7 @@
       if (Q.trajopt) series.push({ name: "cuRobo TrajOpt", cls: "s-b", markers: true, pts: Q.trajopt });
       series.push({ name: "cuRobo GPU BiRRT", cls: "s-ours", markers: true, pts: Q.rrt });
       lineChart(p, {
-        label_: "Warm median latency per query against simultaneous obstructed arm-motion queries.", height: 190,
+        label_: "Warm median latency per query as a function of simultaneous obstructed arm-motion queries.", height: 190,
         x: { domain: [0.8, 320], ticks: [1, 4, 16, 64, 256], log: true, title: "Simultaneous queries", tip: function (v) { return "batch " + v; } },
         y: { domain: [0.4, 160], ticks: [1, 10, 100], log: true, tip: function (v) { return v.toFixed(2) + " ms"; } },
         series: series

@@ -48,7 +48,7 @@
 
   <rect x="298" y="218" width="210" height="58" rx="6" fill="#ffffff" stroke="#3d5364" stroke-width="1.4"/>
   <text x="403" y="241" font-size="13" font-weight="700" fill="#1a202c" text-anchor="middle">Depth Reconstruction</text>
-  <text x="403" y="261" font-size="11.5" fill="#475569" text-anchor="middle">1.51–1.52 s, 0.87 mm vs desktop</text>
+  <text x="403" y="261" font-size="11.5" fill="#475569" text-anchor="middle">1.51–1.52 s, 0.87 mm from desktop</text>
 
   <line x1="508" y1="247" x2="556" y2="247" stroke="#3d5364" stroke-width="2" marker-end="url(#arr-s)"/>
 

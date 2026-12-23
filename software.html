@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261223-std">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261223-clean">
 </head>
 
 <body class="caron-layout">
@@ -47,9 +47,8 @@
         </header>
 
         <div class="container">
-          <p class="zoom-hint"><i class="fas fa-expand" aria-hidden="true"></i> Click a video to enlarge.</p>
-
           <div class="caron-band sw-band"><h2 class="caron-band-title">Systems &amp; Infrastructure</h2></div>
+          <p class="zoom-hint">Select a video to enlarge it.</p>
 
           <!-- DexReach -->
           <div class="sw-entry" id="dexreach">
@@ -62,7 +61,7 @@
               <div class="col-md-8 col-7 sw-details">
                 <p class="sw-title"><a href="dexreach/">DexReach</a></p>
                 <p class="sw-subtitle">GPU-accelerated library for task-driven whole-body grasp synthesis, contact-aware motion generation, and online safety filtering across 12 embodiments, validated on physical Dual RealHand A7–L6 hardware (RTX 5070 Ti and 8 GB Jetson Orin NX) and Unitree G1 humanoid simulations.</p>
-                <p class="sw-meta"><strong>Stack:</strong> Python, C++, CUDA/Warp, NVIDIA cuRobo, Isaac Lab, Newton<span class="link-sep" aria-hidden="true">&bull;</span><strong>Results:</strong> 50 Hz safety filtering; 0.08–0.62% vs. 69.2–96.0% G1 pouring spill; 4.3 ms workstation / 36.0 ms Orin NX safety solve.</p>
+                <p class="sw-meta"><strong>Stack:</strong> Python, C++, CUDA/Warp, NVIDIA cuRobo, Isaac Lab, Newton<span class="link-sep" aria-hidden="true">&bull;</span><strong>Results:</strong> 50 Hz safety filtering; 0.08–0.62% G1 pouring spill compared with 69.2–96.0% unshielded; 4.3 ms workstation / 36.0 ms Orin NX safety solve.</p>
                 <div class="sw-links">
                   <a href="dexreach/"><i class="fas fa-globe" aria-hidden="true"></i> project page</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="https://arxiv.org/abs/2612.17331" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i> paper</a><span class="link-sep" aria-hidden="true">&bull;</span><a href="blog/orin-nx-curobo-dexreach/"><i class="fas fa-microchip" aria-hidden="true"></i> Orin NX benchmarks</a><span class="link-sep" aria-hidden="true">&bull;</span><span><i class="fab fa-github" aria-hidden="true"></i> code coming soon</span>
                 </div>

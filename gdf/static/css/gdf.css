@@ -81,42 +81,60 @@
   margin: 0 0 1.25rem;
 }
 
-/* Link buttons */
+/* Inline resource links (matching homepage headline links) */
 .gdf-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 0;
+  row-gap: 0.3rem;
   justify-content: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 .gdf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.45em 1.1em;
-  border-radius: 999px;
-  background-color: #363636;
-  color: #fff;
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-primary);
   font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+}
+.gdf-btn > i,
+.gdf-btn > svg,
+.gdf-btn > span[aria-hidden="true"] {
+  display: none;
 }
 .gdf-btn:hover {
-  background-color: var(--theme-primary);
-  color: #fff;
-  text-decoration: none;
+  background: transparent;
+  color: var(--theme-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-/* The color repeats here because the sitewide .dark-mode a rule outranks
-   .gdf-btn on specificity and would paint the label theme blue. */
 .dark-mode .gdf-btn {
-  background-color: #373e47;
-  color: #fff;
+  background: transparent;
+  color: var(--theme-primary);
 }
 .dark-mode .gdf-btn:hover {
-  background-color: var(--theme-primary);
-  color: #fff;
+  background: transparent;
+  color: var(--theme-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gdf-btns > :not(:first-child)::before {
+  content: "\00b7";
+  display: inline-block;
+  margin: 0 0.48rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  pointer-events: none;
 }
 .gdf-btn--disabled {
-  opacity: 0.6;
+  color: var(--text-secondary);
   cursor: default;
   pointer-events: none;
 }
@@ -481,7 +499,7 @@ mjx-container::-webkit-scrollbar { height: 4px; }
 @media (max-width: 420px) {
   .gdf-section { padding: 1.5rem var(--site-gutter); }
   .key-results { grid-template-columns: 1fr; max-width: 360px; }
-  .gdf-btn { padding: 0.4em 0.9em; font-size: 0.9rem; }
+  .gdf-btn { padding: 0; font-size: 0.92rem; }
   .gdf-tl-frame figcaption { font-size: 0.6rem; gap: 3px; }
   .gdf-tl-chip { width: 6px; height: 6px; }
 }

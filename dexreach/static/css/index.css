@@ -94,7 +94,7 @@ html.dark-mode {
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--bg);
@@ -396,24 +396,32 @@ html.dark-mode #navbar-placeholder .navbar-toggler-icon {
 .byline { margin: 0 0 30px; font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
 .byline b { color: #fff; font-weight: 400; }
 .byline .dot { margin: 0 0.5em; opacity: 0.5; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; row-gap: 6px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 0 18px;
-  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  color: #fff; font: 400 15px/1 var(--sans); text-decoration: none;
-  cursor: pointer; transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+  display: inline;
+  min-height: 0; padding: 0;
+  border-radius: 0; border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #8fc6ff; font: 400 15.5px/1.5 var(--sans); text-decoration: none;
+  cursor: pointer;
 }
-.btn:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.8); }
-.btn:active { transform: translateY(1px); }
-.btn svg { width: 16px; height: 16px; flex: none; }
-.btn--primary { background: #1a6ec4; border-color: #1a6ec4; color: #fff; font-weight: 700; }
-.btn--primary:hover { background: #2b82dc; border-color: #2b82dc; }
-.btn--ghost { cursor: default; opacity: 0.72; }
-.btn--ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.42); }
-.btn small { font-size: 12px; font-weight: 400; opacity: 0.75; }
+.btn:hover { background: transparent; border: 0; color: #b8dcff; text-decoration: underline; text-underline-offset: 3px; }
+.btn:active { transform: none; }
+.btn svg { display: none; }
+.btn--primary { background: transparent; border: 0; color: #8fc6ff; font-weight: 400; }
+.btn--primary:hover { background: transparent; border: 0; color: #b8dcff; }
+.btn--ghost { cursor: default; color: rgba(255, 255, 255, 0.65); }
+.btn--ghost:hover { background: transparent; border: 0; color: rgba(255, 255, 255, 0.65); text-decoration: none; }
+.actions > :not(:first-child)::before {
+  content: "\00b7";
+  display: inline-block;
+  margin: 0 0.52rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  pointer-events: none;
+}
+.btn small { font-size: 13px; font-weight: 400; opacity: 0.85; }
 .hero-note {
   position: absolute; right: var(--gutter); bottom: 22px; z-index: 1;
   display: flex; align-items: center; gap: 10px;
@@ -780,14 +788,15 @@ html.dark-mode .arch-tag, html.dark-mode ::selection { color: #10151a; }
 .step code { white-space: normal; }
 
 /* ---------- Tabs (benchmarks in learning section) ---------- */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; padding: 0; }
+.tabs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; row-gap: 6px; margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
 .tab {
-  appearance: none; cursor: pointer; min-height: 40px; padding: 0 16px; border-radius: 999px;
-  border: 1px solid var(--line); background: transparent; color: var(--ink-2);
-  font: 400 14.5px/1 var(--sans); transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  appearance: none; cursor: pointer; min-height: 0; padding: 0; border-radius: 0;
+  border: 0; background: transparent; color: var(--ink-3);
+  font: 400 15px/1.5 var(--sans);
 }
-.tab:hover { border-color: var(--ink-3); }
-.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tab:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.tab[aria-selected="true"] { background: transparent; border: 0; color: var(--accent-ink); font-weight: 600; }
+.tab + .tab::before { content: "\00b7"; display: inline-block; margin: 0 0.52rem; color: var(--ink-3); font-weight: 400; text-decoration: none; pointer-events: none; }
 .tabset[data-ready] .tabpanel:not(.is-active) { display: none; }
 .tabpanel { padding-top: 22px; }
 .tabpanel > .eyebrow { margin-bottom: 10px; }
@@ -816,13 +825,13 @@ html.dark-mode .arch-tag, html.dark-mode ::selection { color: #10151a; }
 }
 .bib pre code { all: unset; font: inherit; white-space: pre; }
 .copy {
-  position: absolute; top: 12px; right: 12px;
-  min-height: 36px; padding: 0 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-  font: 400 13px/1 var(--sans); cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  position: absolute; top: 12px; right: 14px;
+  min-height: 0; padding: 0; border-radius: 0;
+  border: 0; background: transparent; color: var(--accent-ink);
+  font: 400 13.5px/1.4 var(--sans); cursor: pointer;
 }
-.copy:hover { border-color: var(--accent); }
-.copy.is-done { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+.copy:hover { text-decoration: underline; text-underline-offset: 3px; }
+.copy.is-done { background: transparent; border: 0; color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- Footer ---------- */
 .foot { background: #171b1e; color: #a1a1aa; padding: 44px var(--gutter); font-size: 14px; }
@@ -946,7 +955,7 @@ html.dark-mode .arch-tag, html.dark-mode ::selection { color: #10151a; }
 @media (max-width: 420px) {
   :root { --gutter: 12px; }
   .hero h1 { font-size: 58px; }
-  .btn { padding: 0 14px; font-size: 14px; }
+  .btn { padding: 0; font-size: 14.5px; }
   .steps { grid-template-columns: 1fr; }
   .thumb { width: 80px; font-size: 11px; }
   details.more > summary .hint { display: none; }

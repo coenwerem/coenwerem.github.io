@@ -108,29 +108,45 @@
 .hybrid-project .gdf-btns {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
+  row-gap: .3rem;
 }
 .hybrid-project .gdf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 44px;
-  padding: .45em 1.1em;
-  border-radius: 999px;
-  background: #363636;
-  color: #fff;
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-primary);
   font-size: .95rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
-  transition: background-color .2s ease;
+}
+.hybrid-project .gdf-btn > i,
+.hybrid-project .gdf-btn > svg {
+  display: none;
 }
 .dark-mode .hybrid-project .gdf-btn {
-  background: #373e47;
+  background: transparent;
+  color: var(--theme-primary);
 }
 .hybrid-project .gdf-btn:hover {
-  background: var(--theme-primary);
-  color: #fff;
+  background: transparent;
+  color: var(--theme-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hybrid-project .gdf-btns > :not(:first-child)::before {
+  content: "\00b7";
+  display: inline-block;
+  margin: 0 .48rem;
+  color: var(--text-secondary);
   text-decoration: none;
+  pointer-events: none;
 }
 .hybrid-project .project-summary {
   max-width: 850px;
@@ -376,7 +392,7 @@
   .hybrid-project { --project-gutter: 14px; }
   .hybrid-project .gdf-section { padding-block: 1.25rem; }
   .hybrid-project .gdf-hero { padding-top: 1.5rem; }
-  .hybrid-project .gdf-btn { font-size: .85rem; padding-inline: .85rem; }
+  .hybrid-project .gdf-btn { font-size: .92rem; padding-inline: 0; }
   .hybrid-project .comparison-grid { gap: 6px; }
   .hybrid-project .comparison-grid h3 { font-size: .86rem; }
   .hybrid-project .planar-scenario a { max-width: 280px; }

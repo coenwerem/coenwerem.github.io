@@ -141,39 +141,56 @@
   background-clip: text;
 }
 
-/* Link buttons */
+/* Inline resource links (matching homepage headline links) */
 .edf-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 0;
+  row-gap: 0.3rem;
   justify-content: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 .edf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.45em 1.1em;
-  border-radius: 999px;
-  background-color: #363636;
-  color: #fff;
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-primary);
   font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+}
+.edf-btn > i,
+.edf-btn > svg {
+  display: none;
 }
 .edf-btn:hover {
-  background-color: var(--theme-primary);
-  color: #fff;
-  text-decoration: none;
+  background: transparent;
+  color: var(--theme-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-/* The color repeats here because the sitewide .dark-mode a rule outranks
-   .edf-btn on specificity and would paint the label theme blue. */
 .dark-mode .edf-btn {
-  background-color: #373e47;
-  color: #fff;
+  background: transparent;
+  color: var(--theme-primary);
 }
 .dark-mode .edf-btn:hover {
-  background-color: var(--theme-primary);
-  color: #fff;
+  background: transparent;
+  color: var(--theme-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.edf-btns > :not(:first-child)::before {
+  content: "\00b7";
+  display: inline-block;
+  margin: 0 0.48rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  pointer-events: none;
 }
 
 /* Teaser equivariance strip. The Input to Baseline to EquiDexFlow row only
@@ -676,7 +693,7 @@ img, video { max-width: 100%; height: auto; }
   .edf-section { padding: 1.5rem var(--site-gutter); }
   .method-steps { grid-template-columns: 1fr; }
   .key-results { grid-template-columns: 1fr; max-width: 360px; }
-  .edf-btn { padding: 0.4em 0.9em; font-size: 0.9rem; }
+  .edf-btn { padding: 0; font-size: 0.92rem; }
 
   .teaser-equivariance { gap: 0.2rem; padding: 0.35rem; }
   .teaser-panel img { width: 60px; height: 60px; }
