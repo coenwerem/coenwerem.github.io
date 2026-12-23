@@ -563,7 +563,7 @@ details.more > .more-body > :last-child { margin-bottom: 0; }
 }
 .stage video, .stage img { width: 100%; height: 100%; object-fit: contain; background: var(--stage); }
 .stage--video {
-  width: min(100%, calc(min(540px, 68vh) * var(--vw, 16) / var(--vh, 9)));
+  width: 100%;
   aspect-ratio: var(--vw, 16) / var(--vh, 9);
   margin: 0 auto;
 }
@@ -627,7 +627,7 @@ details.more > .more-body > :last-child { margin-bottom: 0; }
 .thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px auto 0; padding: 0; }
 .thumb {
   appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer;
-  width: 104px; display: grid; gap: 6px; justify-items: center;
+  width: 108px; display: grid; gap: 6px; justify-items: center;
   font: 400 12px/1.25 var(--sans); color: var(--ink-3); text-align: center;
 }
 .thumb img {
@@ -853,13 +853,17 @@ html.dark-mode .arch-tag, html.dark-mode ::selection { color: #10151a; }
 .copy.is-done { background: transparent; border: 0; color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- Footer ---------- */
-.foot { background: #171b1e; color: #a1a1aa; padding: 44px var(--gutter); font-size: 14px; }
+.foot { background: var(--bg); color: var(--ink-3); border-top: 1px solid var(--line); padding: 34px var(--gutter) 44px; font-size: 14px; }
+@media (min-width: 1024px) {
+  body.caron-layout .foot { padding-left: 0; padding-right: 0; }
+}
 .foot-inner { max-width: var(--wide); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
-.foot a { color: #d9dedb; text-decoration: none; }
-.foot a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); }
-.foot nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.foot small { display: inline-block; margin-top: 6px; font-size: 13px; color: #8b8b94; }
-.foot small a { text-decoration: underline; text-decoration-color: #5a6068; text-underline-offset: 3px; }
+.foot a { color: var(--accent-ink); text-decoration: none; }
+.foot a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot small { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+.foot small a { color: var(--accent-ink); text-decoration: none; }
+.foot small a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Lightbox ---------- */
 .lightbox {

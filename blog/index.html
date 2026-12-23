@@ -85,7 +85,7 @@
         <article class="blog-card">
           <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab controlled by an embedded TensorRT engine" loading="lazy"></a>
           <div>
-            <p class="blog-meta"><time datetime="2026-12-21">December 21, 2026</time></p>
+            <p class="blog-meta">Clinton Enwerem and Saleh Kemal &middot; <time datetime="2026-12-21">December 21, 2026</time></p>
             <h2><a href="orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h2>
             <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs face two failure modes on unified-memory embedded SoCs: backend-specific FP16 compilation divergence and tail-latency spikes when camera decode contends with inference for shared memory bandwidth. This note covers cross-version TensorRT numerical verification, shared-memory contention profiling under dual-camera load, and closed-loop 500 Hz simulation testing for a 26-DoF bimanual ACT policy; on an 8 GB Jetson Orin NX, we record 4.83&times;10<sup>&minus;3</sup> rad maximum FP16 trajectory error (compared with a 0.765 rad desktop FP16 divergence), 8.54 ms 99th-percentile dual-camera latency, and 4/4 completed insertions at 13.2 W.</p>
           </div>
@@ -93,7 +93,7 @@
         <article class="blog-card">
           <a href="orin-nx-curobo-dexreach/"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, test object, ZED camera, and Jetson Orin NX in the workcell" loading="lazy"></a>
           <div>
-            <p class="blog-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
+            <p class="blog-meta">Clinton Enwerem &middot; <time datetime="2026-12-02">December 2, 2026</time></p>
             <h2><a href="orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h2>
             <p>Running GPU motion planners and contact-constrained safety filters onboard a robot requires ahead-of-time CUDA artifacts matched to the target architecture and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for DexReach on an 8 GB Jetson Orin NX; relative to a workstation GPU reference, we record matched motion-planning solve rates within 3.3 GB RAM, a 2.8&times; reduction in attached-payload filtering latency, and closed-loop physical 26-DoF dual-arm manipulation around moving obstacles.</p>
           </div>
