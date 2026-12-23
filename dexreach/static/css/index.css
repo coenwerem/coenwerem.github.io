@@ -867,10 +867,13 @@ html.dark-mode .arch-tag, html.dark-mode ::selection { color: #10151a; }
 
 /* ---------- Lightbox ---------- */
 .lightbox {
-  position: fixed; inset: 0; z-index: 300; display: none; place-items: center;
-  padding: 4vmin; background: rgba(18, 21, 24, 0.92); cursor: zoom-out;
+  position: fixed; inset: 0; z-index: 12000; display: none; place-items: center;
+  padding: 4vmin; background: rgba(11, 14, 18, 0.94);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  cursor: zoom-out;
 }
 .lightbox.is-open { display: grid; }
+body:has(.lightbox.is-open) { overflow: hidden; }
 .lightbox img { max-width: 94vw; max-height: 88vh; width: auto; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
 .lightbox-close {
   position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 999px;
