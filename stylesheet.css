@@ -3427,8 +3427,9 @@ h2[id] { scroll-margin-top: 6rem; }
 .home-bio-section { padding-top: 4.5rem; padding-bottom: 1.5rem; }
 .home-hero-top {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 132px;
-  column-gap: 1.5rem;
+  grid-template-columns: 132px minmax(0, max-content) 132px;
+  justify-content: center;
+  column-gap: 1.35rem;
   align-items: center;
 }
 .home-bio-header { text-align: center; min-width: 0; }
@@ -3468,7 +3469,11 @@ h2[id] { scroll-margin-top: 6rem; }
   box-shadow: var(--shadow-sm);
   margin-inline: auto;
 }
-.home-hero-rule { margin: 1.25rem 0 0.85rem; }
+.headhr.home-hero-rule,
+.dark-mode .headhr.home-hero-rule {
+  padding-bottom: 0;
+  margin: 0.65rem 0 0.7rem;
+}
 .home-bio-copy { min-width: 0; }
 .home-bio-copy .home-availability { margin-top: 0; }
 .home-bio-mascot {
