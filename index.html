@@ -34,7 +34,7 @@
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="stylesheet.css?v=20261223-theme">
+  <link rel="stylesheet" href="stylesheet.css?v=20261223-layout">
 </head>
 
 <body>
@@ -44,39 +44,36 @@
 <div class="page-container">
   <div class="content-wrap site-content">
     <section id="home-bio" class="home-bio-section">
-      <div class="home-bio-layout">
-        <div class="home-bio-copy">
-          <div class="home-bio-header">
-            <h1 class="home-bio-name">Clinton Enwerem</h1>
-            <p class="home-bio-tagline">Robotics Research Engineer (Dexterous Manipulation &amp; Edge-Native Physical AI)</p>
+      <div class="home-hero-top">
+        <div class="home-bio-header">
+          <h1 class="home-bio-name">Clinton Enwerem</h1>
+          <p class="home-bio-tagline">Robotics Research Engineer (Dexterous Manipulation &amp; Edge-Native Physical AI)</p>
+          <div class="home-hero-links" aria-label="Primary links">
+            <a class="home-quick-link home-quick-link--primary" href="data/resume/Clinton_Enwerem_Resume.pdf?v=20261222-rla" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>R&eacute;sum&eacute; (PDF)</span></a>
+            <a class="home-hero-link" id="contact-email" href="#"><i class="fa fa-envelope" aria-hidden="true"></i><span>Email</span></a>
+            <a class="home-hero-link" href="https://www.linkedin.com/in/clinton-enwerem-191ab133a" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+            <a class="home-hero-link" href="https://github.com/coenwerem" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+            <a class="home-hero-link" href="https://scholar.google.com/citations?hl=en&user=fnsAFv8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
+            <span class="home-hero-location"><i class="fas fa-location-dot" aria-hidden="true"></i><span>United States</span></span>
           </div>
-          <p class="headhr"></p>
+        </div>
+        <div class="home-hero-portrait">
+          <div id="profile-img" class="bio-image-container">
+            <img class="bio-image hoverZoomLink" alt="Clinton Enwerem profile photo" src="images/CE-web-square.png">
+          </div>
+        </div>
+      </div>
+      <p class="headhr home-hero-rule"></p>
+      <div class="home-hero-body">
+        <div class="home-bio-copy">
           <p class="home-availability"><span class="home-availability-highlight">Open to <strong>Robotics Research Scientist</strong>, <strong>Research Engineer</strong>, and <strong>Robotics Software Engineer</strong> roles in robot learning, dexterous manipulation, motion planning and control, physics simulation, and edge robotics systems.</span></p>
           <p class="bd-text">I develop control algorithms and robotics software for contact-rich dexterous grasping and bimanual manipulation under uncertain object pose, friction, and contact conditions. My work spans GPU-accelerated whole-body grasp and contact-aware motion generation (cuRobo, Warp, Isaac Lab, Newton), online safety filtering and compiled TensorRT/ONNX policy deployment from desktop GPUs to an 8 GB Jetson Orin NX, and ROS 2 and C++ hardware integration (<span class="tt">ros2_control</span>, SocketCAN, MoveIt 2, MuJoCo, and Drake) across dual-arm and multifingered platforms.</p>
           <p class="bd-text">I recently completed my Ph.D. in Electrical and Computer Engineering at the University of Maryland (December 2026), advised by Professors <a href="https://johnbaras.com/" target="_blank" rel="noopener">John S. Baras</a> and <a href="https://calinbelta.com/" target="_blank" rel="noopener">Calin Belta</a> in the <a href="https://isr.umd.edu/" target="_blank" rel="noopener">Institute for Systems Research</a>, <a href="https://exact.umd.edu/" target="_blank" rel="noopener">EXACT</a> lab, and <a href="https://robotics.umd.edu" target="_blank" rel="noopener">Maryland Robotics Center</a>, where I received the <a href="https://robotics.umd.edu/node/1367" target="_blank" rel="noopener">Microsoft Diversity in Robotics and Autonomy PhD Fellowship</a> and the UMD Dean&rsquo;s Fellowship. Previously, I engineered mobile-robot electronics and ROS software at Kognitive Robotics and worked on visual SLAM, navigation, and control firmware at <a href="https://www.rainigeria.com" target="_blank" rel="noopener">RAIN</a> after earning a B.Eng. in Electrical Engineering (First-Class Honors) from the University of Nigeria.</p>
         </div>
-        <div class="home-bio-profile">
-          <div id="profile-img" class="bio-image-container">
-            <img class="bio-image hoverZoomLink" alt="Clinton Enwerem profile photo" src="images/CE-web-square.png">
-          </div>
-          <!-- Contact Info -->
-          <div class="addr-box">
-            <p class="addr-header">Contact</p>
-            <p class="addr-text">United States</p>
-            <div class="contact-links">
-              <a class="addr-email" id="contact-email" href="#"><i class="fa fa-envelope" aria-hidden="true"></i><span>Email</span></a>
-              <span aria-hidden="true">|</span>
-              <a href="https://www.linkedin.com/in/clinton-enwerem-191ab133a" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
-            </div>
-            <div class="home-quick-links" aria-label="Primary links">
-              <a class="home-quick-link home-quick-link--primary" href="data/resume/Clinton_Enwerem_Resume.pdf?v=20261222-rla" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>R&eacute;sum&eacute; (PDF)</span></a>
-              <a class="home-quick-link" href="https://github.com/coenwerem" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-              <a class="home-quick-link" href="https://scholar.google.com/citations?hl=en&user=fnsAFv8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
-            </div>
-            <a class="home-mascot-link" href="robots.html" aria-label="View robot platforms">
-              <img class="home-mascot-img" src="images/a7-l6-sketch.png" alt="Sketch of RealHand A7-L6 dexterous hand grasping a red cube">
-            </a>
-          </div>
+        <div class="home-bio-mascot">
+          <a class="home-mascot-link" href="robots.html" aria-label="View robot platforms">
+            <img class="home-mascot-img" src="images/a7-l6-sketch.png" alt="Sketch of RealHand A7-L6 dexterous hand grasping a red cube">
+          </a>
         </div>
       </div>
     </section>
@@ -273,7 +270,7 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script src="scripts.js?v=20261223-theme"></script>
+<script src="scripts.js?v=20261223-layout"></script>
 <script src="coming-soon.js?v=20261004" defer></script>
 
 </body>

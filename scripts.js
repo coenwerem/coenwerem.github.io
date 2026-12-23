@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathArray = pathToRoot === './' ? (window.location.pathname.split('/').pop() || 'index.html') : null;
 
   // Fetch the navbar HTML file
-  fetch(pathToRoot + 'navbar.html?v=20261223-theme')
+  fetch(pathToRoot + 'navbar.html?v=20261223-layout')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');

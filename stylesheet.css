@@ -3423,31 +3423,114 @@ h2[id] { scroll-margin-top: 6rem; }
 .robot-component:hover, .robot-component:focus-visible { background: transparent; }
 .robot-component:hover i, .robot-component:focus-visible i { background: rgba(0, 0, 0, .7); }
 
-/* Senior positioning: semantic hero, quick links, selected-work grid, and metadata lines. */
+/* Senior positioning: aligned two-row hero, inline action bar, mascot beside bio, and research publication headers. */
 .home-bio-section { padding-top: 4.5rem; padding-bottom: 1.5rem; }
-.home-bio-header { text-align: center; margin-bottom: 0.75rem; }
-.home-bio-name { margin: 0; font-size: 2.25rem; font-weight: 500; line-height: 1.15; color: var(--text-color); }
-#home-bio .bio-image-container { margin: 0.75rem 0 0; }
-#home-bio .bio-image { display: block; width: 150px; max-width: 150px; aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: center top; border-radius: 10px; box-shadow: var(--shadow-sm); margin-inline: auto; }
-@media (max-width: 768px) {
-  #home-bio .bio-image { width: 136px; max-width: 136px; }
+.home-hero-top,
+.home-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 2rem;
+  align-items: center;
 }
-.home-mascot-link { display: inline-flex; justify-content: center; margin: 1.1rem auto 0; text-decoration: none; }
-.home-mascot-link:hover { text-decoration: none; opacity: 0.92; }
-.home-mascot-img { display: block; width: 168px; max-width: 100%; height: auto; }
-.dark-mode .home-mascot-img { filter: drop-shadow(0 0 1px rgba(244, 244, 245, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)); }
-.navbar-mascot { display: inline-flex; align-items: center; margin-right: 0.75rem; padding: 0; line-height: 0; }
-.navbar-mascot img { display: block; height: 40px; width: auto; }
-.dark-mode .navbar-mascot img { filter: drop-shadow(0 0 1px rgba(244, 244, 245, 0.5)); }
-.navbar-mascot:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; border-radius: 4px; }
+.home-hero-body { align-items: start; }
+.home-bio-header { text-align: left; min-width: 0; }
+.home-bio-name { margin: 0; font-size: 2.35rem; font-weight: 500; line-height: 1.12; color: var(--text-color); }
+.home-bio-tagline { margin: 0.45rem 0 0; font-size: 1.02rem; line-height: 1.4; color: var(--text-secondary); }
+.home-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.05rem;
+  margin-top: 0.95rem;
+}
+.home-hero-link,
+.home-hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.home-hero-link { color: var(--text-color); font-weight: 500; text-decoration: none; }
+.home-hero-link:hover { color: var(--theme-primary); text-decoration: none; }
+.home-hero-location { color: var(--text-secondary); font-size: 0.86rem; }
+.home-hero-portrait { display: flex; justify-content: center; }
+#home-bio .bio-image-container { margin: 0; }
+#home-bio .bio-image {
+  display: block;
+  width: 136px;
+  max-width: 136px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  margin-inline: auto;
+}
+.home-hero-rule { margin: 1.25rem 0 0.85rem; }
+.home-bio-copy { min-width: 0; }
+.home-bio-copy .home-availability { margin-top: 0; }
+.home-bio-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  min-width: 0;
+}
+.home-mascot-link { display: inline-flex; justify-content: center; text-decoration: none; }
+.home-mascot-link:hover { text-decoration: none; opacity: 0.9; }
+.home-mascot-img { display: block; width: 196px; max-width: 100%; height: auto; }
+.dark-mode .home-mascot-img { filter: drop-shadow(0 0 1px rgba(244, 244, 245, 0.45)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)); }
 .home-quick-links { display: flex; flex-direction: column; gap: 0.45rem; width: 100%; max-width: 220px; margin: 0.85rem auto 0; font-family: "CMU Sans Serif", sans-serif; }
-#home-bio .addr-box .home-quick-links a { font-family: "CMU Sans Serif", sans-serif; font-size: 0.9rem; line-height: 1.3; }
-.home-quick-link { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.4rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-color); font-weight: 600; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.home-quick-link { display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; padding: 0.34rem 0.72rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-color); font-size: 0.88rem; font-weight: 600; line-height: 1.25; text-decoration: none; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease; }
 .home-quick-link:hover { border-color: var(--theme-primary); color: var(--theme-primary); text-decoration: none; }
 .home-quick-link--primary { background: var(--theme-primary); border-color: var(--theme-primary); color: #fff; }
 .home-quick-link--primary:hover { opacity: 0.92; color: #fff; }
 .dark-mode .home-quick-link--primary { color: #0f1720; }
 .dark-mode .home-quick-link--primary:hover { color: #0f1720; }
+@media (max-width: 768px) {
+  .home-bio-section { padding-top: 3.75rem; }
+  .home-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.95rem;
+  }
+  .home-hero-portrait { order: -1; }
+  #home-bio .bio-image { width: 112px; max-width: 112px; }
+  .home-bio-header { text-align: center; }
+  .home-hero-links { justify-content: center; gap: 0.45rem 0.85rem; }
+  .home-hero-body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.15rem;
+  }
+  .home-mascot-img { width: 156px; }
+}
+
+.pub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+}
+.pub-section-head .sub-heading { float: none; position: static; top: 0; margin: 0; }
+#preprints, #peer-reviewed { scroll-margin-top: 5.5rem; }
+.pub-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 60px;
+  gap: 0.22rem;
+}
+.pub-badge-col .venue-badge { width: 100%; }
+.pub-month {
+  font-size: 0.72rem;
+  line-height: 1.15;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 @font-face {
   font-family: 'CMU Typewriter Text';
