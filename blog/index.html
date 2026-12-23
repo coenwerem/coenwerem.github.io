@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Notes | Clinton Enwerem</title>
-  <meta name="description" content="Engineering notes on GPU robotics software, TensorRT edge policy deployment, grasp planning, and embedded systems profiling.">
+  <meta name="description" content="Engineering notes on compiling and serving learned visuomotor policies, GPU motion planning, online safety filtering, and profiling on resource-constrained onboard compute.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/">
   <meta property="og:title" content="Engineering Notes | Clinton Enwerem">
-  <meta property="og:description" content="Technical walkthroughs and benchmark reports on GPU robotics software, TensorRT edge policy deployment, grasp planning, and embedded execution.">
+  <meta property="og:description" content="Systems evaluations on compiling, profiling, and running learned policies, GPU motion planners, and online safety filters on embedded processors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/blog/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
@@ -24,9 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../stylesheet.css?v=20261223-consistency">
-  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-consistency">
-  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-consistency">
+  <link rel="stylesheet" href="../stylesheet.css?v=20261223-editorial">
+  <link rel="stylesheet" href="../gdf/static/css/gdf.css?v=20261223-editorial">
+  <link rel="stylesheet" href="./static/css/blog.css?v=20261223-editorial">
 </head>
 <body class="blog-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
@@ -34,24 +34,24 @@
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero caron-page-head">
       <h1 class="caron-page-title">Engineering Notes</h1>
-      <p class="caron-page-lede">Systems evaluations on GPU robotics software, TensorRT policy deployment, grasp planning, and embedded execution.</p>
+      <p class="caron-page-lede">Systems evaluations on compiling, profiling, and running learned policies, GPU motion planners, and online safety filters on resource-constrained onboard compute.</p>
     </header>
     <main id="main">
       <section class="blog-list" aria-label="Posts">
         <article class="blog-card">
-          <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab controlled by a Jetson Orin NX TensorRT engine" loading="lazy"></a>
+          <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab controlled by an embedded TensorRT engine" loading="lazy"></a>
           <div>
             <p class="blog-meta"><time datetime="2026-12-21">December 21, 2026</time></p>
-            <h2><a href="orin-nx-tensorrt-act-deployment/">Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX</a></h2>
-            <p>Cross-generation TensorRT precision verification (TRT 10.3 on <span class="tt">sm_87</span> vs. TRT 11.5 on <span class="tt">sm_120</span>), LPDDR5 memory-contention profiling under dual-camera load, and 4/4 closed-loop 500 Hz Isaac Lab validation over ZeroMQ with RTX 5070 Ti comparisons.</p>
+            <h2><a href="orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h2>
+            <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs face two failure modes on unified-memory embedded SoCs: backend-specific FP16 compilation divergence and tail-latency spikes when camera decode contends with inference for shared memory bandwidth. Using a 26-DoF bimanual ACT policy on an 8 GB Jetson Orin NX as a test case, this note audits cross-version TensorRT numerical accuracy, profiles latency under concurrent dual-camera and memory load, and validates closed-loop 500 Hz simulation execution.</p>
           </div>
         </article>
         <article class="blog-card">
-          <a href="orin-nx-curobo-dexreach/"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="A7-L6 robot, test object, ZED camera and Jetson Orin NX in the workcell" loading="lazy"></a>
+          <a href="orin-nx-curobo-dexreach/"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, test object, ZED camera, and Jetson Orin NX in the workcell" loading="lazy"></a>
           <div>
             <p class="blog-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
-            <h2><a href="orin-nx-curobo-dexreach/">Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX</a></h2>
-            <p>Target-specific CUDA artifact export and native ARM64 execution on an 8 GB Jetson Orin NX, with cuRobo benchmarks, DexReach grasp-planning memory profiles, and CPU/GPU safety filtering during physical manipulation.</p>
+            <h2><a href="orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h2>
+            <p>Running GPU motion planners and contact-constrained safety filters onboard a robot requires ahead-of-time CUDA artifacts matched to the target architecture and solver dispatch tailored to limited unified memory and FP64 throughput. Evaluated on an 8 GB Jetson Orin NX against a desktop GPU reference, native ARM64 cuRobo matched workstation solve rates within 3.3 GB RAM, and hybrid CPU/GPU wrench-LP dispatch cut safety-filtering latency by 2.8&times; during physical dual-arm manipulation.</p>
           </div>
         </article>
       </section>
@@ -61,6 +61,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../";</script>
-  <script src="../scripts.js?v=20261223-consistency"></script>
+  <script src="../scripts.js?v=20261223-editorial"></script>
 </body>
 </html>

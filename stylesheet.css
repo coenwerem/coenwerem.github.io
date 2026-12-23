@@ -3335,9 +3335,21 @@ body:has(.robot-demo-dialog[open]) { overflow: hidden; }
 
 /* The web CV uses the portfolio page frame and justifies generated list entries. */
 .cv-web-page .cv-content { padding: 0 0 2rem; max-width: none; }
-.cv-web-page .cv-content :is(p, li, .cv-entry, .cv-entry-season, .cv-role-content) { text-align: justify; }
+.cv-web-page .cv-content :is(p, li, .cv-entry, .cv-entry-season, .cv-role-content) { text-align: justify; line-height: 1.42; }
 .cv-web-page .cv-content :is(.cv-year, .cv-year-season) { text-align: left; flex: 0 0 10.5rem; min-width: 10.5rem; float: none; }
+.cv-web-page .cv-content .subsubsection-heading { margin-bottom: 0.18rem; }
+.cv-web-page .cv-content ul + .subsubsection-heading { margin-top: 0.75rem; }
 .cv-web-page .cv-content li:not(.cv-role-content) { margin-bottom: 0.35rem; }
+.cv-web-page .cv-content li.cv-role-content {
+  position: relative;
+  padding-left: calc(10.5rem + 1rem + 0.9rem);
+  margin-bottom: 0.2rem;
+}
+.cv-web-page .cv-content li.cv-role-content::before {
+  position: absolute;
+  left: calc(10.5rem + 1rem);
+  margin-right: 0;
+}
 .cv-contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); }
 .cv-address { margin: 0 0 0.375rem; line-height: 1.5; }
 .cv-contact-links { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 1.5rem; row-gap: 0; }
@@ -3361,7 +3373,9 @@ body:has(.robot-demo-dialog[open]) { overflow: hidden; }
   .cv-web-page .subsubsection-heading { flex-direction: column; gap: 0.25rem; }
   .cv-web-page .cv-content :is(.cv-year, .cv-year-season) { flex: none; width: auto; min-width: 0; float: none; }
   .cv-web-page .cv-content :is(.cv-entry, .cv-entry-season, .cv-role) { min-width: 0; width: 100%; padding-left: 0; margin-left: 0; }
-  .cv-web-page .cv-content li { margin-bottom: 0.75rem; }
+  .cv-web-page .cv-content li:not(.cv-role-content) { margin-bottom: 0.75rem; }
+  .cv-web-page .cv-content li.cv-role-content { padding-left: 0.9rem; margin-bottom: 0.35rem; }
+  .cv-web-page .cv-content li.cv-role-content::before { left: 0; }
 }
 
 /* Click feedback for publication resources that have not been released. */
@@ -4210,4 +4224,5 @@ body.caron-layout .cv-web-page .caron-page-title { margin-bottom: 0.9rem; }
 }
 
 /* Footer links inherit the 14px footer text size */
-.footer-text a { font-size: inherit; }
+.footer-text a,
+.dark-mode .footer-text a { font-size: inherit; }

@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathToRoot = siteRoot();
 
   // Fetch and load the footer HTML
-  fetch(pathToRoot + 'footer.html?v=20261223-consistency')
+  fetch(pathToRoot + 'footer.html?v=20261223-editorial')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');
@@ -412,10 +412,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (isVideoLink || el.tagName.toLowerCase() === 'video') {
         var source = el.querySelector('source');
         var hasThemePair = Boolean(el.dataset && el.dataset.lightSrc && el.dataset.darkSrc);
+        var lightboxOverride = el.dataset && el.dataset.lightboxSrc;
         var src = isVideoLink ? el.getAttribute('href') :
+          lightboxOverride ? lightboxOverride :
           hasThemePair ? ((isDarkMode() && el.dataset.darkSrc) || el.dataset.lightSrc) :
           (source && source.getAttribute('src')) || el.getAttribute('src');
-        var poster = hasThemePair ?
+        var poster = (el.dataset && el.dataset.lightboxPoster) ? el.dataset.lightboxPoster :
+          hasThemePair ?
           ((isDarkMode() && el.dataset.darkPoster) || el.dataset.lightPoster || '') :
           (el.getAttribute('poster') || '');
         node = document.createElement('video');
@@ -436,7 +439,8 @@ document.addEventListener('DOMContentLoaded', function () {
         s.setAttribute('src', src);
         s.setAttribute('type', 'video/mp4');
         node.appendChild(s);
-        configureDemoPlayback(node, isVideoLink ? (el.dataset.playbackRate || 1) : el.playbackRate);
+        var lightboxRate = (el.dataset && el.dataset.lightboxPlaybackRate) ? el.dataset.lightboxPlaybackRate : null;
+        configureDemoPlayback(node, lightboxRate || (isVideoLink ? (el.dataset.playbackRate || 1) : el.playbackRate));
       } else {
         node = document.createElement('img');
         node.setAttribute('src', el.getAttribute('src'));

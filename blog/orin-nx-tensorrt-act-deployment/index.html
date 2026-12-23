@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX | Clinton Enwerem</title>
-  <meta name="description" content="Systems engineering evaluation of TensorRT compilation, cross-generation precision verification, unified-memory contention profiling, and closed-loop 500 Hz Isaac Lab serving for a dual-camera bimanual policy on an 8 GB Jetson Orin NX versus an RTX 5070 Ti.">
+  <title>Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs | Clinton Enwerem</title>
+  <meta name="description" content="Systems evaluation of learned visuomotor policy compilation on unified-memory embedded SoCs: cross-version TensorRT precision auditing, shared-memory camera contention profiling, and closed-loop 500 Hz Isaac Lab validation using an 8 GB Jetson Orin NX testbed.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/">
-  <meta property="og:title" content="Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX">
-  <meta property="og:description" content="TensorRT precision verification across sm_87 and sm_120, LPDDR5 contention profiling under dual-camera load, and closed-loop 500 Hz Isaac Lab validation on an 8 GB Jetson Orin NX.">
+  <meta property="og:title" content="Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs">
+  <meta property="og:description" content="Cross-version TensorRT precision auditing, shared-memory contention profiling under dual-camera load, and closed-loop 500 Hz simulation validation on a unified-memory embedded SoC.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
-  <meta property="og:image:alt" content="Two-panel plot showing Jetson Orin NX edge latency under sensor contention and cross-generation TensorRT precision audit">
+  <meta property="og:image:alt" content="Two-panel plot showing embedded SoC latency under sensor contention and cross-generation TensorRT precision audit">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX">
-  <meta name="twitter:description" content="TensorRT precision verification across sm_87 and sm_120, LPDDR5 contention profiling under dual-camera load, and closed-loop 500 Hz Isaac Lab validation on an 8 GB Jetson Orin NX.">
+  <meta name="twitter:title" content="Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs">
+  <meta name="twitter:description" content="Cross-version TensorRT precision auditing, shared-memory contention profiling under dual-camera load, and closed-loop 500 Hz simulation validation on a unified-memory embedded SoC.">
   <meta name="twitter:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
   <link rel="icon" type="image/png" href="../../images/favicon/favicon-32x32.png">
   <style>
@@ -29,17 +29,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../stylesheet.css?v=20261223-consistency">
-  <link rel="stylesheet" href="../../gdf/static/css/gdf.css?v=20261223-consistency">
-  <link rel="stylesheet" href="../static/css/blog.css?v=20261223-consistency">
+  <link rel="stylesheet" href="../../stylesheet.css?v=20261223-editorial">
+  <link rel="stylesheet" href="../../gdf/static/css/gdf.css?v=20261223-editorial">
+  <link rel="stylesheet" href="../static/css/blog.css?v=20261223-editorial">
 </head>
 <body class="blog-page">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
   <div id="navbar-placeholder"></div>
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero">
-      <h1 class="gdf-title">Edge Visuomotor Policy Deployment with TensorRT on Jetson Orin NX</h1>
-      <h2 class="gdf-subtitle">Cross-Generation TensorRT Verification, Unified-Memory Contention, and Closed-Loop Edge Validation</h2>
+      <h1 class="gdf-title">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</h1>
+      <h2 class="gdf-subtitle">TensorRT Precision Auditing, Shared-Memory Contention, and Closed-Loop Bimanual Evaluation on Jetson Orin NX</h2>
       <p class="blog-meta"><span class="text-nowrap">Clinton Enwerem</span> &middot; <time datetime="2026-12-21">December 21, 2026</time> &middot; <a href="../">Engineering Notes</a></p>
     </header>
     <main id="main" class="blog-layout">
@@ -59,11 +59,11 @@
       </aside>
       <article class="blog-body">
 <!-- BODY:start -->
-<p>Deploying visuomotor policies onto embedded robotics hardware requires more than low isolated kernel latency. A compiled engine must preserve numerical accuracy across target GPU architectures and TensorRT major versions, stay within tight control-loop deadlines when camera decode and system traffic contend for unified memory, and sustain closed-loop manipulation reliability without carrying training-framework dependencies on the robot. Workstation eager execution establishes none of those operating margins on its own.</p>
-<p>This note summarizes a systems deployment evaluation for a 51.6M-parameter, dual-camera Action Chunking with Transformers (ACT) policy controlling a 26-DoF bimanual manipulator. I compiled portable Open Neural Network Exchange (ONNX) graphs natively with TensorRT on a desktop workstation (RTX 5070 Ti) and an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a>, audited numerical parity on held-out trajectories, profiled latency under controlled sensor-contention loads, and ran closed-loop evaluations against a 500 Hz <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a> PhysX simulation over ZeroMQ. The discussion covers measured runtime behavior, compiler verification, and systems trade-offs, without detailing policy-training algorithms or control formulation.</p>
+<p>Visuomotor manipulation policies are typically trained and evaluated in eager PyTorch on discrete workstation GPUs with dedicated high-bandwidth video memory. Moving a trained policy onto a memory- and power-constrained onboard system-on-chip (SoC) changes two operating conditions at once: graph compilation must preserve numerical accuracy across different GPU architectures and compiler versions, and policy inference must share unified memory bandwidth with live camera decoding and system traffic. Isolated kernel timing on a workstation establishes neither margin.</p>
+<p>To characterize both failure modes on a representative embedded SoC, I evaluated a 51.6M-parameter, dual-camera Action Chunking with Transformers (ACT) policy for a 26-DoF bimanual manipulator across an 8 GB <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/">Jetson Orin NX</a> and an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/">RTX 5070 Ti</a> workstation reference. Starting from a single portable Open Neural Network Exchange (ONNX) graph, I compiled target-native TensorRT engines, audited numerical parity over multi-frame held-out trajectories, measured tail latency as camera and memory contention increased, and ran closed-loop bimanual insertions against a 500 Hz <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a> PhysX simulation over ZeroMQ.</p>
 
 <h2 id="deployment-overview">Deployment Overview and Test Platforms</h2>
-<p>On each target, I compiled a native TensorRT engine from the same portable FP32 ONNX graph. Policy inference ran inside a lightweight TensorRT and ZeroMQ server on both x86_64 and ARM64 hosts, removing training-framework dependencies from the embedded board. On the Jetson Orin NX, I enabled MAXN power mode and locked CPU, GPU, and memory clocks before latency measurement to eliminate dynamic voltage and frequency scaling variance.</p>
+<p>Both targets compiled native TensorRT engines from one portable FP32 ONNX export and served policy queries through a standalone TensorRT and ZeroMQ process on x86_64 and ARM64. Separating the inference runtime from PyTorch and the training environment avoids carrying multi-gigabyte framework dependencies onto the onboard module. Before profiling latency on the Orin NX, I set MAXN power mode and locked CPU, GPU, and external memory controller (EMC) clocks to remove dynamic frequency scaling from the timing measurements.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -133,8 +133,8 @@
 </table></div>
 
 <h2 id="compiler-verification">Cross-Generation Compiler Verification</h2>
-<p>Before trusting latency measurements or connecting an engine to a closed-loop controller, I audited every compiled artifact against reference outputs across multi-frame held-out trajectories instead of single-frame synthetic tensors. The acceptance criterion required maximum absolute joint-command divergence below 5&times;10<sup>&minus;3</sup> rad (0.29&deg;) across all 26 actuated degrees of freedom.</p>
-<p>Multi-frame verification revealed a silent regression on the workstation toolchain. Under TensorRT 11.5 strong typing on the RTX 5070 Ti, an explicitly typed FP16 ONNX graph maintained tight ONNX-level parity (2.8&times;10<sup>&minus;4</sup> rad), yet the compiled TensorRT engines exhibited a 0.765–0.766 rad (43.8&deg;) step-0 output divergence on held-out trajectories at both optimization level 3 and optimization level 5. I rejected both desktop FP16 engines. By contrast, compiling the portable FP32 ONNX graph on the Jetson Orin NX with TensorRT 10.3 FP16 satisfied the accuracy criterion across 165 held-out trajectory frames with a maximum error of 4.83&times;10<sup>&minus;3</sup> rad (0.28&deg;), which is 158&times; tighter than the rejected desktop FP16 builds.</p>
+<p>Before profiling runtime latency or closing the control loop, I checked every compiled engine against eager PyTorch reference outputs over multi-frame held-out trajectories instead of single synthetic input tensors. Acceptance required maximum absolute joint-command error below 5&times;10<sup>&minus;3</sup> rad (0.29&deg;) across all 26 actuated degrees of freedom.</p>
+<p>Trajectory-level verification exposed a silent FP16 regression on the desktop compiler toolchain. Under TensorRT 11.5 strong typing on the RTX 5070 Ti, an explicitly typed FP16 ONNX graph matched PyTorch within 2.8&times;10<sup>&minus;4</sup> rad in ONNX Runtime, yet the compiled TensorRT engines diverged by 0.765–0.766 rad (43.8&deg;) at step 0 on held-out trajectories at optimization levels 3 and 5. Both desktop FP16 engines were rejected. Compiling the portable FP32 ONNX graph on the Jetson Orin NX with TensorRT 10.3 FP16 met the accuracy threshold across all 165 held-out frames, reaching a maximum error of 4.83&times;10<sup>&minus;3</sup> rad (0.28&deg;), 158&times; lower than the rejected desktop FP16 builds.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -197,11 +197,11 @@
 </tbody>
 </table></div>
 
-<p>The practical implication is straightforward: ONNX-level parity and synthetic random-input checks do not detect backend-specific TensorRT compilation regressions. Every engine artifact should pass multi-frame verification on held-out trajectories using its exact target GPU and runtime version before entering hardware or simulation control loops.</p>
+<p>ONNX-level parity checks and random-tensor smoke tests therefore miss backend-specific TensorRT kernel fusion and precision regressions. Each compiled engine must pass trajectory verification on its target GPU architecture and runtime version before entering a simulation or hardware control loop.</p>
 
 <h2 id="memory-contention">Unified-Memory Contention and Local vs. Remote Execution</h2>
-<p>Unlike a discrete desktop GPU with dedicated video memory, the Jetson Orin NX shares LPDDR5 memory across the CPU, GPU, and media engines. Camera decode, image encoding, and concurrent memory traffic therefore compete directly with policy inference for external memory controller (EMC) bandwidth, not streaming multiprocessor compute alone.</p>
-<p>To quantify this contention, I swept both Orin NX engines across four conditions (300 iterations per condition) while recording board telemetry with tegrastats: isolated GPU execution (C0), idle end-to-end preprocessing and inference (C1), concurrent dual-camera decode and JPEG processing (C2a), and dual-camera load combined with sustained shared LPDDR5 EMC traffic (C2b).</p>
+<p>Discrete desktop GPUs isolate model weights and activations in dedicated GDDR memory, whereas embedded SoCs share one LPDDR5 pool across CPU cores, GPU streaming multiprocessors, and hardware media engines. On a unified-memory module, camera decoding, image preprocessing, and background memory traffic compete directly with policy inference for memory-controller bandwidth.</p>
+<p>To measure how shared-memory traffic affects tail latency, I profiled the FP32 and FP16 Orin NX engines over 300 iterations in four operating regimes while logging board telemetry with <code>tegrastats</code>: isolated GPU kernel execution (<code>C0</code>), end-to-end preprocessing and inference on an otherwise idle board (<code>C1</code>), inference running alongside dual-camera decoding and JPEG processing (<code>C2a</code>), and dual-camera load combined with sustained shared LPDDR5 memory traffic (<code>C2b</code>).</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
@@ -307,8 +307,8 @@
 </tbody>
 </table></div>
 
-<p>Under heavy memory contention (C2b), GPU utilization dropped sharply, from 63.9% to 33.3% for FP16 and from 76.9% to 56.4% for FP32, while 99th-percentile latency rose 5.8–7.3&times;. Because the engine was compute-idle and memory-starved, isolated median benchmarks understate tail latency on unified-memory SoCs. Halving engine weight footprint from 133 MB to 67 MB via FP16 eased LPDDR5 pressure enough to reduce dual-camera (C2a) p99 latency by 2.2&times; (19.09 to 8.54 ms), save 2.06 W at idle, and keep C2b p99 inside a 50 ms (20 Hz) deadline (48.55 vs. 56.33 ms; 99.7% vs. 96.7% on-time).</p>
-<p>Local execution also outperformed remote offloading by a wide margin. Serving the 67 MB FP16 engine onboard (6.16–8.54 ms across C1–C2a) ran roughly 15&times; faster than offloading uncompressed 345 KB dual-RGB frames over a wide-area network link, which measured 91–94 ms median and 149–256 ms p99 round-trip latency.</p>
+<p>Sustained memory contention starved the GPU for bandwidth instead of saturating compute: under <code>C2b</code>, mean GPU utilization fell from 63.9% to 33.3% for FP16 and from 76.9% to 56.4% for FP32 as 99th-percentile latency rose 5.8–7.3&times;. Isolated median kernel timings consequently understate worst-case control latency on unified-memory SoCs. Halving weight memory from 133 MB to 67 MB with FP16 reduced memory-bus pressure enough to cut dual-camera (<code>C2a</code>) p99 latency by 2.2&times; (19.09 to 8.54 ms), lower idle board power by 2.06 W, and keep heavy-contention (<code>C2b</code>) p99 latency within a 50 ms (20 Hz) control budget.</p>
+<p>Onboard execution also avoided network transport penalties. Serving the 67 MB FP16 engine locally (6.16–8.54 ms across <code>C1</code>–<code>C2a</code>) ran roughly 15&times; faster than streaming uncompressed 345 KB dual-RGB frames over a wide-area network link (91–94 ms median, 149–256 ms p99 round-trip latency).</p>
 
 <figure>
   <img src="static/img/edge_trt_contention_and_parity.png" alt="Two-panel bar chart showing Jetson Orin NX latency under sensor and LPDDR5 contention and cross-generation TensorRT precision error" loading="lazy">
@@ -359,7 +359,7 @@
 </tbody>
 </table></div>
 
-<p>Across 3,987 tegrastats samples collected during the four live episodes, the 8 GB Orin NX averaged 13.21 W (13.74 W peak), 3,440 MB whole-board RAM, 75.9% CPU utilization under concurrent dual-camera load, and 58.4&deg;C GPU temperature (63.5&deg;C junction). Qualified dwell times remained closely aligned across all three backends (10.72–12.18 s eager PyTorch, 11.81–12.19 s desktop TRT TF32, and 12.08–12.55 s Orin NX FP16).</p>
+<p>Across 3,987 <code>tegrastats</code> samples during the four live episodes, the embedded module remained thermally stable (63.5&deg;C peak junction temperature) and well below its 8 GB memory ceiling without throttling. Qualified insertion dwell times also matched closely across backends (10.72–12.18 s for eager PyTorch, 11.81–12.19 s for desktop TensorRT TF32, and 12.08–12.55 s for Orin NX FP16), confirming that FP16 quantization and LAN serving did not alter closed-loop task timing.</p>
 
 <figure>
   <img src="static/img/closed_loop_bimanual_keyframes.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab: open lid, grasp and lift, hold and insert, and dwell clear" loading="lazy">
@@ -377,8 +377,8 @@
 </figure>
 
 <h2 id="systems-takeaways">Systems-Level Deployment Takeaways</h2>
-<p>Beyond compiler verification and memory profiling, reliable closed-loop execution depended on interface alignment between simulation and physical actuators: matching gravity-loading behavior across uncompensated simulated PD actuators and gravity-compensated hardware servos, and enforcing bounded step-to-step command transitions across joints before commands reach the robot. Without matching those boundary conditions, even a numerically exact compiled engine degrades once placed inside a feedback loop.</p>
-<p>Finally, policy architecture strongly constrains real-time edge headroom. Under the same 26-DoF workstation evaluation across 2,725 live queries, the compiled single-pass ACT engine ran at 1.82 ms median and achieved 4/4 closed-loop insertions, compared with 32.25 ms median (17.7&times; slower) and 0/4 insertions for an iterative 16-step DDIM diffusion policy. For multi-arm dexterous systems operating under tight onboard memory and thermal budgets, single-pass compiled inference leaves substantially more margin for perception, safety filtering, and communication jitter. For the companion motion-planning and online safety-filter evaluation on the same Orin NX module, see <a href="../orin-nx-curobo-dexreach/">Edge Motion Planning and Safety Filtering on an 8 GB Jetson Orin NX</a>.</p>
+<p>Compiler parity and bounded inference latency are necessary but not sufficient for closed-loop transfer. Reliable execution also required matching actuator boundary conditions between uncompensated simulated PD controllers and gravity-compensated physical servos, together with per-step joint-command rate limiting before targets reach the actuators. When actuator loading or step-transition bounds mismatch across environments, even a numerically exact engine degrades in closed loop.</p>
+<p>Model architecture further dictates real-time headroom on embedded processors. In the same 26-DoF workstation evaluation across 2,725 live queries, the single-pass ACT TensorRT engine ran at 1.82 ms median and completed 4/4 insertions, whereas an iterative 16-step DDIM diffusion policy required 32.25 ms median (17.7&times; slower) and completed 0/4 insertions. On power- and memory-constrained onboard modules, single-pass action-chunked architectures preserve the timing and memory margin needed to run perception and safety filtering alongside policy inference. For the companion study of onboard GPU motion planning and contact-constrained safety filtering, see <a href="../orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a>.</p>
 <!-- BODY:end -->
       </article>
     </main>
@@ -387,7 +387,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>window.SITE_ROOT="../../";</script>
-  <script src="../../scripts.js?v=20261223-consistency"></script>
+  <script src="../../scripts.js?v=20261223-editorial"></script>
   <script src="../static/js/toc.js?v=20261204-ergo" defer></script>
 </body>
 </html>
