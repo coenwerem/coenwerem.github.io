@@ -360,7 +360,7 @@
           <div class="point">
             <div>
               <h3>Online Safety Filtering, From Workstation to Jetson</h3>
-              <p>An online geodesic-tilt, barrier, and dynamic wrench safety filter maps each teleoperated or learned command to a hardware-admissible increment at control-loop rate.</p>
+              <p>An online geodesic-orientation, barrier, and dynamic wrench safety filter maps each teleoperated or learned command to a hardware-admissible increment at control-loop rate.</p>
               <ul>
                 <li><strong>Physical 26-DoF Bimanual Robot.</strong> Closed-loop tactile-informed vessel relocation around moving obstacles completed on an <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">RTX 5070 Ti</a> (4.3 ms median solve, 24.3 ms round trip) and onboard the 8 GB Orin NX (36.0 ms solve, 54.2 ms round trip).</li>
                 <li><strong>Onboard Perception.</strong> Depth geometry fused onboard the Orin NX in 1.51 s, and visuotactile gating rejected displaced-object closures.</li>
@@ -448,7 +448,7 @@
           <div class="arch-grid">
             <div class="arch-box"><b>Batched GPU Kinematics and SDFs</b>Contact Jacobians $J_i(q)$, gravity $\tau_g(q)$, swept collision spheres, and link hulls</div>
             <div class="arch-box"><b>Visuotactile Acquisition Gate</b>Post-closure RGB-D capture $d_{xy}\le\delta_{xy}$ and opposing fingertip tactile thresholds</div>
-            <div class="arch-box"><b>Online Tilt, Barrier, and Wrench Filter</b>Geodesic $\mathrm{SO}(3)$ cone, null-space CLF–CBF, and 7-vertex wrench LP ($\lambda\ge 1$)</div>
+            <div class="arch-box"><b>Online Orientation, Barrier, and Wrench Filter</b>Geodesic $\mathrm{SO}(3)$ cone, null-space CLF–CBF, and 7-vertex wrench LP ($\lambda\ge 1$)</div>
           </div>
         </div>
       </div>
