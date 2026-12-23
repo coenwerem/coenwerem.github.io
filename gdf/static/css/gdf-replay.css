@@ -22,8 +22,8 @@
   --focus:#5c8fdd;}
 .gdf-scope .gdf-wrap{max-width:var(--site-content-width);margin:0 auto;padding:0 0 72px}
 .gdf-scope .gdf-panelwrap{max-width:var(--site-content-width);margin:0 auto;padding:0}
-.gdf-scope .gdf-mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace}
-.gdf-scope .gdf-eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;text-transform:uppercase;
+.gdf-scope .gdf-mono{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)}
+.gdf-scope .gdf-eyebrow{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);text-transform:uppercase;
   letter-spacing:.14em;font-size:12px;color:var(--ink2);margin:40px 0 10px}
 .gdf-scope h1{font-size:clamp(27px,6vw,34px);line-height:1.15;margin:0 0 6px;text-wrap:balance;font-weight:700}
 .gdf-scope .gdf-subtitle{font-size:clamp(17px,3.4vw,20px);color:var(--ink2);margin:0 0 14px;text-wrap:balance}
@@ -39,7 +39,7 @@
 .gdf-scope .gdf-vid figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
 .gdf-scope .gdf-vid figcaption .gdf-cap-lead{font-weight:700;color:var(--ink)}
 .gdf-scope .gdf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.gdf-scope .gdf-tab{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.03em;
+.gdf-scope .gdf-tab{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:13px;letter-spacing:.03em;
   padding:9px 13px;border:1px solid var(--line);border-radius:4px;background:transparent;
   color:var(--ink2);cursor:pointer;min-height:38px}
 .gdf-scope .gdf-tab[aria-selected="true"]{border-color:var(--blue);color:var(--ink);
@@ -52,18 +52,18 @@
   display:flex;align-items:center;justify-content:center}
 .gdf-scope input[type=range]{flex:1;accent-color:var(--blue);height:34px;margin:0}
 .gdf-scope .gdf-readout{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;
-  font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink2);
+  font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:13px;color:var(--ink2);
   font-variant-numeric:tabular-nums;margin:2px 0 10px}
 .gdf-scope .gdf-modepill{padding:2px 10px;border-radius:99px;font-weight:600;color:var(--ink)}
-.gdf-scope .gdf-legend{display:flex;gap:16px;font-family:ui-monospace,Menlo,monospace;font-size:12px;
+.gdf-scope .gdf-legend{display:flex;gap:16px;font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:12px;
   color:var(--ink2);margin:8px 0 2px;align-items:center}
 .gdf-scope .gdf-chip{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .gdf-scope canvas.gdf-chart{display:block;width:100%}
-.gdf-scope .gdf-chartlabel{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.gdf-scope .gdf-chartlabel{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:12px;color:var(--muted);margin:6px 0 2px}
 .gdf-scope .gdf-runfacts{font-size:14px;color:var(--ink2);margin:10px 2px 0;max-width:none}
 .gdf-scope .gdf-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
 .gdf-scope .gdf-tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.gdf-scope .gdf-tile .v{font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:600;
+.gdf-scope .gdf-tile .v{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:26px;font-weight:600;
   font-variant-numeric:tabular-nums;line-height:1.1}
 .gdf-scope .gdf-tile .k{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
 .gdf-scope .gdf-tablewrap{overflow-x:auto;margin:14px 0}
@@ -71,13 +71,13 @@
 .gdf-scope th, .gdf-scope td{padding:7px 14px 7px 0;text-align:right;border-bottom:1px solid var(--line);
   font-variant-numeric:tabular-nums}
 .gdf-scope th:first-child, .gdf-scope td:first-child{text-align:left}
-.gdf-scope th{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.05em;
+.gdf-scope th{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:12px;letter-spacing:.05em;
   text-transform:uppercase;color:var(--muted);font-weight:500}
 .gdf-scope tr.total td{font-weight:700;border-top:1.5px solid var(--ink2)}
 .gdf-scope figure{margin:20px 0}
 .gdf-scope figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
 .gdf-scope figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
-.gdf-scope .gdf-formula{font-family:ui-monospace,Menlo,monospace;font-size:14.5px;background:var(--panel);
+.gdf-scope .gdf-formula{font-family:var(--font-mono, "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);font-size:14.5px;background:var(--panel);
   border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0 16px;
   overflow-x:auto;white-space:nowrap}
 .gdf-scope footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;

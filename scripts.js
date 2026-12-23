@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pathToRoot = siteRoot();
 
   // Fetch and load the footer HTML
-  fetch(pathToRoot + 'footer.html?v=20261221-senior')
+  fetch(pathToRoot + 'footer.html?v=20261223-fonts')
     .then(response => response.text())
     .then(data => {
       const tempDiv = document.createElement('div');

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'CMU Sans Serif', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1350" width="1800" height="1350" font-family="'Open Sans', 'DejaVu Sans', Arial, sans-serif">
   <title>Dual A7-L6 Platform Component Labels and Cup Relocation Direction</title>
   <desc>Callouts identify the RPLIDAR S2 Pro, Dual A7-L6 robot, ZED 2i stereo camera, Jetson Orin NX board, tabletop workspace, initial object position, schematic relocation arrow from left to right, and placement target.</desc>
   <defs>

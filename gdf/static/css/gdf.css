@@ -186,7 +186,7 @@
 /* Overview demonstration and optional full trials. */
 .gdf-scope .gdf-overview {
   margin: 0 0 1rem;
-  font-family: "CMU Sans Serif", sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-color);
 }
 .gdf-overview video {
@@ -377,7 +377,7 @@
 
 /* Ongoing manipulation extensions use the page's typography and theme. */
 .gdf-ongoing {
-  font-family: "CMU Sans Serif", sans-serif;
+  font-family: var(--font-sans);
   scroll-margin-top: 5rem;
 }
 .gdf-ongoing .gdf-wrap {
