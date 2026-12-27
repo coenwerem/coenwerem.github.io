@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function initializeEmailLink() {
   const emailLink = document.getElementById('contact-email');
   if (emailLink) {
-    emailLink.href = ['mailto:', 'enwerem', '@', 'umd', '.', 'edu'].join('');
+    emailLink.href = ['mailto:', 'enwerem', '@', 'terpmail', '.', 'umd', '.', 'edu'].join('');
   }
 }
 if (document.readyState === 'loading') {
