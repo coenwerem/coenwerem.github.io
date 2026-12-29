@@ -7,7 +7,7 @@
   <meta name="description" content="Engineering notes on articulated simulation assets, compiling and serving learned visuomotor policies, GPU motion planning, online safety filtering, and profiling on resource-constrained onboard compute.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/">
   <meta property="og:title" content="Engineering Notes | Clinton Enwerem">
-  <meta property="og:description" content="Systems evaluations on physics-verified simulation assets, compiling and profiling learned policies, GPU motion planners, and online safety filters on embedded processors.">
+  <meta property="og:description" content="Systems evaluations on articulated simulation assets, compiling and profiling learned policies, GPU motion planners, and online safety filters on embedded processors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/blog/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
@@ -88,11 +88,11 @@
           <h2 class="caron-band-title">Notes</h2>
         </div>
         <article class="blog-card">
-          <a href="articulated-sim-assets/"><img src="articulated-sim-assets/static/img/card_thumb.jpg" alt="Four-panel view of a Franka Panda on a holonomic mobile base interacting with a dishwasher, spring-loaded door, and push cart, paired with a collision-geometry overlay" loading="lazy"></a>
+          <a href="articulated-sim-assets/"><img src="articulated-sim-assets/static/img/card_thumb.jpg" alt="Four-panel view of a Franka Panda on a holonomic mobile base interacting with a dishwasher, spring-loaded door, and push cart, paired with a collision-geometry view" loading="lazy"></a>
           <div>
             <p class="blog-meta">Clinton Enwerem &middot; <time datetime="2026-12-29">December 29, 2026</time></p>
             <h2><a href="articulated-sim-assets/">Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation</a></h2>
-            <p>Articulated simulation assets built from visual meshes and uncalibrated joint anchors can look correct while binding, drifting, or skidding under contact. This note describes parametric MJCF generators for corner-pivot hinges, a bistable dishwasher door with rack interlock, and a directional push cart, backed by 49 standalone physics tests and closed-loop 1080p mobile-manipulator rollouts in MuJoCo.</p>
+            <p>Articulated simulation assets built from visual meshes and uncalibrated joint anchors can appear correct while colliding internally, drifting, or slipping under contact. This note covers parametric MJCF generators for corner-pivot hinges, a bistable dishwasher door with rack interlock, and a directional push cart, paired with 49 standalone physics tests and closed-loop mobile-manipulator rollouts in MuJoCo.</p>
           </div>
         </article>
         <article class="blog-card">
@@ -100,15 +100,15 @@
           <div>
             <p class="blog-meta">Clinton Enwerem and Saleh Kemal &middot; <time datetime="2026-12-21">December 21, 2026</time></p>
             <h2><a href="orin-nx-tensorrt-act-deployment/">Compiling and Serving Visuomotor Policies on Unified-Memory Embedded SoCs</a></h2>
-            <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs face two failure modes on unified-memory embedded SoCs: backend-specific FP16 compilation divergence and tail-latency spikes when camera decode contends with inference for shared memory bandwidth. This note covers cross-version TensorRT numerical verification, shared-memory contention profiling under dual-camera load, and closed-loop 500 Hz simulation testing for a 26-DoF bimanual ACT policy; on an 8 GB Jetson Orin NX, we record 4.83&times;10<sup>&minus;3</sup> rad maximum FP16 trajectory error (compared with a 0.765 rad desktop FP16 divergence), 8.54 ms 99th-percentile dual-camera latency, and 4/4 completed insertions at 13.2 W.</p>
+            <p>Visuomotor policies validated in eager PyTorch on discrete desktop GPUs can diverge under FP16 compilation or miss control deadlines when camera traffic contends for shared memory on embedded SoCs. This evaluation covers cross-version TensorRT compilation and shared-memory latency profiling for a 26-DoF bimanual ACT policy running on an RTX 5070 Ti and an 8 GB Jetson Orin NX. The note also reports quantitative results from validation experiments under concurrent dual-camera load on the embedded module that demonstrate successful closed-loop and real-time task execution within the embedded power envelope (13.2 W).</p>
           </div>
         </article>
         <article class="blog-card">
           <a href="orin-nx-curobo-dexreach/"><img src="orin-nx-curobo-dexreach/static/img/workcell.jpg" alt="Dual RealHand A7-L6 robot, test object, ZED camera, and Jetson Orin NX in the workcell" loading="lazy"></a>
           <div>
             <p class="blog-meta">Clinton Enwerem &middot; <time datetime="2026-12-02">December 2, 2026</time></p>
-            <h2><a href="orin-nx-curobo-dexreach/">GPU Motion Planning and Online Safety Filtering on Embedded Compute</a></h2>
-            <p>Running GPU motion planners and contact-constrained safety filters onboard a robot requires ahead-of-time CUDA artifacts matched to the target architecture and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for DexReach on an 8 GB Jetson Orin NX; relative to a workstation GPU reference, we record matched motion-planning solve rates within 3.3 GB RAM, a 2.8&times; reduction in attached-payload filtering latency, and closed-loop physical 26-DoF dual-arm object relocation around dynamic obstacles.</p>
+            <h2><a href="orin-nx-curobo-dexreach/">GPU-Accelerated Motion Planning and Online Safety Filtering on Embedded Compute</a></h2>
+            <p>Running GPU-accelerated motion planners and contact-constrained safety filters onboard a robot requires target-matched CUDA kernels and solver dispatch tailored to limited unified memory and FP64 throughput. This note covers ahead-of-time (AoT) ARM64 CUDA export for native cuRobo and hybrid CPU/GPU safety-filter dispatch for <a href="../dexreach/">DexReach</a> (GPU-native and task-driven multi-fingered grasp and collision-free motion generation library for any embodiment) on an 8 GB Jetson Orin NX. The note also features results showing that the aforementioned AoT export workflow preserves planning success rates, significantly reduces the computation time needed for online post-grasp safety filtering (nearly triple on the xArm7–LEAP embodiment), and enables collision-free and closed-loop physical dual-arm object relocation in workspaces with dynamic obstacles.</p>
           </div>
         </article>
       </section>

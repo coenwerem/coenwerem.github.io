@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation | Clinton Enwerem</title>
-  <meta name="description" content="Engineering note on parametric MJCF asset generation, passive mechanism design, standalone physics tests, and mobile-manipulator contact validation in MuJoCo.">
+  <meta name="description" content="Parametric MJCF generation, passive mechanism design, standalone physics tests, and mobile-manipulator contact evaluation in MuJoCo.">
   <meta name="author" content="Clinton Enwerem">
   <link rel="canonical" href="https://clintonenwerem.com/blog/articulated-sim-assets/">
   <meta property="og:title" content="Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation">
-  <meta property="og:description" content="Parametric MJCF generation, corner-pivot hinges, passive bistability, 49 standalone physics tests, and closed-loop mobile-manipulator validation in MuJoCo.">
+  <meta property="og:description" content="Parametric MJCF generation, corner-pivot hinges, passive bistability, 49 standalone physics tests, and closed-loop mobile-manipulator evaluation in MuJoCo.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://clintonenwerem.com/blog/articulated-sim-assets/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/articulated-sim-assets/static/img/articulated_physics_verification.png">
-  <meta property="og:image:alt" content="Three-panel plot showing dishwasher bistable torque balance, spring-door hinge swing and return, and push-cart rolling parity">
+  <meta property="og:image:alt" content="Three-panel plot showing dishwasher bistable torque balance, spring-door hinge and lever angles, and push-cart rolling parity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation">
-  <meta name="twitter:description" content="Parametric MJCF generation, corner-pivot hinges, passive bistability, 49 standalone physics tests, and closed-loop mobile-manipulator validation in MuJoCo.">
+  <meta name="twitter:description" content="Parametric MJCF generation, corner-pivot hinges, passive bistability, 49 standalone physics tests, and closed-loop mobile-manipulator evaluation in MuJoCo.">
   <meta name="twitter:image" content="https://clintonenwerem.com/blog/articulated-sim-assets/static/img/articulated_physics_verification.png">
   <link rel="icon" type="image/png" href="../../images/favicon/favicon-32x32.png">
   <style>
@@ -143,7 +143,7 @@
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero">
       <h1 class="gdf-title">Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation</h1>
-      <h2 class="gdf-subtitle">Parametric MJCF Generation, Passive Mechanism Design, Standalone Physics Tests, and Mobile-Manipulator Validation</h2>
+      <h2 class="gdf-subtitle">Parametric MJCF Generation, Passive Mechanism Design, Standalone Physics Tests, and Mobile-Manipulator Evaluation</h2>
       <p class="blog-meta"><span class="text-nowrap">Clinton Enwerem</span> &middot; <time datetime="2026-12-29">December 29, 2026</time> &middot; <a href="../">Engineering Notes</a></p>
     </header>
     <main id="main" class="blog-layout">
@@ -156,7 +156,7 @@
     <li><a href="#asset-architecture">Parametric Asset Architecture</a></li>
     <li><a href="#mechanism-mechanics">Passive Mechanism Design</a></li>
     <li><a href="#verification-tests">Standalone Physics Tests</a></li>
-    <li><a href="#mobile-manipulator-validation">Mobile-Manipulator Validation</a></li>
+    <li><a href="#mobile-manipulator-evaluation">Mobile-Manipulator Evaluation</a></li>
     <li><a href="#takeaways">Engineering Takeaways</a></li>
   </ol>
 </nav>
@@ -165,53 +165,53 @@
       <article class="blog-body">
 <!-- BODY:start -->
 <h2 id="overview">Overview</h2>
-<p>Interactive simulation scenes can look correct in static renders while failing under physical contact. Hand-edited XML assets built from visual meshes and uncalibrated joint anchors exhibit recurring defects: mid-plane door hinges bind into jambs after a few degrees of rotation, doors without preload fail to close or hold open, sliding drawers drift without friction loss, and wheeled carts skid sideways without rolling. When controllers or learned policies interact with defective assets, simulation bugs resemble control failures and waste rollout compute.</p>
-<p>We built three articulated assets in <a href="https://mujoco.org/">MuJoCo</a> using parametric MJCF generators paired with standalone physics test suites. Each generator writes an MJCF include file with no robot references, calibrated joint and contact parameters, named task sites, and joint or frame-position sensors. All three assets pass 49 robot-independent checks for equilibrium, bistability, self-binding, rack interlock, directional rolling, and sensor agreement, and we then tested them in closed loop with a 7-DoF Franka Emika Panda mounted on a four-wheeled holonomic mobile base.</p>
+<p>Articulated simulation assets can appear correct in static renders while failing under contact dynamics. Hand-edited XML models built from visual meshes and uncalibrated joint anchors exhibit recurring defects: mid-plane hinges collide with the surrounding jamb or cabinet after a few degrees of rotation, doors without spring preload fail to remain closed, sliding drawers drift without dry friction, and wheeled carts translate laterally without rolling. When controllers or learned policies interact with defective models, physics errors resemble control failures and waste simulation compute.</p>
+<p>We implemented three articulated assets in <a href="https://mujoco.org/">MuJoCo</a> using parametric MJCF generators paired with standalone physics test suites: a dishwasher with a bistable door and prismatic rack, a spring-loaded lever door in pull and push configurations, and a four-wheel push cart. Each generator outputs an MJCF include file with no robot references, calibrated joint and contact parameters, named task sites, and joint or frame-position sensors. All three assets pass 49 robot-independent physics tests covering static equilibrium, bistability, self-collision, rack interlock, directional rolling, and sensor agreement. We then evaluated all three assets in closed loop with a 7-DoF Franka Emika Panda mounted on a four-wheeled holonomic mobile base.</p>
 
 <blockquote class="blog-summary-box">
   <p><strong>Summary of Results</strong></p>
   <p><strong>Standalone physics tests:</strong> <span class="blog-pass-pill">49 / 49 PASS</span> across three assets (16 dishwasher, 24 spring-loaded door across pull and push variants, and 9 push cart) with no robot or policy dependencies.</p>
-  <p><strong>Closed-loop mobile trials:</strong> Each mechanism ran under MuJoCo contact dynamics at <code>dt = 2 ms</code> with no kinematic welds. Dishwasher door settled at <code>1.539 rad</code> with <code>0.360 m</code> rack travel and <code>0.0000 m</code> drift; spring door reached <code>1.018 rad</code> and returned to <code>0.0000 rad</code> with zero self-binding; push cart traveled <code>0.742 m</code> with <code>0.0%</code> wheel slip and parked at <code>0.0000 m/s</code>.</p>
+  <p><strong>Closed-loop mobile-manipulator trials:</strong> All three assets ran under MuJoCo contact dynamics (<code>dt = 2 ms</code>) with no equality welds. The dishwasher door settled at 1.54 rad and the rack reached 0.360 m with less than 0.1 mm drift; the spring-loaded door rotated to 1.02 rad and returned below 0.001 rad with zero self-collisions; the push cart translated 0.742 m with less than 0.1% wheel slip and came to rest below 0.001 m/s.</p>
 </blockquote>
 
 <h2 id="asset-architecture">Parametric Asset Architecture</h2>
-<p>Hand-edited XML files diverge when dimensions, wall thicknesses, or clearances change. Three Python generators (<code>build_dishwasher</code>, <code>build_spring_door</code>, and <code>build_push_cart</code>) produce each MJCF file from physical dimensions, masses, joint stiffnesses, and friction parameters. Any host scene can include the output under <code>compiler angle="radian"</code> and address only the named sites and sensors without referencing internal body hierarchies.</p>
-<p>Separating visual and collision geometry simplifies both rendering and contact inspection. Visual meshes (handles, wire racks, trim, bumpers, indicator LEDs, and cargo boxes) occupy geom <code>group="2"</code> with zero mass, <code>contype="0"</code>, and <code>conaffinity="0"</code>. Collision primitives occupy geom <code>group="3"</code> with physical densities, friction cones, and contact dimensions, allowing MuJoCo to switch between visual renders and collision-geometry overlays from one model definition.</p>
+<p>Hand-edited XML definitions drift out of sync whenever dimensions, wall thicknesses, or clearances change. Three Python generators (<code>build_dishwasher</code>, <code>build_spring_door</code>, and <code>build_push_cart</code>) produce each MJCF file directly from physical dimensions, masses, joint stiffnesses, damping coefficients, and dry friction values. Host scenes include the generated XML under <code>compiler angle="radian"</code> and access only named sites and sensors without coupling to internal body hierarchies.</p>
+<p>Visual geometry and collision geometry remain separated across MuJoCo geom groups. Visual meshes (handles, wire racks, trim, bumpers, indicator lights, and cargo boxes) reside in <code>group="2"</code> with zero mass, <code>contype="0"</code>, and <code>conaffinity="0"</code>. Collision primitives reside in <code>group="3"</code> with physical densities, friction coefficients, and contact dimensions. Toggling between these two groups produces both visual renders and collision-geometry views from one model definition.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Asset</th>
 <th align="left">Passive DoFs</th>
-<th align="left">Key physical parameters</th>
+<th align="left">Physical parameters</th>
 <th align="left">Task sites</th>
 <th align="left">Sensors</th>
 </tr>
 </thead>
 <tbody><tr>
 <td align="left">Dishwasher</td>
-<td align="left">1 hinge + 1 slide (2 DoFs)</td>
-<td align="left">8.0 kg door, <code>k = 12 Nm/rad</code>, <code>q_pre = 0.5 rad</code>, 3.0 kg rack, <code>frictionloss = 2.0 N</code></td>
+<td align="left">1 revolute + 1 prismatic (2 DoFs)</td>
+<td align="left">8.0 kg door, k = 12 Nm/rad, preload 0.5 rad; 3.0 kg rack, dry friction 2.0 N</td>
 <td align="left"><code>dw_door_handle</code>, <code>dw_door_push</code>, <code>dw_rack_pull</code></td>
 <td align="left"><code>dw_door_pos</code>, <code>dw_rack_pos</code></td>
 </tr>
 <tr>
 <td align="left">Spring-loaded door (pull / push)</td>
-<td align="left">1 hinge + 1 lever (2 DoFs)</td>
-<td align="left">22.0 kg panel, <code>k = 15 Nm/rad</code>, <code>q_pre = 0.15 rad</code>, lever <code>k = 3.0 Nm/rad</code></td>
+<td align="left">2 revolute (2 DoFs)</td>
+<td align="left">22.0 kg panel, k = 15 Nm/rad, preload 0.15 rad; lever k = 3.0 Nm/rad</td>
 <td align="left"><code>door_handle_approach</code>, <code>door_handle_far</code>, <code>door_panel_push</code></td>
 <td align="left"><code>door_hinge_pos</code>, <code>door_handle_pos</code></td>
 </tr>
 <tr>
 <td align="left">Push cart</td>
-<td align="left">Free joint + 4 wheel hinges</td>
-<td align="left">18.0 kg platform (~19.5 kg total), <code>r = 0.06 m</code>, <code>condim = 6</code>, <code>frictionloss = 0.3 Nm</code></td>
+<td align="left">Free joint + 4 revolute wheels</td>
+<td align="left">18.0 kg platform (~19.5 kg total), r = 0.06 m, <code>condim="6"</code>, dry friction 0.3 Nm</td>
 <td align="left"><code>cart_handle</code>, <code>cart_base</code></td>
 <td align="left"><code>cart_base_pos</code></td>
 </tr>
 </tbody>
 </table></div>
 
-<p>Computing joint anchors and preload offsets from shared parameters keeps frame clearances symmetric across mirrored variants. Below is the hinge-axis calculation from <code>build_spring_door</code>, which produces both pull and push variants from one function:</p>
+<p>Computing hinge anchors and spring reference offsets from shared scalar parameters preserves clearance symmetry when mirroring hinge side or opening direction. In <code>build_spring_door</code>, the following expressions generate both pull and push variants from one function:</p>
 
 <pre data-lang="python"><code class="language-python"><span class="tok-comment"># +1 places the hinge at +y ("left" viewed from the -x approach side).</span>
 side = <span class="tok-val">1.0</span> <span class="tok-cmd">if</span> hinge_side == <span class="tok-path">"left"</span> <span class="tok-cmd">else</span> <span class="tok-val">-1.0</span>
@@ -226,14 +226,14 @@ hinge_pos_x = open_x * thickness / <span class="tok-val">2.0</span>
 panel_offset_x = -open_x * thickness / <span class="tok-val">2.0</span></code></pre>
 
 <h2 id="mechanism-mechanics">Passive Mechanism Design</h2>
-<p>Three physical mechanisms determine contact behavior across these assets: hinge-frame clearance, gravity-spring bistability paired with rack interlock, and directional wheel rolling. Each mechanism can be sized analytically before tuning solver options.</p>
+<p>Three physical properties govern contact behavior across these assets: hinge-axis placement for self-collision avoidance, gravity-spring bistability coupled with rack contact interlock, and directional rolling resistance for wheeled motion. Each property follows directly from rigid-body mechanics and can be parameterized prior to solver tuning.</p>
 
-<h3 id="corner-pivot-hinges">Corner-Pivot Hinges and Self-Binding</h3>
-<p>Centering a revolute hinge axis on the mid-plane of a finite-thickness door panel causes self-collision. With panel thickness <code>t = 40 mm</code> and frame gap <code>g = 4 mm</code>, rotation around the mid-plane sweeps the rear edge outward by approximately <code>(t/2) sin(q)</code> into the jamb or carcass. Once penetration occurs, the constraint solver applies opposing contact torque and jams the door after a few degrees of rotation.</p>
-<p>Placing the hinge axis at the outer corner of the opening face matches the kinematics of a physical hinge. Every point on the panel moves clear of the jamb or carcass throughout the opening range (<code>0</code> to <code>1.9 rad</code> for the door; <code>0</code> to <code>&pi;/2 rad</code> for the dishwasher). Across all driven opening tests, both door variants and the dishwasher recorded zero self-contacts and <code>0.0000 Nm</code> constraint torque.</p>
+<h3 id="corner-pivot-hinges">Corner-Pivot Hinges and Self-Collision</h3>
+<p>Centering a revolute joint axis on the mid-plane of a finite-thickness door panel induces self-collision. For panel thickness t = 40 mm and frame clearance g = 4 mm, rotation about the mid-plane displaces the rear edge outward by approximately (t/2) sin(q) into the adjacent jamb or cabinet wall. Once contact penetration occurs, constraint torques oppose further rotation and jam the door after a few degrees.</p>
+<p>Placing the hinge axis at the outer corner of the opening face matches the kinematics of a physical hinge. Every point on the panel clears the jamb or cabinet across the full joint range (0 to 1.9 rad for the door; 0 to &pi;/2 rad for the dishwasher). Across all driven opening tests, both door variants and the dishwasher produced zero self-collisions and 0 Nm constraint torque.</p>
 
 <h3 id="bistable-dishwasher">Bistable Spring-Gravity Balance and Rack Interlock</h3>
-<p>Unlike a self-closing room door, a front-loading dishwasher holds stably in two positions: latched shut under spring preload and horizontal on its open stop under gravity. Passive bistability balances the linear hinge spring torque <code>&tau;<sub>s</sub>(q) = k(q + q<sub>pre</sub>)</code> (closing) with gravitational torque about the outer-corner hinge axis:</p>
+<p>Unlike a self-closing room door, a front-loading dishwasher possesses two stable equilibria: closed under spring preload and horizontal on its open limit stop under gravity. Bistability balances the linear closing spring torque &tau;<sub>s</sub>(q) = k(q + q<sub>pre</sub>) with the opening gravitational torque about the corner hinge axis:</p>
 <p style="text-align:center;">
   <math display="inline">
     <msub><mi>&tau;</mi><mi>g</mi></msub><mo>(</mo><mi>q</mi><mo>)</mo>
@@ -242,128 +242,128 @@ panel_offset_x = -open_x * thickness / <span class="tok-val">2.0</span></code></
     <mo>(</mo><msub><mi>r</mi><mi>z</mi></msub><mi>sin</mi><mi>q</mi><mo>&minus;</mo><msub><mi>r</mi><mi>x</mi></msub><mi>cos</mi><mi>q</mi><mo>)</mo>
   </math>
 </p>
-<p>Here <code>m = 8.0 kg</code> is panel mass, <code>r<sub>z</sub> = 0.3875 m</code> is the vertical height of the panel center of mass above the pivot (active length <code>L = 0.765 m</code>), and <code>r<sub>x</sub> = 0.02 m</code> is the inward horizontal offset from the hinge axis. With stiffness <code>k = 12 Nm/rad</code> and preload <code>q<sub>pre</sub> = 0.5 rad</code>, spring closing torque is <code>6.00 Nm</code> at <code>q = 0</code>, plus <code>1.57 Nm</code> of inward gravitational closing torque from the 20 mm offset. Gravity overtakes the spring at <code>0.424 rad</code> (<code>11.09 Nm</code>) on the bare panel model and at <code>0.43 rad</code> with the <code>0.04 kg</code> handle bar. Past crossover, net opening torque peaks at <code>7.38 Nm</code> near <code>1.22 rad</code> and holds the door at <code>q = &pi;/2</code> with a <code>5.56 Nm</code> margin (<code>30.41 Nm</code> gravity compared with <code>24.85 Nm</code> spring).</p>
-<p>Inside the carcass, the prismatic wire rack (<code>3.0 kg</code>, <code>0.45 m</code> travel) couples to the door through rigid-body contact. When the door is closed, a <code>15 N</code> outward force pushes <code>dw_rack_base</code> and <code>dw_rack_lip</code> into the inner face of <code>dw_door_panel</code>, stopping the rack at <code>+0.105 m</code> while preload holds the door at <code>0.000 rad</code>. With the door open, the rack slides to its <code>0.450 m</code> stop and holds with <code>-0.0002 m</code> drift under <code>frictionloss = 2.0 N</code>.</p>
+<p>Here m = 8.0 kg is panel mass, r<sub>z</sub> = 0.3875 m is the vertical offset of the panel center of mass above the hinge axis (active length L = 0.765 m), and r<sub>x</sub> = 0.02 m is the inward horizontal offset from the outer corner. Setting k = 12 Nm/rad and q<sub>pre</sub> = 0.5 rad yields 6.00 Nm of spring closing torque at q = 0, plus 1.57 Nm of inward gravitational closing torque from the 20 mm offset. Gravitational torque exceeds spring torque past the unstable equilibrium at 0.424 rad (11.09 Nm) on the bare panel model, or 0.43 rad when the 0.04 kg handle bar is included. Beyond this equilibrium, net opening torque peaks at 7.38 Nm near 1.22 rad and maintains contact with the open stop at q = &pi;/2 with a 5.56 Nm margin (30.41 Nm gravity compared with 24.85 Nm spring).</p>
+<p>Inside the cabinet, the 3.0 kg prismatic wire rack (0.45 m stroke) interacts with the door solely through rigid-body contact. When the door is closed, a 15 N outward force drives <code>dw_rack_base</code> and <code>dw_rack_lip</code> into the inner face of <code>dw_door_panel</code>, arresting rack displacement at 0.105 m while preload keeps the door closed within 0.001 rad. With the door open, the rack travels to its full 0.450 m limit and remains stationary with 0.2 mm drift under <code>frictionloss = 2.0 N</code>.</p>
 
 <h3 id="directional-wheel-rolling">Directional Wheel Rolling and Breakaway Force</h3>
-<p>Carts modeled as sliding boxes translate sideways under lateral pushes and omit rolling kinematics. In <code>build_push_cart</code>, an <code>18.0 kg</code> platform rides on four passive hinged cylinders (radius <code>r = 0.06 m</code>, total mass approximately <code>19.5 kg</code>) using elliptic <code>condim="6"</code> contact cones and friction coefficients <code>(1.2, 0.005, 0.0001)</code>. Setting <code>wheel_frictionloss = 0.3 Nm</code> per wheel gives a static breakaway force of <code>F<sub>b</sub> = 4 &times; 0.3 / 0.06 = 20 N</code>. Forces below <code>20 N</code> keep the cart stationary; sustained forward pushes above <code>20 N</code> roll the wheels forward, while lateral sliding friction limits sideways displacement to less than 1% of forward travel under identical <code>35 N</code> forces.</p>
+<p>Modeling a wheeled cart as a sliding box allows unconstrained lateral translation and omits rolling kinematics. In <code>build_push_cart</code>, an 18.0 kg platform rests on four passive revolute cylinders (radius r = 0.06 m, total mass approximately 19.5 kg) configured with elliptic <code>condim="6"</code> contact cones and friction coefficients (1.2, 0.005, 0.0001). Applying <code>frictionloss = 0.3 Nm</code> at each wheel joint produces a static breakaway force of F<sub>b</sub> = 4 &times; 0.3 / 0.06 = 20 N. Forces below 20 N leave the cart stationary; sustained forward forces above 20 N produce rolling motion, whereas lateral sliding friction restricts sideways displacement to under 1% of forward travel under identical 35 N loads.</p>
 
 <h2 id="verification-tests">Standalone Physics Tests</h2>
-<p>Debugging contact geometry during full robot rollouts mixes controller tracking error, inverse-kinematics limits, and asset defects in one failure signal. Applying external wrenches through <code>xfrc_applied</code> isolates passive mechanism physics in seconds. Each test script regenerates its MJCF from the Python generator, runs physics assertions, and confirms that named sites and sensors match forward kinematics.</p>
+<p>Diagnosing contact geometry inside full robot rollouts conflates controller tracking error, inverse-kinematics limits, and asset defects in a single failure mode. Applying external forces via <code>xfrc_applied</code> isolates passive mechanism dynamics in seconds. Each test script regenerates its MJCF file from the Python generator, runs physics assertions, and verifies that every named site and sensor agrees with forward kinematics.</p>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
 <th align="left">Test suite</th>
-<th align="right">Checks</th>
-<th align="left">Checks and measured results</th>
+<th align="right">Tests</th>
+<th align="left">Tested properties and measured results</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="left">Dishwasher asset</td>
+<td align="left">Dishwasher</td>
 <td align="right"><span class="blog-kpi-pill">16 / 16</span></td>
-<td align="left">Closed eq. <code>-0.0002 rad</code>; pull opens to <code>+1.571 rad</code>; gravity holds open with <code>0</code> carcass contacts; <code>30 N</code> lift re-closes to <code>-0.0002 rad</code>; closed door blocks rack at <code>+0.105 m</code> via 8 door-rack contacts; open door frees <code>+0.450 m</code> travel with <code>-0.0002 m</code> drift; 3 sites and 2 sensors verified.</td>
+<td align="left">Closed equilibrium within 0.001 rad; pull opens to 1.57 rad; gravity keeps door open after release with 0 cabinet contacts; 30 N lift closes door within 0.001 rad; closed door blocks rack at 0.105 m via 8 door-rack contacts; open door permits 0.450 m travel with 0.2 mm drift; 3 sites and 2 sensors verified.</td>
 </tr>
 <tr>
 <td align="left">Spring-loaded door (pull &amp; push)</td>
 <td align="right"><span class="blog-kpi-pill">24 / 24</span></td>
-<td align="left">12 checks per variant: closed eq. <code>0.0000 rad</code>; spring return from 60% open to <code>0.0000 rad</code>; swing sign (<code>&minus;0.405 m</code> pull, <code>+0.405 m</code> push); lever return to <code>-0.0241 rad</code>; contact drive opens to <code>&plusmn;0.699 rad</code> with <code>0</code> self-contacts and <code>0.0000 Nm</code> constraint torque; 3 sites and 2 sensors verified per variant.</td>
+<td align="left">12 tests per variant: closed equilibrium within 0.001 rad; spring return from 60% open within 0.001 rad; swing direction (&minus;0.405 m pull, +0.405 m push); lever return to &minus;0.024 rad; applied force opens hinge to &plusmn;0.699 rad with 0 self-collisions and 0 Nm constraint torque; 3 sites and 2 sensors verified per variant.</td>
 </tr>
 <tr>
 <td align="left">Push cart</td>
 <td align="right"><span class="blog-kpi-pill">9 / 9</span></td>
-<td align="left">Settles upright (<code>z</code> alignment <code>1.0000</code>, base <code>z = 0.140 m</code>); <code>35 N</code> forward push moves <code>+0.710 m</code> with <code>0.000 m</code> lateral drift; rim travel <code>+0.705 m</code> matches ground travel <code>+0.710 m</code> (0.7% slip); stops at <code>0.0000 m/s</code> after release; identical <code>35 N</code> lateral push moves <code>0.006 m</code>; 2 sites and 1 sensor verified.</td>
+<td align="left">Settles upright (z-axis alignment 1.000, base height 0.140 m); 35 N forward force translates 0.710 m with less than 0.1 mm lateral drift; rim travel 0.705 m matches ground travel 0.710 m (0.7% slip); settles below 0.001 m/s after release; identical 35 N lateral force moves 0.006 m; 2 sites and 1 sensor verified.</td>
 </tr>
 </tbody>
 </table></div>
 
 <figure>
   <img src="static/img/articulated_physics_verification.png" alt="Three-panel plot showing dishwasher bistable torque balance, spring-door hinge and lever angles, and push-cart rolling parity" loading="lazy">
-  <figcaption><strong>Mechanism Torque Balance and Closed-Loop Traces.</strong> (a) Dishwasher torque balance including the 20 mm hinge COM offset: <code>6.0 Nm</code> spring closing preload (plus <code>1.6 Nm</code> inward gravity at <code>q = 0</code>), crossover at <code>0.43 rad</code> (<code>0.42 rad</code> bare panel), and <code>+5.6 Nm</code> open-hold margin at <code>&pi;/2</code>. (b) Closed-loop spring-door lever press (<code>0.717 rad</code>), hinge swing (<code>1.018 rad</code> peak), and return to <code>0.000 rad</code> with zero self-binding. (c) Closed-loop push-cart ground displacement and rear-wheel rim travel <code>r&theta;<sub>w</sub>(t)</code> (<code>0.742 m</code>, <code>0.0%</code> slip, parked at <code>0.000 m/s</code>), with the standalone <code>35 N</code> directional test noted (<code>710 mm</code> forward compared with <code>6 mm</code> lateral).</figcaption>
+  <figcaption><strong>Mechanism Torque Balance and Closed-Loop Responses.</strong> (a) Dishwasher torque balance including the 20 mm hinge center-of-mass offset: 6.0 Nm spring closing preload (plus 1.6 Nm inward gravity at q = 0), unstable equilibrium at 0.43 rad (0.42 rad bare panel), and +5.6 Nm open margin at &pi;/2. (b) Closed-loop spring-door lever deflection (0.717 rad peak), hinge rotation (1.02 rad peak), and return below 0.001 rad with zero self-collisions. (c) Closed-loop push-cart ground displacement and rear-wheel rim travel r&theta;<sub>w</sub>(t) (0.742 m, less than 0.1% slip, settled below 0.001 m/s), alongside the standalone 35 N directional test (710 mm forward compared with 6 mm lateral).</figcaption>
 </figure>
 
-<p>In the push-cart test suite, the excerpt below checks rolling parity and directional resistance using the center-of-mass equivalent wrench of a force at the handle site:</p>
+<p>The excerpt below illustrates how the push-cart test suite evaluates rolling parity and directional resistance using the center-of-mass equivalent wrench of a force applied at the handle site:</p>
 
 <pre data-lang="python"><code class="language-python">dx = data.site_xpos[base][<span class="tok-val">0</span>] - x0
 dwheel = (data.qpos[wadr] - w0) * wheel_r
-check(<span class="tok-path">"wheels roll, no skid"</span>, abs(dwheel - dx) &lt; <span class="tok-val">0.15</span> * abs(dx),
-      f<span class="tok-path">"rim travel {dwheel:+.3f} m vs ground travel {dx:+.3f} m"</span>)
+assert_test(<span class="tok-path">"wheels roll, no slip"</span>, abs(dwheel - dx) &lt; <span class="tok-val">0.15</span> * abs(dx),
+            f<span class="tok-path">"rim travel {dwheel:+.3f} m vs ground travel {dx:+.3f} m"</span>)
 
-<span class="tok-comment"># Release external force and confirm frictionloss parks the chassis.</span>
+<span class="tok-comment"># Remove external force and verify rolling resistance stops the cart.</span>
 data.xfrc_applied[bid] = <span class="tok-val">0.0</span>
 settle(model, data, <span class="tok-val">4.0</span>)
 speed = np.linalg.norm(data.qvel[<span class="tok-val">0</span>:<span class="tok-val">3</span>])
-check(<span class="tok-path">"rolling resistance parks the cart"</span>, speed &lt; <span class="tok-val">0.05</span>, f<span class="tok-path">"speed {speed:.4f} m/s"</span>)
+assert_test(<span class="tok-path">"rolling resistance stops cart"</span>, speed &lt; <span class="tok-val">0.05</span>, f<span class="tok-path">"speed {speed:.4f} m/s"</span>)
 
-<span class="tok-comment"># Apply identical 35 N push laterally to confirm wheel directionality.</span>
+<span class="tok-comment"># Apply identical 35 N lateral force to evaluate directional resistance.</span>
 y0 = data.site_xpos[base][<span class="tok-val">1</span>]
 <span class="tok-cmd">for</span> _ <span class="tok-cmd">in</span> range(int(<span class="tok-val">3.0</span> / model.opt.timestep)):
     push_at_handle(model, data, bid, sid, np.array([<span class="tok-val">0.0</span>, <span class="tok-val">35.0</span>, <span class="tok-val">0.0</span>]))
     mujoco.mj_step(model, data)
 dy_lat = abs(data.site_xpos[base][<span class="tok-val">1</span>] - y0)
-check(<span class="tok-path">"directional, lateral push blocked"</span>, dy_lat &lt; <span class="tok-val">0.15</span> * abs(dx))</code></pre>
+assert_test(<span class="tok-path">"lateral translation blocked"</span>, dy_lat &lt; <span class="tok-val">0.15</span> * abs(dx))</code></pre>
 
-<h2 id="mobile-manipulator-validation">Closed-Loop Mobile-Manipulator Validation</h2>
-<p>Standalone wrench tests confirm passive mechanism dynamics, whereas robot manipulation adds multi-contact grasps, sweeps around swinging panels, and coordinated base motion. We mounted a 7-DoF Franka Emika Panda on a four-wheeled holonomic mobile base (<code>base_x</code>, <code>base_y</code>, and <code>base_yaw</code> planar actuators with synchronized wheel servos) and stepped each task in MuJoCo at <code>dt = 2 ms</code> using implicit-fast integration and elliptic friction cones. All grasps rely on finger-pad friction and form closure with no equality welds.</p>
-<p>Each video shows three synchronized views at 1080p: the visual render (<code>group="2"</code>) on the left, the collision-geometry view (<code>group="3"</code> with contact-point, contact-force, and joint-axis overlays) at upper right, and joint telemetry plots at lower right.</p>
+<h2 id="mobile-manipulator-evaluation">Closed-Loop Mobile-Manipulator Evaluation</h2>
+<p>Standalone force tests isolate passive mechanism behavior, whereas closed-loop manipulation adds multi-finger contact, motion around rotating panels, and coupled base translation. We mounted a 7-DoF Franka Emika Panda on a four-wheeled holonomic mobile base (<code>base_x</code>, <code>base_y</code>, and <code>base_yaw</code> planar actuators with synchronized wheel servos) and stepped each task in MuJoCo at <code>dt = 2 ms</code> using implicit-fast integration and elliptic friction cones. All grasps rely on finger-pad friction and form closure with no equality welds.</p>
+<p>Each video displays visual geometry (<code>group="2"</code>) on the left and collision geometry with contact points, contact forces, and joint axes (<code>group="3"</code>) on the right from the same camera pose.</p>
 
 <figure class="blog-fig--video">
-  <video controls muted loop playsinline preload="metadata" poster="static/img/dishwasher_poster.jpg" aria-label="1080p MuJoCo rollout of a Franka Panda on a holonomic mobile base opening a bistable dishwasher door, moving clear of the open panel, and pulling out the wire rack">
+  <video controls muted loop playsinline preload="metadata" poster="static/img/dishwasher_poster.jpg" aria-label="Side-by-side MuJoCo rollout of a mobile manipulator opening a bistable dishwasher door and pulling out the wire rack, showing visual and collision geometry">
     <source src="static/video/dishwasher_mobile_1080p.mp4" type="video/mp4">
-    <a href="static/video/dishwasher_mobile_1080p.mp4">Download the dishwasher validation video.</a>
+    <a href="static/video/dishwasher_mobile_1080p.mp4">Download the dishwasher evaluation video.</a>
   </video>
-  <figcaption><strong>Dishwasher Rollout (13.0 s).</strong> The mobile manipulator grasps the handle bar, pulls the 8.0 kg door past the <code>0.43 rad</code> crossover while retreating clear of the swing arc, releases so gravity holds the panel at <code>1.539 rad</code>, moves laterally with zero base-door collisions, and pulls the wire rack to <code>0.360 m</code>, where <code>frictionloss</code> holds it at <code>0.0000 m</code> drift.</figcaption>
+  <figcaption><strong>Dishwasher Evaluation (13.0 s).</strong> The mobile manipulator grasps the handle bar, pulls the 8.0 kg door past the 0.43 rad unstable equilibrium while moving backward, releases the door so gravity brings it to 1.54 rad, translates laterally without contacting the door, and pulls the wire rack to 0.360 m, where dry friction arrests drift below 0.1 mm.</figcaption>
 </figure>
 
 <figure class="blog-fig--video">
-  <video controls muted loop playsinline preload="metadata" poster="static/img/spring_door_poster.jpg" aria-label="1080p MuJoCo rollout of a Franka Panda on a holonomic mobile base pressing a spring-loaded door lever, pushing the corner-pivot door open, and releasing so it springs shut">
+  <video controls muted loop playsinline preload="metadata" poster="static/img/spring_door_poster.jpg" aria-label="Side-by-side MuJoCo rollout of a mobile manipulator pressing a spring-loaded door lever and pushing the door open, showing visual and collision geometry">
     <source src="static/video/spring_door_mobile_1080p.mp4" type="video/mp4">
-    <a href="static/video/spring_door_mobile_1080p.mp4">Download the spring-loaded door validation video.</a>
+    <a href="static/video/spring_door_mobile_1080p.mp4">Download the spring-loaded door evaluation video.</a>
   </video>
-  <figcaption><strong>Spring-Loaded Door Rollout (10.0 s).</strong> Contact at the end effector presses the lever handle to <code>0.717 rad</code>, moves onto the push plate, and swings the 22.0 kg panel to <code>1.018 rad</code> using combined arm and base motion. After release, spring preload returns the hinge to <code>0.0000 rad</code> with zero door-frame self-binding.</figcaption>
+  <figcaption><strong>Spring-Loaded Door Evaluation (10.0 s).</strong> The mobile manipulator depresses the lever handle to 0.717 rad, repositions onto the push plate, and pushes the 22.0 kg panel to 1.02 rad using coordinated arm and base motion. After release, spring preload returns the hinge below 0.001 rad with zero self-collisions.</figcaption>
 </figure>
 
 <figure class="blog-fig--video">
-  <video controls muted loop playsinline preload="metadata" poster="static/img/push_cart_poster.jpg" aria-label="1080p MuJoCo rollout of a Franka Panda on a holonomic mobile base grasping a push-cart handle, rolling the cart forward without slip, and releasing it to stop">
+  <video controls muted loop playsinline preload="metadata" poster="static/img/push_cart_poster.jpg" aria-label="Side-by-side MuJoCo rollout of a mobile manipulator grasping a push-cart handle and pushing the cart forward, showing visual and collision geometry">
     <source src="static/video/push_cart_mobile_1080p.mp4" type="video/mp4">
-    <a href="static/video/push_cart_mobile_1080p.mp4">Download the push-cart validation video.</a>
+    <a href="static/video/push_cart_mobile_1080p.mp4">Download the push-cart evaluation video.</a>
   </video>
-  <figcaption><strong>Push Cart Rollout (10.0 s).</strong> A top-down parallel-jaw grasp closes on the handle bar and moves the 19.5 kg cart forward by <code>0.742 m</code>. Rear-wheel rim travel matches ground displacement at <code>0.742 m</code> (<code>0.0%</code> slip) with <code>0.0000 m</code> lateral drift, and releasing the handle stops the cart at <code>0.0000 m/s</code>.</figcaption>
+  <figcaption><strong>Push Cart Evaluation (10.0 s).</strong> The mobile manipulator grasps the handle bar and pushes the 19.5 kg cart forward by 0.742 m. Rear-wheel rim travel matches ground displacement (less than 0.1% slip) with under 0.1 mm lateral drift. After release, rolling resistance stops the cart below 0.001 m/s.</figcaption>
 </figure>
 
 <div class="blog-table-wrap"><table>
 <thead><tr>
-<th align="left">Closed-loop scenario</th>
+<th align="left">Scenario</th>
 <th align="right">Duration (s)</th>
-<th align="left">Primary kinematic outcome</th>
-<th align="left">Stability and contact checks</th>
+<th align="left">Kinematic outcome</th>
+<th align="left">Stability and contact results</th>
 </tr>
 </thead>
 <tbody><tr>
 <td align="left">Dishwasher</td>
 <td align="right">13.0</td>
-<td align="left">Door settled <code>1.539 rad</code>; rack extended <code>0.360 m</code></td>
-<td align="left"><code>0.0000 m</code> rack drift; <code>312.7 N</code> peak contact; <code>0</code> base-door hits</td>
+<td align="left">Door settled 1.54 rad; rack extended 0.360 m</td>
+<td align="left">&lt; 0.1 mm rack drift; 312.7 N peak contact; 0 base-door contacts</td>
 </tr>
 <tr>
 <td align="left">Spring-loaded door (push)</td>
 <td align="right">10.0</td>
-<td align="left">Lever <code>0.717 rad</code>; hinge peak <code>1.018 rad</code></td>
-<td align="left">Returned to <code>0.0000 rad</code>; <code>722.6 N</code> peak contact; <code>0</code> self-bind contacts</td>
+<td align="left">Lever 0.717 rad; hinge peak 1.02 rad</td>
+<td align="left">Returned &lt; 0.001 rad; 722.6 N peak contact; 0 self-collisions</td>
 </tr>
 <tr>
 <td align="left">Push cart</td>
 <td align="right">10.0</td>
-<td align="left">Travel <code>0.742 m</code>; wheel rim <code>0.742 m</code> (<code>0.0%</code> slip)</td>
-<td align="left"><code>0.0000 m</code> max <code>|&Delta;y|</code>; parked <code>0.0000 m/s</code>; <code>49.4 N</code> peak contact</td>
+<td align="left">Travel 0.742 m; rim 0.742 m (&lt; 0.1% slip)</td>
+<td align="left">&lt; 0.1 mm max |&Delta;y|; speed &lt; 0.001 m/s; 49.4 N peak contact</td>
 </tr>
 </tbody>
 </table></div>
 
-<p>Mobile-base integration also requires two kinematic safeguards: checking <code>det(R) = +1</code> on end-effector rotation targets prevents reflection matrices that cause wrist flips in damped least-squares inverse kinematics, and setting <code>biastype="affine"</code> on MuJoCo <code>&lt;general&gt;</code> planar base actuators keeps position bias and velocity damping terms active.</p>
+<p>Two implementation details affect closed-loop mobile-base control: verifying <code>det(R) = +1</code> on end-effector orientation targets avoids reflection matrices in damped least-squares inverse kinematics, and specifying <code>biastype="affine"</code> on MuJoCo <code>&lt;general&gt;</code> planar actuators preserves position-bias and velocity-damping feedback.</p>
 
 <h2 id="takeaways">Engineering Takeaways</h2>
-<p>Generating articulated MJCF files from physical parameters keeps dimensions, inertias, and task-site frames consistent across variants without manual XML edits. Paired with standalone wrench-driven tests, this structure catches hinge self-binding, weak preload margins, wheel slip, and mismatched sensor readings before robot controllers or policies run on the scene.</p>
-<p>Separating zero-mass visual meshes (<code>group="2"</code>) from primitive collision geometry (<code>group="3"</code>) makes contact debugging direct. When a manipulator clips a panel, stalls near a preload crossover, or loads a wheeled frame laterally, toggling to collision-geometry rendering with contact-force arrows identifies the exact contacting geometry pair and wrench.</p>
+<p>Generating MJCF assets from physical parameters maintains consistent dimensions, inertias, and site frames across mirrored or resized variants without manual XML edits. Running standalone external-force tests before robot integration identifies hinge self-collision, insufficient spring preload, wheel slip, and sensor mismatches prior to controller or policy evaluation.</p>
+<p>Separating zero-mass visual geometry (<code>group="2"</code>) from primitive collision geometry (<code>group="3"</code>) supports direct contact debugging. When a robot clips a panel, stalls near an equilibrium point, or applies lateral load to a wheeled base, toggling to collision-geometry rendering with contact-force vectors identifies the exact contacting geometry pair and force direction.</p>
 <!-- BODY:end -->
       </article>
     </main>
