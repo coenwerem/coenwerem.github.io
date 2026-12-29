@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Notes | Clinton Enwerem</title>
-  <meta name="description" content="Engineering notes on compiling and serving learned visuomotor policies, GPU motion planning, online safety filtering, and profiling on resource-constrained onboard compute.">
+  <meta name="description" content="Engineering notes on articulated simulation asset authoring, compiling and serving learned visuomotor policies, GPU motion planning, online safety filtering, and profiling on resource-constrained onboard compute.">
   <link rel="canonical" href="https://clintonenwerem.com/blog/">
   <meta property="og:title" content="Engineering Notes | Clinton Enwerem">
-  <meta property="og:description" content="Systems evaluations on compiling, profiling, and running learned policies, GPU motion planners, and online safety filters on embedded processors.">
+  <meta property="og:description" content="Systems evaluations on physics-verified simulation assets, compiling and profiling learned policies, GPU motion planners, and online safety filters on embedded processors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clintonenwerem.com/blog/">
   <meta property="og:image" content="https://clintonenwerem.com/blog/orin-nx-tensorrt-act-deployment/static/img/edge_trt_contention_and_parity.png">
@@ -80,13 +80,21 @@
   <div class="page-container"><div class="content-wrap">
     <header class="gdf-hero caron-page-head">
       <h1 class="caron-page-title">Engineering Notes</h1>
-      <p class="caron-page-lede">Systems evaluations on compiling, profiling, and running learned policies, GPU motion planners, and online safety filters on resource-constrained onboard compute.</p>
+      <p class="caron-page-lede">Systems evaluations on physics-verified simulation asset authoring, compiling and running learned policies, GPU motion planners, and online safety filters on resource-constrained onboard compute.</p>
     </header>
     <main id="main">
       <section class="blog-list" aria-label="Posts">
         <div class="editorial-section-head caron-band">
           <h2 class="caron-band-title">Notes</h2>
         </div>
+        <article class="blog-card">
+          <a href="articulated-sim-assets/"><img src="articulated-sim-assets/static/img/card_thumb.jpg" alt="Composite of a Franka Panda on a holonomic mobile base interacting with a bistable dishwasher, spring-loaded door, and directional push cart in MuJoCo" loading="lazy"></a>
+          <div>
+            <p class="blog-meta">Clinton Enwerem &middot; <time datetime="2026-12-29">December 29, 2026</time></p>
+            <h2><a href="articulated-sim-assets/">Authoring and Verifying Articulated Contact Mechanisms for Physics Simulation</a></h2>
+            <p>Articulated scene assets built from visual meshes and ad-hoc joint anchors routinely pass visual inspection while binding, drifting, or skidding under contact. This note describes a parametric MJCF authoring workflow covering corner-pivot hinges, a bistable dishwasher door with contact-mediated rack interlock, and a directional push cart with elliptic wheel rolling, backed by 49 standalone physics regression checks and closed-loop 1080p mobile-manipulator validation in MuJoCo.</p>
+          </div>
+        </article>
         <article class="blog-card">
           <a href="orin-nx-tensorrt-act-deployment/"><img src="orin-nx-tensorrt-act-deployment/static/img/card_thumb.png" alt="Dual-camera keyframes from closed-loop bimanual insertion in Isaac Lab controlled by an embedded TensorRT engine" loading="lazy"></a>
           <div>
