@@ -25,66 +25,7 @@
     body { visibility: hidden; }
     .dark-mode, .light-mode { visibility: visible; transition: background-color .3s ease, color .3s ease; }
 
-    /* Local CMU Sans Serif & CMU Typewriter for this Engineering Note */
-    @font-face {
-      font-family: "CMU Sans Serif";
-      src: url("../../fonts/computer-modern/cmunss.ttf") format("truetype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "CMU Sans Serif";
-      src: url("../../fonts/computer-modern/cmunsx.ttf") format("truetype");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "CMU Sans Serif";
-      src: url("../../fonts/computer-modern/cmunsi.ttf") format("truetype");
-      font-weight: 400;
-      font-style: italic;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "CMU Sans Serif";
-      src: url("../../fonts/computer-modern/cmunso.ttf") format("truetype");
-      font-weight: 700;
-      font-style: italic;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "CMU Typewriter Text";
-      src: url("../static/fonts/cmuntt.ttf") format("truetype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "CMU Typewriter Text";
-      src: url("../static/fonts/cmuntb.ttf") format("truetype");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    body.cmu-note {
-      --font-sans: "CMU Sans Serif", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-display: "CMU Sans Serif", "PT Sans Narrow", "Open Sans", sans-serif;
-      --font-heading: "CMU Sans Serif", "PT Sans Narrow", "Open Sans", sans-serif;
-      --font-mono: "CMU Typewriter Text", "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --blog-mono: var(--font-mono);
-    }
-    body.cmu-note .blog-body h2 {
-      font-weight: 700;
-      font-size: 1.48rem;
-      letter-spacing: -0.005em;
-    }
-    body.cmu-note .blog-body h3 {
-      font-weight: 700;
-    }
-    body.cmu-note .blog-fig--video video {
+    .blog-page .blog-fig--video video {
       width: 100%;
       height: auto;
       display: block;
@@ -92,10 +33,10 @@
       border: 1px solid var(--blog-code-border);
       background: #141b24;
     }
-    body.cmu-note .blog-body figure img {
+    .blog-page .blog-body figure img {
       border: 1px solid var(--blog-code-border);
     }
-    body.cmu-note .blog-summary-box {
+    .blog-page .blog-summary-box {
       margin: 1.15rem 0 1.45rem;
       padding: 0.9rem 1.15rem;
       border-left: 3.5px solid var(--blog-code-accent);
@@ -103,15 +44,15 @@
       background: var(--blog-code-bg);
       color: var(--text-color);
     }
-    body.cmu-note .blog-summary-box p {
+    .blog-page .blog-summary-box p {
       margin-bottom: 0.45rem;
       text-align: left;
       hyphens: none;
     }
-    body.cmu-note .blog-summary-box p:last-child {
+    .blog-page .blog-summary-box p:last-child {
       margin-bottom: 0;
     }
-    body.cmu-note .blog-kpi-pill {
+    .blog-page .blog-kpi-pill {
       display: inline-block;
       white-space: nowrap;
       padding: 0.08rem 0.42rem;
@@ -122,7 +63,7 @@
       background: var(--blog-code-badge-bg);
       color: var(--blog-code-badge-fg);
     }
-    body.cmu-note .blog-pass-pill {
+    .blog-page .blog-pass-pill {
       display: inline-block;
       white-space: nowrap;
       padding: 0.08rem 0.46rem;
@@ -134,8 +75,8 @@
       color: #2e7d32;
       border: 1px solid #a5d6a7;
     }
-    .dark-mode body.cmu-note .blog-pass-pill,
-    body.dark-mode.cmu-note .blog-pass-pill {
+    .dark-mode .blog-page .blog-pass-pill,
+    .dark-mode.blog-page .blog-pass-pill {
       background: #1b3622;
       color: #86efac;
       border-color: #2f6b3d;
@@ -152,7 +93,7 @@
   <link rel="stylesheet" href="../../gdf/static/css/gdf.css?v=20261223-sticky">
   <link rel="stylesheet" href="../static/css/blog.css?v=20261225-v1">
 </head>
-<body class="blog-page caron-layout cmu-note">
+<body class="blog-page caron-layout">
   <a class="sr-only sr-only-focusable" href="#main">Skip to Content</a>
   <div id="navbar-placeholder"><nav class="navbar navbar-light" aria-label="Main navigation">
   <div class="container navbar-content">
